@@ -1,63 +1,299 @@
 [
- ["Pamilya", [
-  ["Busog kami lagi noon. Ngayon ko lang naisip, si Mama pala ang laging huling kumakain.", ""],
-  ["Hindi marunong magsabi ng \"mahal kita\" si Papa. Pero hindi siya pumalya sa paghatid at pagsundo.", ""],
-  ["Kumain ka na ba, Ma? Ikaw lagi ang nagtatanong. Ngayon, kami naman.", ""],
-  ["Hindi ka kalahating magulang, doble ka pa nga.", "Ikaw Ang Nanay At Tatay Niya"],
-  ["Kung alam kong huli na iyon, hinigpitan ko pa sana.", "Habang Lumalaki Ka"],
-  ["Masakit, anak, pero tandaan, hindi kita iniwan.", "Bayaning Walang Medalya"],
-  ["Lola, apo lang daw ako, pero minahal mo akong anak.", "Para Kay Lola Na Nagpalaki Sa Akin"],
-  ["Tita ang tawag ko sa iyo, pero Nanay ang ibig sabihin.", "Para Kay Tita Na Laging May Sobre"],
-  ["Walang anak si Tita. Pero lahat kami, lumaki sa pasalubong at pagmamahal niya.", ""],
-  ["Kaya ako na ang magsasabi, mahal din kita, Kuya.", "Para Kay Kuya Na Tahimik Magmahal"],
-  ["Hindi man ako ang napapansin, ako ang pandikit ng pamilya.", "Ako Ang Gitnang Anak"],
-  ["Hipag kita sa papel lang, kapatid kita sa puso.", "Para Sa Hipag Kong Naging Kapatid"],
-  ["Hindi ka nga naging tatay ko, pero ganyan pala ang ama.", "Para Kay Tito Na Hindi Obligado"],
-  ["Kung may isang hiling pa ako, dagdagan Mo pa ang oras namin.", "Panalangin Ko Para Kay Nanay"],
-  ["Video call lang ang yakap ni Nanay. Pero ramdam namin hanggang dito.", ""],
-  ["Hindi pala mabigat ang layo, kapag may naghihintay.", "Bago Lumayo ang Bus"],
-  ["Sa ospital, bayani ka nila, sa bahay, ikaw ang mundo niya.", "Para Sa Nurse Na Nanay Sa Bahay"],
-  ["Sa dami ng batang minahal mo, sana ramdam mong mahal ka rin.", "Para Kay Teacher Na Nanay Din"],
-  ["Mahimbing ang tulog ng bahay, dahil ikaw ang nagpuyat.", "Sa Misis Na Huling Natutulog"],
-  ["Tuwing gabi, sinasagot kita, kahit wala nang magbabasa.", "Hindi Ko Nasagot Ang Chat Mo, Bunso"]
- ]],
- ["Para sa breadwinner at kay Ate", [
-  ["Pagod na rin si Ate. Hindi lang siya marunong magreklamo.", ""],
-  ["Kaya mo 'to, breadwinner. Kahit walang pumapalakpak.", ""],
-  ["Hindi ka madamot, breadwinner. Natuto ka lang magtira para sa sarili mo.", ""],
-  ["Ate, puwede ka ring mangarap para sa sarili mo. Hindi kasalanan ang unahin ka naman minsan.", ""],
-  ["Hindi pala kaya mo lahat, tiniis mo lang dahil mahal mo.", "Para Kay Ate Na Hindi Nagrereklamo"],
-  ["Huwag mong maliitin ang pagod ni Bunso. Bata pa siya, pero dala na rin niya ang pangarap ng buong pamilya.", ""],
-  ["Buo ang tahanang nakita nila, kahit ako ang basag sa loob.", "Nanatili Ako Para Sa Kanila"]
- ]],
- ["Pag-ibig", [
-  ["Minahal kita nang buo noon, kaya buo rin akong bibitaw.", "Ang Damit Na Naiwan"],
-  ["Isinauli ko ang susi mo, at binawi ko ang sarili ko.", "Isinauli Ko Ang Susi Mo"],
-  ["Hawak ko na ang telepono, bago ko maalalang wala ka na.", "Ang Pangalan Sa Contacts"],
-  ["Itinapon ko na ang sa'yo. Isa na lang, at kaya ng isa.", "Ang Sipilyo Sa Banyo"],
-  ["Hindi mo kailangang sabihin, natikman ko na ang sagot.", "Alam Mo Na Ang Timpla Ko"],
-  ["Hindi pala nawawala ang kilig, natututo lang tumahimik.", "Kinikilig Pa Rin Ako Sa'yo"],
-  ["Hindi man kita katabi, ikaw pa rin ang Pasko ko.", "Para Kay Mister Na Nasa Barko"],
-  ["Ang pinakamahirap kong regalo ay ang pananahimik ko.", "Abay Ako Sa Kasal Mo"],
-  ["Ang pagmamahal na binabayaran ay hindi na pagmamahal.", "Ako Na Ang Magbabayad"],
-  ["Binura ko na ang number mo. Hindi dahil galit ako, kundi dahil pagod na akong umasa.", ""],
-  ["Hindi romantiko si Mister. Pero siya ang unang bumabangon kapag umiiyak ang anak sa gabi.", ""]
- ]],
- ["Kaibigan", [
-  ["Kung pipili akong muli, ikaw pa rin, ikaw pa rin.", "Sa Kaibigang Hindi Umalis"],
-  ["Hindi tayo laging magkasundo, pero lagi tayong magkakampi.", "Hindi Laging Magkasundo"],
-  ["Hindi man tayo magkadugo, pamilya kitang pinili.", "Para Sa Kumare Kong Kasangga"],
-  ["Mas pinili nating maging tama, kaysa manatiling magkaibigan.", "Dalawampung Taon, Isang Away"],
-  ["Bihira na kaming magkita ng best friend ko. Pero isang \"uy\" lang, parang kahapon lang ulit.", ""],
-  ["Trabaho lang ang pinasok ko, pero kaibigan ang naiuwi ko.", "Para Sa Katrabahong Naging Kaibigan"],
-  ["Hindi ko alam, natupad na, noong ikaw ang kumatok.", "Kasabay Kita Sa Simbang Gabi"]
- ]],
- ["Para sa sarili", [
-  ["Hindi ka nahuhuli. May sarili kang oras, at hindi pa ito tapos.", ""],
-  ["Hindi ko kailangang manalo, para malaman kong sapat ako.", "Hindi Na Ako Makikipagtalo"],
-  ["Okay lang ako, sabi ko, pero sana may nagtanong ulit.", "Okay Lang Ako, Sabi Ko"],
-  ["Hindi ako naghihintay, Tita, nabubuhay ako.", "Sagot Ko Kay Tita Ngayong Pasko"],
-  ["Huli man, pinapatawad na kita, ikaw na lagi kong sinisisi.", "Ang Huling Pinatawad Ko"],
-  ["Hindi ako masungit. Gutom lang ako at pagod sa trabaho.", ""]
- ]]
+ [
+  "Pamilya",
+  [
+   [
+    "Lumaki ka kasing wala ako, pero ako pa rin ang Mama mo.",
+    "Ilang Tulog Na Lang, Anak"
+   ],
+   [
+    "Lumilipas ang galit ng ina, pero naiiwan ang salita.",
+    "Ang Nasabi Ko Noong Galit Ako"
+   ],
+   [
+    "Hinintay mo ako noon, Lolo, ako naman ang maghihintay.",
+    "Para Kay Lolo Na Sundo Ko Noon"
+   ],
+   [
+    "Kulang na ang Pasko namin, Pa, pero sobra ang iniwan mo.",
+    "Ang Unang Pasko Na Wala Si Papa"
+   ],
+   [
+    "Kalimutan mo man ako, Ma, ako ang aalala para sa atin.",
+    "Hindi Mo Na Ako Kilala, Ma"
+   ],
+   [
+    "Ikaw ang Noche Buena namin, kahit walang nakahain sa mesa.",
+    "Ikaw Ang Noche Buena Namin, Ma"
+   ],
+   [
+    "Hindi mo man ito sinasabi, ramdam ko sa bawat tulong mo.",
+    "Salamat, Anak Kong Binata"
+   ],
+   [
+    "Ako ang may aguinaldo sa'yo, pero ikaw ang regalo sa akin.",
+    "Para Sa Inaanak Kong Dalaga Na"
+   ],
+   [
+    "Busog kami lagi noon. Ngayon ko lang naisip, si Mama pala ang laging huling kumakain.",
+    ""
+   ],
+   [
+    "Hindi marunong magsabi ng \"mahal kita\" si Papa. Pero hindi siya pumalya sa paghatid at pagsundo.",
+    ""
+   ],
+   [
+    "Kumain ka na ba, Ma? Ikaw lagi ang nagtatanong. Ngayon, kami naman.",
+    ""
+   ],
+   [
+    "Hindi ka kalahating magulang, doble ka pa nga.",
+    "Ikaw Ang Nanay At Tatay Niya"
+   ],
+   [
+    "Kung alam kong huli na iyon, hinigpitan ko pa sana.",
+    "Habang Lumalaki Ka"
+   ],
+   [
+    "Masakit, anak, pero tandaan, hindi kita iniwan.",
+    "Bayaning Walang Medalya"
+   ],
+   [
+    "Lola, apo lang daw ako, pero minahal mo akong anak.",
+    "Para Kay Lola Na Nagpalaki Sa Akin"
+   ],
+   [
+    "Tita ang tawag ko sa iyo, pero Nanay ang ibig sabihin.",
+    "Para Kay Tita Na Laging May Sobre"
+   ],
+   [
+    "Walang anak si Tita. Pero lahat kami, lumaki sa pasalubong at pagmamahal niya.",
+    ""
+   ],
+   [
+    "Kaya ako na ang magsasabi, mahal din kita, Kuya.",
+    "Para Kay Kuya Na Tahimik Magmahal"
+   ],
+   [
+    "Hindi man ako ang napapansin, ako ang pandikit ng pamilya.",
+    "Ako Ang Gitnang Anak"
+   ],
+   [
+    "Hipag kita sa papel lang, kapatid kita sa puso.",
+    "Para Sa Hipag Kong Naging Kapatid"
+   ],
+   [
+    "Hindi ka nga naging tatay ko, pero ganyan pala ang ama.",
+    "Para Kay Tito Na Hindi Obligado"
+   ],
+   [
+    "Kung may isang hiling pa ako, dagdagan Mo pa ang oras namin.",
+    "Panalangin Ko Para Kay Nanay"
+   ],
+   [
+    "Video call lang ang yakap ni Nanay. Pero ramdam namin hanggang dito.",
+    ""
+   ],
+   [
+    "Hindi pala mabigat ang layo, kapag may naghihintay.",
+    "Bago Lumayo ang Bus"
+   ],
+   [
+    "Sa ospital, bayani ka nila, sa bahay, ikaw ang mundo niya.",
+    "Para Sa Nurse Na Nanay Sa Bahay"
+   ],
+   [
+    "Sa dami ng batang minahal mo, sana ramdam mong mahal ka rin.",
+    "Para Kay Teacher Na Nanay Din"
+   ],
+   [
+    "Mahimbing ang tulog ng bahay, dahil ikaw ang nagpuyat.",
+    "Sa Misis Na Huling Natutulog"
+   ],
+   [
+    "Tuwing gabi, sinasagot kita, kahit wala nang magbabasa.",
+    "Hindi Ko Nasagot Ang Chat Mo, Bunso"
+   ]
+  ]
+ ],
+ [
+  "Para sa breadwinner at kay Ate",
+  [
+   [
+    "Ipaalala Mo sa kanya, anak din siya, hindi lang Ate.",
+    "Panalangin Para Kay Ate"
+   ],
+   [
+    "Wala man akong pera ngayon, hindi pa rin ubos ang tapang.",
+    "Kapit Lang, Bukas Na Ang Sahod"
+   ],
+   [
+    "Pagod na rin si Ate. Hindi lang siya marunong magreklamo.",
+    ""
+   ],
+   [
+    "Kaya mo 'to, breadwinner. Kahit walang pumapalakpak.",
+    ""
+   ],
+   [
+    "Hindi ka madamot, breadwinner. Natuto ka lang magtira para sa sarili mo.",
+    ""
+   ],
+   [
+    "Ate, puwede ka ring mangarap para sa sarili mo. Hindi kasalanan ang unahin ka naman minsan.",
+    ""
+   ],
+   [
+    "Hindi pala kaya mo lahat, tiniis mo lang dahil mahal mo.",
+    "Para Kay Ate Na Hindi Nagrereklamo"
+   ],
+   [
+    "Huwag mong maliitin ang pagod ni Bunso. Bata pa siya, pero dala na rin niya ang pangarap ng buong pamilya.",
+    ""
+   ],
+   [
+    "Buo ang tahanang nakita nila, kahit ako ang basag sa loob.",
+    "Nanatili Ako Para Sa Kanila"
+   ]
+  ]
+ ],
+ [
+  "Pag-ibig",
+  [
+   [
+    "Nasaktan ako nang buo, kasi minahal kita nang buo.",
+    "Minahal Kita Nang Walang Tira"
+   ],
+   [
+    "Kung may isa pang sayaw, ikaw pa rin ang pipiliin ko.",
+    "Ikaw Pa Rin Ang Kapareha Ko"
+   ],
+   [
+    "Minahal kita nang buo noon, kaya buo rin akong bibitaw.",
+    "Ang Damit Na Naiwan"
+   ],
+   [
+    "Isinauli ko ang susi mo, at binawi ko ang sarili ko.",
+    "Isinauli Ko Ang Susi Mo"
+   ],
+   [
+    "Hawak ko na ang telepono, bago ko maalalang wala ka na.",
+    "Ang Pangalan Sa Contacts"
+   ],
+   [
+    "Itinapon ko na ang sa'yo. Isa na lang, at kaya ng isa.",
+    "Ang Sipilyo Sa Banyo"
+   ],
+   [
+    "Hindi mo kailangang sabihin, natikman ko na ang sagot.",
+    "Alam Mo Na Ang Timpla Ko"
+   ],
+   [
+    "Hindi pala nawawala ang kilig, natututo lang tumahimik.",
+    "Kinikilig Pa Rin Ako Sa'yo"
+   ],
+   [
+    "Hindi man kita katabi, ikaw pa rin ang Pasko ko.",
+    "Para Kay Mister Na Nasa Barko"
+   ],
+   [
+    "Ang pinakamahirap kong regalo ay ang pananahimik ko.",
+    "Abay Ako Sa Kasal Mo"
+   ],
+   [
+    "Ang pagmamahal na binabayaran ay hindi na pagmamahal.",
+    "Ako Na Ang Magbabayad"
+   ],
+   [
+    "Binura ko na ang number mo. Hindi dahil galit ako, kundi dahil pagod na akong umasa.",
+    ""
+   ],
+   [
+    "Hindi romantiko si Mister. Pero siya ang unang bumabangon kapag umiiyak ang anak sa gabi.",
+    ""
+   ]
+  ]
+ ],
+ [
+  "Kaibigan",
+  [
+   [
+    "Kapitbahay kita sa address, pero pamilya kita sa puso.",
+    "Para Sa Kapitbahay Na Naging Pamilya"
+   ],
+   [
+    "Bihira man tayong magkita, hindi bihira ang pagmamahal.",
+    "Kahit Bihira Na Tayong Magkita"
+   ],
+   [
+    "Hindi lahat ng kasama sa saya, ay kasama rin sa pagluluksa.",
+    "Hindi Ka Dumating Sa Lamay"
+   ],
+   [
+    "Kung pipili akong muli, ikaw pa rin, ikaw pa rin.",
+    "Sa Kaibigang Hindi Umalis"
+   ],
+   [
+    "Hindi tayo laging magkasundo, pero lagi tayong magkakampi.",
+    "Hindi Laging Magkasundo"
+   ],
+   [
+    "Hindi man tayo magkadugo, pamilya kitang pinili.",
+    "Para Sa Kumare Kong Kasangga"
+   ],
+   [
+    "Mas pinili nating maging tama, kaysa manatiling magkaibigan.",
+    "Dalawampung Taon, Isang Away"
+   ],
+   [
+    "Bihira na kaming magkita ng best friend ko. Pero isang \"uy\" lang, parang kahapon lang ulit.",
+    ""
+   ],
+   [
+    "Trabaho lang ang pinasok ko, pero kaibigan ang naiuwi ko.",
+    "Para Sa Katrabahong Naging Kaibigan"
+   ],
+   [
+    "Hindi ko alam, natupad na, noong ikaw ang kumatok.",
+    "Kasabay Kita Sa Simbang Gabi"
+   ]
+  ]
+ ],
+ [
+  "Para sa sarili",
+  [
+   [
+    "Sa dami ng niregaluhan ko, isasama ko na ang sarili ko.",
+    "Para Sa Sarili Ko Ngayong Disyembre"
+   ],
+   [
+    "Hindi natupad ang plano ko, pero buhay pa ang kwento ko.",
+    "Ang Buhay Na Pinlano Ko Sa Bente Singko"
+   ],
+   [
+    "Hindi ka nahuhuli. May sarili kang oras, at hindi pa ito tapos.",
+    ""
+   ],
+   [
+    "Hindi ko kailangang manalo, para malaman kong sapat ako.",
+    "Hindi Na Ako Makikipagtalo"
+   ],
+   [
+    "Okay lang ako, sabi ko, pero sana may nagtanong ulit.",
+    "Okay Lang Ako, Sabi Ko"
+   ],
+   [
+    "Hindi ako naghihintay, Tita, nabubuhay ako.",
+    "Sagot Ko Kay Tita Ngayong Pasko"
+   ],
+   [
+    "Huli man, pinapatawad na kita, ikaw na lagi kong sinisisi.",
+    "Ang Huling Pinatawad Ko"
+   ],
+   [
+    "Hindi ako masungit. Gutom lang ako at pagod sa trabaho.",
+    ""
+   ]
+  ]
+ ]
 ]

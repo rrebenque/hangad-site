@@ -53,7 +53,7 @@ def build(prayers, out):
     # cover
     bg(c); mark(c, W / 2, H - 150, 26)
     c.setFillColorRGB(*INK); c.setFont("Lora", 30); c.drawCentredString(W / 2, H / 2 + 20, "Panalangin sa Gabi")
-    para(c, "15 maikling dasal bago matulog", "LoraI", 13, 0, H / 2 - 12, W, 18, MUTED, True)
+    para(c, f"{len(prayers)} maikling dasal bago matulog", "LoraI", 13, 0, H / 2 - 12, W, 18, MUTED, True)
     footer(c); c.showPage()
     # intro
     bg(c)

@@ -115,3 +115,51 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .hugot cite{font-family:Lora,serif;font-style:italic;font-size:13px;color:var(--muted)}
 .hugot .copy{align-self:flex-start;margin-top:4px;min-height:40px;padding:0 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
 .hugot .copy:hover{background:var(--soft)}
+
+/* v2: shared UI */
+.crumb{margin:18px 0 0;font-size:14px}.crumb a{text-decoration:none}
+.nav{gap:2px 18px}
+.sharebar{border-top:1px solid var(--line);margin-top:24px;padding:24px 0 8px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.sharebar p{margin:0;color:var(--body);font-size:15px}
+.sharebar .row{display:flex;gap:10px;flex-wrap:wrap}
+.footnav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.footnav a{color:#D6D2CB;font-weight:500}
+.item{position:relative}
+.new{position:absolute;top:10px;left:10px;z-index:1;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:4px 8px;border-radius:3px}
+.latest{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--soft);border-radius:6px;padding:12px 16px;font-size:14px;margin-bottom:8px}
+.latest a{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-size:14px}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.tabs{display:flex;gap:8px;margin:8px 0 14px}
+.tab{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:transparent;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.dlall{margin:0 0 16px}
+.pname{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.pname input{min-height:44px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
+.pname input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search input{min-height:44px;width:min(420px,100%);border:1px solid var(--line);border-radius:4px;padding:0 12px;font:16px Inter,sans-serif;background:#fff}
+.search{flex:1 1 260px}
+.randombox{background:var(--ink);color:var(--paper);border-radius:6px;padding:22px;font-family:Lora,serif;font-size:21px;line-height:1.5}
+.randombox cite{display:block;font-size:13px;color:#BDB7AE;margin-top:6px}
+.hugot[hidden],.hgroup[hidden]{display:none}
+.poem{background:var(--card);border:1px solid #E4DFD7;border-radius:6px;padding:24px 22px;margin:0 0 18px;max-width:40rem}
+.poem h2{font-size:24px;margin-bottom:12px}
+.verse p{font-family:Lora,serif;font-size:18px;line-height:1.65;margin:0 0 14px}
+.pmeta{font-size:13px;color:var(--muted);margin:0 0 10px}
+.poem .copy{min-height:40px;padding:0 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.topic{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid #E4DFD7;border-radius:6px;padding:20px;text-decoration:none}
+.topic b{font-family:Lora,serif;font-weight:500;font-size:20px}.topic span{color:var(--muted);font-size:14px}
+.who{padding:8px 0 20px}.who h2{margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;font-size:13px;color:var(--body)}
+.tile img{aspect-ratio:4/5;object-fit:cover;border:1px solid #E4DFD7}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding:8px 0 30px}
+.cover{margin:0;display:flex;flex-direction:column;gap:10px}
+.cover img{width:100%;border-radius:4px}
+.cover .row{display:flex}
+.prose{max-width:42rem}.prose p{margin:0 0 14px}.prose h2{margin:18px 0 8px;font-size:22px}
+.book{padding:40px 0}
+.card .row a.btn,.card .row button{flex:1}

@@ -95,10 +95,16 @@ def month_page(year, mi, name, text, out):
 if __name__ == "__main__":
     data = json.load(open(sys.argv[1]))
     out = sys.argv[2]
+    light = len(sys.argv) > 3 and sys.argv[3] == "light"
+    sfx = ""
+    if light:
+        BG, INK, DIM, FAINT = (246, 244, 240), (22, 22, 22), (107, 101, 92), (170, 164, 156)
+        sfx = "-light"
+        out = out + "/light"
     os.makedirs(out + "/calendar", exist_ok=True)
     os.makedirs(out + "/wallpapers", exist_ok=True)
     for i, (name, text) in enumerate(data["calendar"], 1):
-        month_page(2027, i, name, text, f"{out}/calendar/hangad-2027-{i:02d}-{name.lower()}.png")
+        month_page(2027, i, name, text, f"{out}/calendar/hangad-2027-{i:02d}-{name.lower()}{sfx}.png")
     for slug, text, credit in data["wallpapers"]:
-        wallpaper(text, credit, f"{out}/wallpapers/hangad-wallpaper-{slug}.png")
+        wallpaper(text, credit, f"{out}/wallpapers/hangad-wallpaper-{slug}{sfx}.png")
     print("done")
