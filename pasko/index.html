@@ -110,22 +110,6 @@ I-download lahat (8 card, ZIP)</a>
 </div>
 </footer>
 
-<script>
-document.querySelectorAll('[data-share]').forEach(function (btn) {
-  btn.addEventListener('click', async function () {
-    var url = btn.getAttribute('data-share');
-    var name = url.split('/').pop();
-    try {
-      var blob = await (await fetch(url)).blob();
-      var file = new File([blob], name, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], text: 'Maligayang Pasko! (mula sa facebook.com/HangadPoetry)' });
-        return;
-      }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
-    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  });
-});
-</script>
+<script src="/assets/share.js"></script>
 </body>
 </html>

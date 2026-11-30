@@ -79,3 +79,16 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .how h2{font-family:Inter,sans-serif;font-size:15px;font-weight:600;margin-bottom:6px}
 .how p{margin:0;font-size:14px;color:var(--body)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* phone freebies */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:28px 20px;padding:8px 0 40px}
+.phone{display:flex;flex-direction:column;gap:10px;margin:0}
+.phone img{width:100%;aspect-ratio:9/20;object-fit:cover;border-radius:14px;background:#141414}
+.phone .label{font-size:13px;color:var(--muted);margin:0}
+.phone .row{display:flex;flex-direction:column;gap:8px}
+.phone .btn{min-height:44px;font-size:14px;padding:0 10px}
+.sample{background:var(--card);border:1px solid #E4DFD7;border-radius:6px;padding:28px 24px;font-family:Lora,serif;font-size:18px;line-height:1.6;text-align:center;max-width:34rem}
+.sample small{display:block;font-family:Inter,sans-serif;font-size:12px;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px}
+.pdfbox{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;padding:8px 0 40px}
+.pdfbox>img{width:220px;border:1px solid #E4DFD7;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.pdfbox .col{flex:1 1 300px;display:flex;flex-direction:column;gap:18px}

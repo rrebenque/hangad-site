@@ -1,0 +1,47 @@
+{
+ "calendar": [
+  ["Enero", "Bagong taon, parehong ikaw.|Mas matapang lang ngayon."],
+  ["Pebrero", "Hindi laging bulaklak ang pagmamahal.|Minsan, \"kumain ka na?\" lang."],
+  ["Marso", "Dahan-dahan lang.|Hindi karera ang buhay."],
+  ["Abril", "Sa bawat pagbangon mo,|may bagong simula."],
+  ["Mayo", "Salamat, Nanay,|sa lahat ng hindi mo sinasabi."],
+  ["Hunyo", "Salamat, Tatay,|sa tahimik mong pagmamahal."],
+  ["Hulyo", "Kahit maulan, may silong.|Kahit mabigat, may kasama."],
+  ["Agosto", "Ingatan mo rin ang sarili mo.|Hindi ka lang taga-alaga."],
+  ["Setyembre", "Ber months na.|Konting tiis pa, uuwi rin tayo sa saya."],
+  ["Oktubre", "Hindi mo kailangang maging matatag palagi.|Pwede ring magpahinga."],
+  ["Nobyembre", "Ang mga nauna sa atin,|buhay pa sa bawat kuwento."],
+  ["Disyembre", "Ang pinakamagandang regalo:|buo pa tayo ngayong Pasko."]
+ ],
+ "wallpapers": [
+  ["hindi-ka-nahuhuli", "Hindi ka nahuhuli.|May sarili kang oras,|at hindi pa ito tapos.", ""],
+  ["sapat-ako", "Hindi ko kailangang manalo,|para malaman kong sapat ako.", "Hindi Na Ako Makikipagtalo"],
+  ["doble-ka-pa-nga", "Hindi ka kalahating magulang,|doble ka pa nga.", "Ikaw Ang Nanay At Tatay Niya"],
+  ["ikaw-pa-rin", "Kung pipili akong muli,|ikaw pa rin,|ikaw pa rin.", "Sa Kaibigang Hindi Umalis"],
+  ["magkakampi", "Hindi tayo laging magkasundo,|pero lagi tayong magkakampi.", "Hindi Laging Magkasundo"],
+  ["kaibigan-ang-naiuwi", "Trabaho lang ang pinasok ko,|pero kaibigan ang naiuwi ko.", "Para Sa Katrabahong Naging Kaibigan"],
+  ["may-naghihintay", "Hindi pala mabigat ang layo,|kapag may naghihintay.", "Bago Lumayo ang Bus"],
+  ["kaya-mo-to-breadwinner", "Kaya mo 'to, breadwinner.|Kahit walang pumapalakpak.", ""],
+  ["unahin-ka-naman", "Ate, puwede ka ring mangarap|para sa sarili mo.", ""],
+  ["buo-rin-akong-bibitaw", "Minahal kita nang buo noon,|kaya buo rin akong bibitaw.", "Ang Damit Na Naiwan"],
+  ["kilig", "Hindi pala nawawala ang kilig,|natututo lang tumahimik.", "Kinikilig Pa Rin Ako Sa'yo"],
+  ["binawi-ko-ang-sarili-ko", "Isinauli ko ang susi mo,|at binawi ko|ang sarili ko.", "Isinauli Ko Ang Susi Mo"]
+ ],
+ "prayers": [
+  "Panginoon, salamat sa araw na ito. Hindi man naging madali, nakauwi pa rin ako nang buo. Ikaw na po ang bahala sa mga hindi ko natapos.",
+  "Lord, pagod po ako ngayong gabi. Hindi ko na po kailangang magpaliwanag, alam N'yo na. Pahingahin N'yo po ang katawan ko at ang isip ko.",
+  "Panginoon, ingatan N'yo po ang pamilya ko habang tulog kami. Ang mga nasa malayo, yakapin N'yo po para sa akin.",
+  "Lord, para po sa mga anak ko. Sana paglaki nila, mas madali ang buhay nila kaysa sa naranasan ko. Gabayan N'yo po sila kahit hindi ako kasama.",
+  "Panginoon, salamat po sa pagkain kanina, kahit simple. Sa bubong sa ulo namin. Sa mga taong hindi ako iniwan.",
+  "Lord, para po sa mga breadwinner na gising pa at nagbibilang. Bigyan N'yo po sila ng sapat, at ng kapayapaang hindi nabibili.",
+  "Panginoon, may nasaktan po ako ngayon, at may nakasakit din sa akin. Turuan N'yo po akong magpatawad, kahit hindi pa ngayong gabi.",
+  "Lord, ang nanay ko po. Dagdagan N'yo pa po ang lakas niya at ang oras namin. Hindi pa po ako handa.",
+  "Panginoon, hindi ko po alam ang mangyayari bukas. Pero kung kasama Ka, sapat na po iyon para makatulog ako.",
+  "Lord, para po sa mga OFW na gising pa sa kabilang mundo. Ingatan N'yo po sila, at iuwi N'yo po sila nang buo sa pamilya nila.",
+  "Panginoon, salamat po sa mga sagot na hindi ko hiningi at sa mga hindi N'yo ibinigay. Ngayon ko lang po naiintindihan ang ilan.",
+  "Lord, tahimik po ang bahay pero maingay ang isip ko. Patahimikin N'yo po ang mga alalahanin ko kahit ngayong gabi lang.",
+  "Panginoon, para po sa mga may sakit at sa mga nag-aalaga sa kanila. Bigyan N'yo po sila ng lakas na hindi galing sa kanila.",
+  "Lord, salamat po dahil kahit ilang beses akong nadapa, hindi N'yo ako binitawan. Bukas, babangon po ulit ako.",
+  "Panginoon, ipinapaubaya ko na po sa Inyo ang araw na ito. Ang mabuti, salamat po. Ang hindi, Kayo na po ang bahala."
+ ]
+}
