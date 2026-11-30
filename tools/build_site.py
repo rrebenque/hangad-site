@@ -369,7 +369,6 @@ write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "L
 preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
 ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo.", f"{len(covers)} larawan · PNG"))
 
-sample = copy(H + "extras/hangad-kapit-lang-sample.pdf", "downloads/hangad-kapit-lang-sample.pdf")
 body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
 <p class="lead">Ang Hangad Poetry Collection: mga tula ng Hangad sa Filipino, may kasamang bersyon sa English.</p>
@@ -378,14 +377,14 @@ body = f'''<section class="section">
 <div class="text">
 <h2>Kapit Lang: Hold On</h2>
 <p>Book 1. Mga tula ng pag-asa, pananampalataya at lakas, sa Filipino at English. Kindle, paperback at hardcover.</p>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{AMAZON}" rel="noopener">Tingnan sa Amazon</a><a class="btn ghost" href="{sample}" download>Basahin ang unang 10 tula (libreng PDF)</a></div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{AMAZON}" rel="noopener">Tingnan sa Amazon</a></div>
 <p class="note">Darating din ang mga susunod na libro. Abangan sa Hangad sa Facebook.</p>
 </div>
 </div>
 </section>'''
-write("/libro/", page("/libro/", "Mga Libro ng Hangad", "Kapit Lang: Hold On, Hangad Poetry Collection Book 1, sa Amazon. May libreng sample ng unang 10 tula.", "/img/books/kapit-lang.jpg", body))
+write("/libro/", page("/libro/", "Mga Libro ng Hangad", "Kapit Lang: Hold On, Hangad Poetry Collection Book 1. Mga tula ng pag-asa sa Filipino at English, sa Amazon.", "/img/books/kapit-lang.jpg", body))
 preview(H + "extras/libro-thumb.png", "img/books/thumb", (720, 900))
-ITEMS.append(("libro", "/libro/", "/img/books/thumb", "Kapit Lang libreng sample", "Libreng sample: Kapit Lang", "Ang unang 10 tula ng libro.", "PDF · 25 pahina"))
+ITEMS.append(("libro", "/libro/", "/img/books/thumb", "Kapit Lang, Hangad Poetry Collection Book 1", "Mga Libro ng Hangad", "Kapit Lang: mga tula ng pag-asa, sa Filipino at English.", "Kindle · paperback · hardcover"))
 
 # ---------------- para kanino
 WHO = [
@@ -475,7 +474,7 @@ body = f'''<section class="hero">
 <div class="text">
 <h2>Gusto mo pa ng tula?</h2>
 <p>Hangad Poetry Collection, Book 1: <i>Kapit Lang</i>. Mga tula ng pag-asa, sa Filipino at English. Kindle, paperback at hardcover.</p>
-<p><a href="{AMAZON}" rel="noopener" style="font-weight:600">Tingnan sa Amazon →</a> &nbsp; <a href="/libro/">Basahin ang libreng sample</a></p>
+<p><a href="{AMAZON}" rel="noopener" style="font-weight:600">Tingnan sa Amazon →</a></p>
 </div>
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Hangad", "url": SITE + "/", "inLanguage": "tl",
