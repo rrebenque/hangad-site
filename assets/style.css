@@ -57,6 +57,8 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 
 .book{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;padding:56px 0}
 .cover{width:140px;height:210px;flex-shrink:0;background:#1F1F1F;color:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Lora,serif;font-size:19px;border-radius:2px;padding:10px}
+.cover-img{width:150px;flex-shrink:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.cover-img img{width:100%;height:auto}
 .book .text{flex:1 1 300px;display:flex;flex-direction:column;gap:10px}
 .book p{margin:0;color:var(--body)}
 
