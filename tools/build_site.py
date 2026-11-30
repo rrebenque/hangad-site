@@ -428,7 +428,7 @@ write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libren
 preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
-order = ["pasko", "bagong-taon", "kaarawan", "puso", "paalis", "pakikiramay", "hugot-lines", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables", "libro"]
+order = ["pasko", "bagong-taon", "kaarawan", "puso", "paalis", "pakikiramay", "hugot-lines", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
 by = {i[0]: i for i in ITEMS}
 grid = []
 for k in order:
