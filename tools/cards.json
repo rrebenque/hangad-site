@@ -1,0 +1,10 @@
+[
+ {"id":"nanay","label":"Para kay Nanay","verse":"Sa bawat Paskong dumaan,\nikaw ang unang naghahanda\nat huling nakakakain.\nNgayong Pasko, ikaw naman."},
+ {"id":"tatay","label":"Para kay Tatay","verse":"Hindi mo man sinasabi,\nalam kong ikaw ang dahilan\nkung bakit may handa sa mesa.\nMaligayang Pasko, Tay."},
+ {"id":"malayo","label":"Para sa nasa malayo","verse":"Malayo ka man ngayong Pasko,\nmay upuang bakante sa mesa\nna walang ibang uupo.\nHinihintay ka namin."},
+ {"id":"kaibigan","label":"Para sa kaibigan","verse":"Hindi tayo magkadugo,\npero sa bawat Paskong dumaan,\nikaw ang pamilyang\nkusa kong pinili."},
+ {"id":"mahal","label":"Para sa asawa, sa mahal","verse":"Hindi ko kailangan ng regalo.\nSapat nang ikaw pa rin\nang katabi ko sa Noche Buena,\ntaon-taon."},
+ {"id":"lolo-lola","label":"Para kina Lolo at Lola","verse":"Sa bawat kuwento ninyo,\nnatuto kaming magmahal.\nKayo ang ugat ng lahat\nng Paskong masaya kami."},
+ {"id":"katrabaho","label":"Para sa katrabaho","verse":"Hindi man kita pamilya,\nikaw ang kasama ko\nsa mga araw na pagod.\nSalamat. Maligayang Pasko."},
+ {"id":"pinagdadaanan","label":"Para sa may pinagdadaanan","verse":"Alam kong may kulang\nsa mesa ninyo ngayong Pasko.\nHindi ko ito mapupunan,\npero narito ako."}
+]
