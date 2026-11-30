@@ -8,8 +8,8 @@ BAN = '''<!--AD:banner--><a class="ad-banner" href="https://www.facebook.com/Han
 <img src="/img/banner-fb.jpg" alt="" width="480" height="480" loading="lazy">
 <div class="in"><small>Hangad sa Facebook</small><b>Isang tula araw-araw, para sa mga taong mahalaga sa'yo.</b><span>Doon unang lumalabas ang bawat bagong tula at libreng download.</span><span class="go">Bisitahin ang page</span></div>
 </a><!--/AD:banner-->'''
-SPOT = {"index.html": '<p class="note">Marami pang darating.', "panalangin/index.html": "</main>"}
-for p in ["index.html", "pasko/index.html", "kalendaryo-2027/index.html", "wallpapers/index.html", "panalangin/index.html"]:
+SPOT = {"index.html": '<p class="note">Marami pang darating.', "panalangin/index.html": "</main>", "hugot-lines/index.html": "<script>"}
+for p in ["index.html", "pasko/index.html", "kalendaryo-2027/index.html", "wallpapers/index.html", "panalangin/index.html", "bagong-taon/index.html", "kaarawan/index.html", "hugot-lines/index.html"]:
     f = os.path.join(R, p); s = open(f).read()
     if "<!--AD:top-->" not in s:
         s = s.replace("<body>\n", "<body>\n" + TOP + "\n", 1)

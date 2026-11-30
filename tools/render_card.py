@@ -33,7 +33,7 @@ def mark(size, ink):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def render(photo, label, verse, out):
+def render(photo, label, verse, out, footer_text="Maligayang Pasko"):
     canvas = Image.new("RGB", (W, H), PAPER)
     ph = Image.open(photo).convert("L")
     ph = ImageOps.fit(ph, (W, PHOTO_H), Image.LANCZOS, centering=(0.5, 0.45))
@@ -53,8 +53,8 @@ def render(photo, label, verse, out):
         y += 62
     y += 22
     itf = font("Lora-Italic.ttf", 32, "Italic")
-    if "Maligayang Pasko" not in verse:
-        d.text((left, y), "Maligayang Pasko", font=itf, fill=MUTED)
+    if footer_text.split()[0] not in verse:
+        d.text((left, y), footer_text, font=itf, fill=MUTED)
 
     m = mark(118, INK + (255,))
     my = H - 118 - 56
