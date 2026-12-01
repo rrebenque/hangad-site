@@ -127,8 +127,8 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 {back}
 {body}
 <section class="sharebar" aria-label="Ibahagi ang page">
-<p>Ibahagi ang page na ito sa taong makikinabang dito:</p>
-<div class="row"><button class="btn ghost" type="button" data-pageshare>Ipadala ang link</button><button class="btn ghost" type="button" data-copylink>Kopyahin ang link</button></div>
+<p>I-share ang page na ito sa taong makikinabang:</p>
+<div class="row"><button class="btn ghost" type="button" data-pageshare>Share link</button><button class="btn ghost" type="button" data-copylink>Copy link</button></div>
 </section>
 {BANNER}
 </main>
@@ -164,10 +164,10 @@ for k in READY:
         figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="hangad-{k}-{c['id']}">
 <p class="label">{E(c['label'])}</p>
 {pic(prev, f"{s['title']}, {c['label']}: {v}", 720, 900)}
-<label class="pname"><span>Ilagay ang pangalan (opsyonal)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
+<label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
 <a class="btn" href="{png}" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="{png}">Ipadala</button>
+<button class="btn ghost" type="button" data-share="{png}">Share</button>
 </div>
 </figure>''')
     z = make_zip(files, f"downloads/{s['zip']}")
@@ -176,18 +176,18 @@ for k in READY:
 <h1>{E(s['title'])}</h1>
 <p class="lead">{E(s['lead'])}</p>
 <p class="note">Bago, puwede mo nang ilagay ang pangalan ng padadalhan mo. Isulat ito sa ilalim ng card, tapos i-download o ipadala. Sa phone mo lang ito ginagawa; walang naise-save sa amin.</p>
-<a class="btn" href="{z}" download style="align-self:flex-start">{DL}I-download lahat ({n} card, ZIP)</a>
+<a class="btn" href="{z}" download style="align-self:flex-start">{DL}I-download lahat ({n} cards, ZIP)</a>
 </section>
 <section class="cards" aria-label="Mga card">
 {chr(10).join(figs)}
 </section>
 <section class="how">
 <h2>Paano ipadala sa Messenger?</h2>
-<p>Pindutin ang "Ipadala" sa ilalim ng card, piliin ang Messenger, tapos ang taong gusto mong batiin. Kung walang lumabas, pindutin ang "I-download", tapos i-attach ang larawan mula sa Gallery o Photos.</p>
+<p>I-tap ang "Share" sa ilalim ng card, piliin ang Messenger, tapos ang taong gusto mong batiin. Kung walang lumabas, i-tap ang "I-download", tapos i-attach ang larawan mula sa Gallery o Photos.</p>
 </section>'''
     write(f"/cards/{k}/", page(f"/cards/{k}/", s["title"], s["desc"], f"/img/{k}/{s['cards'][0]['id']}.jpg", body, parent=("/cards/", "Cards")))
     CARD_SETS.append((k, n))
-    ITEMS.append((k, f"/cards/{k}/", f"/img/{k}/{s['cards'][0]['id']}", s["title"], s["title"], s["lead"].split(".")[0] + ".", f"{n} larawan · PNG · may pangalan"))
+    ITEMS.append((k, f"/cards/{k}/", f"/img/{k}/{s['cards'][0]['id']}", s["title"], s["title"], s["lead"].split(".")[0] + ".", f"{n} cards · lagyan ng pangalan"))
 
 # ---------------- phone freebies (calendar, wallpapers; dark + light)
 def phone_fig(label, alt, src, rel_dir, name):
@@ -196,21 +196,21 @@ def phone_fig(label, alt, src, rel_dir, name):
     return f'''<figure class="phone">
 {pic(prev, alt, 432, 960)}
 <p class="label">{E(label)}</p>
-<div class="row"><a class="btn" href="{png}" download>I-download</a><button class="btn ghost" type="button" data-share="{png}">Ipadala</button></div>
+<div class="row"><a class="btn" href="{png}" download>I-download</a><button class="btn ghost" type="button" data-share="{png}">Share</button></div>
 </figure>'''
 
 HOWTO = '''<section class="how">
 <h2>Paano gawing wallpaper?</h2>
-<p>I-download ang larawan. Sa Android: buksan sa Gallery, pindutin ang tatlong tuldok, tapos "Set as wallpaper" at piliin ang Lock screen. Sa iPhone: buksan sa Photos, pindutin ang Share, tapos "Use as Wallpaper".</p>
+<p>I-download ang image. Sa Android: buksan sa Gallery, i-tap ang three dots, tapos "Set as wallpaper" at piliin ang Lock screen. Sa iPhone: buksan sa Photos, pindutin ang Share, tapos "Use as Wallpaper".</p>
 </section>'''
 
 def tabs(dark_html, light_html, zd, zl, what):
     return f'''<div class="tabs" role="tablist">
-<button class="tab" role="tab" aria-selected="true" data-tab="dark">Madilim</button>
-<button class="tab" role="tab" aria-selected="false" data-tab="light">Maliwanag</button>
+<button class="tab" role="tab" aria-selected="true" data-tab="dark">Dark</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="light">Light</button>
 </div>
-<div data-panel="dark"><p class="dlall"><a class="btn" href="{zd}" download>{DL}I-download lahat ({what}, madilim, ZIP)</a></p><section class="phones">{dark_html}</section></div>
-<div data-panel="light" hidden><p class="dlall"><a class="btn" href="{zl}" download>{DL}I-download lahat ({what}, maliwanag, ZIP)</a></p><section class="phones">{light_html}</section></div>'''
+<div data-panel="dark"><p class="dlall"><a class="btn" href="{zd}" download>{DL}I-download lahat ({what}, dark, ZIP)</a></p><section class="phones">{dark_html}</section></div>
+<div data-panel="light" hidden><p class="dlall"><a class="btn" href="{zl}" download>{DL}I-download lahat ({what}, light, ZIP)</a></p><section class="phones">{light_html}</section></div>'''
 
 cal_d, cal_l, fd, fl = [], [], [], []
 for i, (name, text) in enumerate(fb["calendar"], 1):
@@ -223,13 +223,13 @@ zd = make_zip(fd, "downloads/hangad-kalendaryo-2027.zip"); zl = make_zip(fl, "do
 pdfcal = copy(H + "extras/hangad-2027-wall-calendar-a4.pdf", "downloads/hangad-2027-wall-calendar-a4.pdf")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>2027 Phone Calendar</h1>
-<p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may kasamang isang linya ng pag-asa. Pumili ng madilim o maliwanag.</p>
-<p class="note">Gusto mo ng nakasabit sa pader? <a href="{pdfcal}" download>I-download ang A4 wall calendar (PDF, 13 pahina)</a>.</p>
+<p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may kasamang isang linya ng pag-asa. Dark o light, ikaw ang bahala.</p>
+<p class="note">May wall calendar din: <a href="{pdfcal}" download>I-download ang A4 version (PDF, 13 pages)</a>.</p>
 </section>
 {tabs("".join(cal_d), "".join(cal_l), zd, zl, "12 buwan")}
 {HOWTO}'''
-write("/kalendaryo-2027/", page("/kalendaryo-2027/", "2027 Phone Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, madilim o maliwanag, may linya ng pag-asa bawat buwan. May A4 wall calendar din.", "/img/kalendaryo-2027/hangad-2027-01-enero.jpg", body))
-ITEMS.append(("kalendaryo-2027", "/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, at A4 para sa pader.", "12 buwan · madilim o maliwanag"))
+write("/kalendaryo-2027/", page("/kalendaryo-2027/", "2027 Phone Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. May A4 wall calendar din.", "/img/kalendaryo-2027/hangad-2027-01-enero.jpg", body))
+ITEMS.append(("kalendaryo-2027", "/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · dark o light"))
 
 WG = fb.get("wallpaper_groups") or ["Lahat"]
 WG_LEAD = {"Pag-asa at Lakas": "Para sa mga araw na gusto mo nang sumuko.", "Pamilya": "Para kay Nanay, Tatay, sa kapatid at sa buong tahanan.",
@@ -258,26 +258,26 @@ for g in WG:
     others = "".join(f'<a class="chip" href="/wallpapers/{slug(o)}/">{E(o)}</a>' for o in WG if o != g)
     body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wallpapers: {E(g)}</h1>
-<p class="lead">{len(ws)} phone wallpaper. {E(WG_LEAD.get(g, ""))} Pumili ng madilim o maliwanag.</p>
+<p class="lead">{len(ws)} phone wallpaper. {E(WG_LEAD.get(g, ""))} Dark o light, ikaw ang bahala.</p>
 </section>
 {tabs("".join(wp_d), "".join(wp_l), zd, zl, f"{len(ws)} wallpaper")}
 <section class="section"><h2>Iba pang wallpapers</h2><div class="chips">{others}</div></section>
 {HOWTO}'''
     first = f"hangad-wallpaper-{ws[0][0]}"
-    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ws)} libreng phone wallpaper ng Hangad: {g.lower()}. Madilim o maliwanag.", f"/img/wallpapers/{first}.jpg", body, parent=("/wallpapers/", "Wallpapers")))
+    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ws)} libreng phone wallpaper ng Hangad: {g.lower()}. Dark o light.", f"/img/wallpapers/{first}.jpg", body, parent=("/wallpapers/", "Wallpapers")))
     hub_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ws)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(WG_LEAD.get(g, ""))}</p>
 <section class="phones">{"".join(hub)}</section></section>''')
 chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g in WG)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">{nw} linya mula sa mga tula ng Hangad para sa lock screen mo, nakaayos ayon sa paksa. Bawat isa ay may madilim at maliwanag na bersyon.</p>
+<p class="lead">{nw} linya mula sa mga tula ng Hangad para sa lock screen mo, nakaayos ayon sa paksa. Bawat isa ay may dark at light version.</p>
 <div class="chips">{chips}</div>
 </section>
 {"".join(hub_secs)}
 {HOWTO}'''
-write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"{nw} libreng phone wallpapers ng Hangad: pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at para sa sarili. Madilim o maliwanag.", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli.jpg", body))
-ITEMS.append(("wallpapers", "/wallpapers/", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli", "Phone Wallpapers", "Phone Wallpapers", "Pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at sarili.", f"{len(WG)} paksa · {nw} wallpaper"))
+write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"{nw} libreng phone wallpapers ng Hangad: pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at para sa sarili. Dark o light.", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli.jpg", body))
+ITEMS.append(("wallpapers", "/wallpapers/", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli", "Phone Wallpapers", "Phone Wallpapers", "Pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at sarili.", f"{len(WG)} topics · {nw} wallpapers"))
 
 # ---------------- prayers: hub + monthly (current and next month only) + Panalangin sa Gabi
 import datetime as _dt
@@ -293,11 +293,11 @@ for k in live:
     lis = []
     for i, (p_,) in enumerate(m["days"], 1):
         d_ = _dt.date(y_, mo_, i)
-        lis.append(f'<li class="hugot prayer" id="araw-{i}" data-date="{d_.isoformat()}"><small>{E(m["name"].split()[0])} {i} · {DAYS_TL[d_.weekday()]}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)} Amen.">Kopyahin</button></li>')
+        lis.append(f'<li class="hugot prayer" id="araw-{i}" data-date="{d_.isoformat()}"><small>{E(m["name"].split()[0])} {i} · {DAYS_TL[d_.weekday()]}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)} Amen.">Copy</button></li>')
     body = f'''<section class="section" style="padding-bottom:12px">
 <h1>{E(m["title"])}</h1>
 <p class="lead">{len(m["days"])} maikling dasal, isa bawat araw. {E(m["theme"])}. Basahin dito, kopyahin, o i-download ang PDF.</p>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Ipadala</button><a class="btn ghost" href="#" data-today>Panalangin ngayong araw</a></div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Share</button><a class="btn ghost" href="#" data-today>Panalangin ngayong araw</a></div>
 </section>
 <section class="hgroup"><ul>{"".join(lis)}</ul></section>
 <p class="note">Iba pang panalangin: <a href="/panalangin/">Lahat ng panalangin</a> · <a href="/panalangin/sa-gabi/">Panalangin sa Gabi</a></p>'''
@@ -307,11 +307,11 @@ for k in live:
 pdf = copy(H + "out/hangad-panalangin-sa-gabi.pdf", "downloads/hangad-panalangin-sa-gabi.pdf")
 np_ = len(fb["prayers"])
 cov = preview(H + "out/panalangin-cover.png", "img/panalangin/cover", (600, 900))
-lis = "".join(f'<li class="hugot prayer"><small>Gabi {i}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)}">Kopyahin</button></li>' for i, p_ in enumerate(fb["prayers"], 1))
+lis = "".join(f'<li class="hugot prayer"><small>Gabi {i}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)}">Copy</button></li>' for i, p_ in enumerate(fb["prayers"], 1))
 body = f'''<section class="section" style="padding-bottom:12px">
 <h1>Panalangin sa Gabi</h1>
 <p class="lead">{np_} maikling dasal bago matulog. Madaling basahin sa phone, o i-print.</p>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Ipadala</button></div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Share</button></div>
 </section>
 <section class="hgroup"><ul>{lis}</ul></section>'''
 write("/panalangin/sa-gabi/", page("/panalangin/sa-gabi/", "Panalangin sa Gabi", f"{np_} maikling dasal bago matulog, libreng PDF mula sa Hangad.", "/img/panalangin/cover.jpg", body, parent=("/panalangin/", "Panalangin")))
@@ -383,8 +383,8 @@ def hugot_li(text, credit, extra=False, g=""):
     cr = f'<cite>mula sa “{E(credit)}”</cite>' if credit else ""
     cls = "hugot extra" if extra else "hugot"
     hid = " hidden" if extra else ""
-    return f'<li class="{cls}" data-g="{g}"{hid}><p>{E(text)}</p>{cr}<div class="hbtns"><button class="copy" type="button" data-copy="{E(text)}">Kopyahin</button><button class="copy" type="button" data-img>Gawing larawan</button></div></li>'
-TOOLS = '<div class="tools"><label class="search"><span class="sr">Hanapin</span><input type="search" placeholder="{ph}" data-hsearch></label><button class="btn ghost" type="button" data-hrandom>Bigyan mo ako ng isa</button></div>'
+    return f'<li class="{cls}" data-g="{g}"{hid}><p>{E(text)}</p>{cr}<div class="hbtns"><button class="copy" type="button" data-copy="{E(text)}">Copy</button><button class="copy" type="button" data-img>Gawing picture</button></div></li>'
+TOOLS = '<div class="tools"><label class="search"><span class="sr">Hanapin</span><input type="search" placeholder="{ph}" data-hsearch></label><button class="btn ghost" type="button" data-hrandom>Random line</button></div>'
 secs, n = [], 0
 for name, lines in hugot:
     sg = slug(name)
@@ -395,8 +395,8 @@ for name, lines in hugot:
     others = "".join(f'<a class="chip" href="/hugot-lines/{slug(nm)}/">{E(nm)}</a>' for nm, _ in hugot if nm != name)
     sub = f'''<section class="section" style="padding-bottom:12px">
 <h1>Hugot Lines: {E(name)}</h1>
-<p class="lead">{len(lines)} hugot lines mula sa mga tula ng Hangad. Pindutin ang "Kopyahin" para magamit sa caption o ipadala sa taong naiisip mo.</p>
-{TOOLS.format(ph="Hanapin sa " + E(name) + "...")}
+<p class="lead">{len(lines)} hugot lines mula sa mga tula ng Hangad. I-tap ang "Copy" para sa caption, o "Gawing picture" para sa post o My Day.</p>
+{TOOLS.format(ph="Search sa " + E(name) + "...")}
 <div class="randombox" data-hout hidden></div>
 </section>
 <section class="hgroup"><ul>{"".join(hugot_li(t, c, False, sg) for t, c in lines)}</ul></section>{HBG_JS}
@@ -405,8 +405,8 @@ for name, lines in hugot:
 chips = "".join(f'<a class="chip" href="#{slug(nm)}">{E(nm)}</a>' for nm, _ in hugot)
 body = f'''<section class="section" style="padding-bottom:12px">
 <h1>Hugot Lines Tagalog</h1>
-<p class="lead">{n} hugot lines mula sa mga tula ng Hangad, nakaayos ayon sa paksa. Pindutin ang "Kopyahin" para magamit sa caption o ipadala sa taong naiisip mo.</p>
-{TOOLS.format(ph="Hanapin: Nanay, Ate, kaibigan...")}
+<p class="lead">{n} hugot lines mula sa mga tula ng Hangad, nakaayos ayon sa paksa. I-tap ang "Copy" para sa caption, o "Gawing picture" para sa post o My Day.</p>
+{TOOLS.format(ph="Search: Nanay, Ate, kaibigan...")}
 <div class="chips">{chips}</div>
 <div class="randombox" data-hout hidden></div>
 </section>
@@ -421,7 +421,7 @@ if os.path.exists(_thumb_bg):
     _hthumb = "/img/hugot-thumb-photo"
 else:
     preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900)); _hthumb = "/img/hugot-thumb"
-ITEMS.append(("hugot-lines", "/hugot-lines/", _hthumb, "Hugot Lines", "Hugot Lines", "Mga linya mula sa mga tula ng Hangad, handang kopyahin.", f"{n} linya · kopyahin"))
+ITEMS.append(("hugot-lines", "/hugot-lines/", _hthumb, "Hugot Lines", "Hugot Lines", "Mga linya mula sa mga tula ng Hangad, ready i-copy o i-post.", f"{n} lines · copy o gawing picture"))
 
 # ---------------- poems (topic pages)
 TOPICS = [
@@ -440,7 +440,7 @@ def poem_html(p):
 <h2>{E(p['title'])}</h2>
 <div class="verse">{body}</div>
 <p class="pmeta">Unang lumabas sa <a href="{FB}" rel="noopener">Hangad sa Facebook</a></p>
-<button class="copy" type="button" data-copy="{E(plain)}">Kopyahin ang tula</button>
+<button class="copy" type="button" data-copy="{E(plain)}">Copy poem</button>
 </article>'''
 
 idx = []
@@ -507,7 +507,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 </section>
 <section class="section"><div class="grid">{"".join(psecs)}</div></section>'''
 write("/printables/", page("/printables/", "Para i-print", "Libreng printables ng Hangad: wall art 8x10, dasal para sa bahay, prints para sa kuwarto ng bata, 2027 calendar, planner at budget sheet.", "/img/printables/wall-art/hangad-print-tahanan-8x10.jpg", body))
-ITEMS.append(("printables", "/printables/", "/img/printables/wall-art/hangad-print-nanay-8x10", "Para i-print", "Para i-print", "Wall art, dasal sa bahay, kuwarto ng bata, kalendaryo at planner.", f"{len(PORDER)} paksa · {ptotal} file"))
+ITEMS.append(("printables", "/printables/", "/img/printables/wall-art/hangad-print-nanay-8x10", "Para i-print", "Para i-print", "Wall art, dasal sa bahay, kuwarto ng bata, kalendaryo at planner.", f"{len(PORDER)} topics · {ptotal} files"))
 
 covers = sorted(glob.glob(H + "extras/covers/*.png"))
 cf = []
@@ -523,10 +523,10 @@ body = f'''<section class="section" style="padding-bottom:16px">
 <a class="btn" href="{zc}" download style="align-self:flex-start">{DL}I-download lahat ({len(covers)}, ZIP)</a>
 </section>
 <section class="covers">{''.join(cf)}</section>
-<section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang larawan. Sa Facebook, pumunta sa profile mo, pindutin ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
+<section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang image. Sa Facebook, pumunta sa profile mo, i-tap ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
 write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos na may mga linya mula sa mga tula ng Hangad.", "/img/facebook-covers/" + os.path.basename(covers[0])[:-4] + ".jpg", body))
 preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
-ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo.", f"{len(covers)} larawan · PNG"))
+ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo.", f"{len(covers)} covers · PNG"))
 
 body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
@@ -594,7 +594,7 @@ for k in corder:
 total = sum(n for _, n in CARD_SETS)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Cards</h1>
-<p class="lead">Mga card na may maikling tula para sa bawat okasyon. Pumili ng okasyon, ilagay ang pangalan kung gusto mo, tapos i-download o ipadala.</p>
+<p class="lead">Mga card na may maikling tula para sa bawat okasyon. Pumili ng okasyon, lagyan ng pangalan kung gusto mo, tapos i-download o i-share.</p>
 <div class="chips">{"".join(f'<a class="chip" href="/cards/{k}/">{E(sets[k]["title"])}</a>' for k in corder)}</div>
 </section>
 <section class="section" aria-label="Mga okasyon">
@@ -602,7 +602,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 </section>
 <p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
 write("/cards/", page("/cards/", "Cards", f"{total} libreng card na may maikling tula: Pasko, Bagong Taon, kaarawan, anibersaryo, kasal, graduation, Mother's Day, Father's Day, Teacher's Day, salamat, get well, paalam at pakikiramay. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
-ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Cards", "Cards", "Pasko, kaarawan, kasal, graduation, Mother's Day, salamat, get well, at iba pa.", f"{len(corder)} okasyon · {total} card · may pangalan"))
+ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Cards", "Cards", "Pasko, kaarawan, kasal, graduation, Mother's Day, salamat, get well, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS))
@@ -628,7 +628,7 @@ for i_, (g_, t_, c_) in enumerate(_pick, 1):
     n_ = _rng.choice(HBG[g_]); cr_ = f"mula sa “{c_}”" if c_ else ""
     png_ = hugot_image(t_, cr_, f"{HBG_DIR}{g_}_{n_}.png", f"{H}extras/home-hugot-{i_}.png")
     rel_ = preview(png_, f"img/home/hugot-{i_}", (720, 900))
-    _hl.append(f'<li class="hugot himg" data-g="{g_}">{pic(rel_, t_ + (" (" + cr_ + ")" if cr_ else ""), 720, 900)}<p class="sr">{E(t_)}</p>{f"<cite class=sr>{E(cr_)}</cite>" if cr_ else ""}<div class="hbtns"><button class="copy" type="button" data-copy="{E(t_)}">Kopyahin</button><button class="copy" type="button" data-img>Gawing larawan</button></div></li>')
+    _hl.append(f'<li class="hugot himg" data-g="{g_}">{pic(rel_, t_ + (" (" + cr_ + ")" if cr_ else ""), 720, 900)}<p class="sr">{E(t_)}</p>{f"<cite class=sr>{E(cr_)}</cite>" if cr_ else ""}<div class="hbtns"><button class="copy" type="button" data-copy="{E(t_)}">Copy</button><button class="copy" type="button" data-img>Gawing picture</button></div></li>')
 home_hugot = (f'''<section class="section" aria-labelledby="hugot-araw"><div class="subhead"><h2 id="hugot-araw">Hugot ngayong araw</h2><a class="more" href="/hugot-lines/">Lahat ng {sum(len(l) for _, l in hugot)} hugot lines →</a></div>
 <ul class="himgs">{"".join(_hl)}</ul></section>{HBG_JS}''' if _hl else "")
 preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
@@ -714,7 +714,7 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 <p>Huling na-update: ''' + TODAY + '''</p>
 </section>'''))
 nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-pasko.jpg", '''<section class="section">
-<h1>Hindi mahanap ang pahinang ito.</h1>
+<h1>Hindi makita ang page na ito.</h1>
 <p class="lead">Baka nailipat na. Narito ang mga pinakabinibisita:</p>
 <div class="chips"><a class="chip" href="/cards/">Cards</a><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/hugot-lines/">Hugot lines</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
 </section>''', crumbs=False)

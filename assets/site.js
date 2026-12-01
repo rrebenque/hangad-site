@@ -91,14 +91,14 @@
     var b = ev.target.closest('[data-copy]');
     if (!b) return;
     await copyText(b.getAttribute('data-copy') + '\n— Hangad (facebook.com/HangadPoetry)');
-    var old = b.textContent; b.textContent = 'Nakopya na'; setTimeout(function () { b.textContent = old; }, 1600);
+    var old = b.textContent; b.textContent = 'Copied!'; setTimeout(function () { b.textContent = old; }, 1600);
   });
 
   // ---------- page share / copy link
   $$('[data-copylink]').forEach(function (b) {
     b.addEventListener('click', async function () {
       await copyText(location.href.split('#')[0]);
-      var old = b.textContent; b.textContent = 'Nakopya na ang link'; setTimeout(function () { b.textContent = old; }, 1600);
+      var old = b.textContent; b.textContent = 'Link copied!'; setTimeout(function () { b.textContent = old; }, 1600);
     });
   });
   $$('[data-pageshare]').forEach(function (b) {
@@ -106,7 +106,7 @@
       var url = location.href.split('#')[0];
       if (navigator.share) { try { await navigator.share({ title: document.title, url: url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
       await copyText(url);
-      var old = b.textContent; b.textContent = 'Nakopya na ang link'; setTimeout(function () { b.textContent = old; }, 1600);
+      var old = b.textContent; b.textContent = 'Link copied!'; setTimeout(function () { b.textContent = old; }, 1600);
     });
   });
 
@@ -140,8 +140,8 @@
     var p = document.createElement('p'); p.style.margin = '0 0 10px'; p.textContent = $('p', li).textContent; box.appendChild(p);
     if (cite) { var c = document.createElement('cite'); c.textContent = cite.textContent; box.appendChild(c); }
     var btn = document.createElement('button'); btn.className = 'btn light'; btn.type = 'button'; btn.style.marginTop = '12px';
-    btn.textContent = 'Kopyahin'; btn.setAttribute('data-copy', $('p', li).textContent); box.appendChild(btn);
-    box.setAttribute('data-g', li.getAttribute('data-g') || ''); var ib = document.createElement('button'); ib.className = 'btn light'; ib.type = 'button'; ib.style.margin = '12px 0 0 8px'; ib.textContent = 'Gawing larawan'; ib.setAttribute('data-img', ''); box.appendChild(ib);
+    btn.textContent = 'Copy'; btn.setAttribute('data-copy', $('p', li).textContent); box.appendChild(btn);
+    box.setAttribute('data-g', li.getAttribute('data-g') || ''); var ib = document.createElement('button'); ib.className = 'btn light'; ib.type = 'button'; ib.style.margin = '12px 0 0 8px'; ib.textContent = 'Gawing picture'; ib.setAttribute('data-img', ''); box.appendChild(ib);
     box.hidden = false;
   });
 
@@ -189,7 +189,7 @@
   function openImg() {
     if (!modal) {
       modal = document.createElement('div'); modal.className = 'imgmodal'; modal.hidden = true;
-      modal.innerHTML = '<div class="imgbox" role="dialog" aria-label="Gawing larawan"><div class="imgopts"><button type="button" class="chip" data-f="post">Post (4:5)</button><button type="button" class="chip" data-f="story">My Day / Story</button></div><div class="imgopts" data-bgs style="margin-top:6px"></div><img alt="Preview ng larawan"><div class="imgrow"><a class="btn" download="hangad-hugot.png">I-download</a><button type="button" class="btn ghost" data-ishare hidden>Ipadala</button><button type="button" class="btn ghost" data-iclose>Isara</button></div></div>';
+      modal.innerHTML = '<div class="imgbox" role="dialog" aria-label="Gawing picture"><div class="imgopts"><button type="button" class="chip" data-f="post">Post (4:5)</button><button type="button" class="chip" data-f="story">My Day / Story</button></div><div class="imgopts" data-bgs style="margin-top:6px"></div><img alt="Preview"><div class="imgrow"><a class="btn" download="hangad-hugot.png">I-download</a><button type="button" class="btn ghost" data-ishare hidden>Share</button><button type="button" class="btn ghost" data-iclose>Close</button></div></div>';
       document.body.appendChild(modal);
       modal.addEventListener('click', function (e) {
         var t = e.target;
@@ -204,8 +204,8 @@
       });
     }
     var ns = (window.HBG && window.HBG[IMG.g]) || [], n = ns.length, box = $('[data-bgs]', modal), h = '';
-    ns.forEach(function (k, i) { h += '<button type="button" class="chip" data-bg="' + k + '">Larawan ' + (i + 1) + '</button>'; });
-    box.innerHTML = h + '<button type="button" class="chip" data-d="1">Madilim</button><button type="button" class="chip" data-d="0">Maliwanag</button>';
+    ns.forEach(function (k, i) { h += '<button type="button" class="chip" data-bg="' + k + '">Photo ' + (i + 1) + '</button>'; });
+    box.innerHTML = h + '<button type="button" class="chip" data-d="1">Dark</button><button type="button" class="chip" data-d="0">Light</button>';
     IMG.bg = n ? ns[Math.floor(Math.random() * n)] : 0;
     render(); modal.hidden = false;
   }
