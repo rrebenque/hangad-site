@@ -340,6 +340,45 @@ if os.path.isdir(HBG_DIR):
             _IO.fit(_Im.open(HBG_DIR + f).convert("RGB"), (1080, 1920), method=_Im.LANCZOS).save(out_, quality=82, optimize=True, progressive=True)
         HBG.setdefault(g_, []).append(int(n_))
 HBG_JS = f'<script>window.HBG={json.dumps(HBG)}</script>'
+from PIL import ImageDraw as _Dr, ImageFont as _Ft
+def _font(name, size, style=None):
+    f = _Ft.truetype(H + name, size)
+    if style:
+        try: f.set_variation_by_name(style)
+        except Exception: pass
+    return f
+def hugot_image(text, credit, bg_png, out, W=1080, Hh=1350):
+    """Same look as the browser's 'Gawing larawan' (photo + 48% dark overlay, white Lora text, Hangad mark)."""
+    from PIL import Image as _I, ImageOps as _O
+    im = _O.fit(_I.open(bg_png).convert("RGB"), (W, Hh), method=_I.LANCZOS)
+    im = _I.blend(im, _I.new("RGB", (W, Hh), (0, 0, 0)), 0.48)
+    d = _Dr.Draw(im)
+    size = 72
+    while True:
+        f = _font("Lora.ttf", size, "Regular")
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=f) > W - 220 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = t
+        lines.append(cur)
+        if len(lines) * size * 1.45 <= Hh * 0.5 or size <= 40:
+            break
+        size -= 4
+    lh = int(size * 1.45); y = Hh // 2 - (len(lines) * lh) // 2 - 40
+    for l in lines:
+        d.text((W // 2, y), l, font=f, fill=(255, 255, 255), anchor="ma"); y += lh
+    mut = (220, 216, 210)
+    if credit:
+        d.text((W // 2, y + 20), credit, font=_font("Lora-Italic.ttf", 34, "Italic"), fill=mut, anchor="ma")
+    cy = Hh - 215
+    d.ellipse((W // 2 - 58, cy - 58, W // 2 + 58, cy + 58), outline=mut, width=3)
+    d.text((W // 2, cy), "hangad", font=_font("Lora-Italic.ttf", 26, "Italic"), fill=mut, anchor="mm")
+    d.text((W // 2, Hh - 110), "facebook.com/HangadPoetry", font=_font("Inter.ttf", 30, "Medium"), fill=mut, anchor="ma")
+    ensure(out); im.save(out)
+    return out
 def hugot_li(text, credit, extra=False, g=""):
     cr = f'<cite>mula sa “{E(credit)}”</cite>' if credit else ""
     cls = "hugot extra" if extra else "hugot"
@@ -375,8 +414,14 @@ body = f'''<section class="section" style="padding-bottom:12px">
 {HBG_JS}
 <p class="note">Gusto mo ng mas mahaba? <a href="/tula/">Basahin ang buong tula</a>, o kunin ang <a href="/wallpapers/">wallpaper</a> ng paborito mong linya.</p>'''
 write("/hugot-lines/", page("/hugot-lines/", "Hugot Lines Tagalog", f"{n} hugot lines sa Tagalog mula sa mga tula ng Hangad: pamilya, pag-ibig, kaibigan, breadwinner, sarili, pag-asa, pananampalataya, OFW at paalam.", "/img/hugot-og.jpg", body, full_title="Hugot Lines Tagalog: mga linya mula sa mga tula ng Hangad"))
-preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
-ITEMS.append(("hugot-lines", "/hugot-lines/", "/img/hugot-thumb", "Hugot Lines", "Hugot Lines", "Mga linya mula sa mga tula ng Hangad, handang kopyahin.", f"{n} linya · kopyahin"))
+_thumb_bg = HBG_DIR + "pamilya_1.png"
+if os.path.exists(_thumb_bg):
+    hugot_image("Hindi ka kalahating magulang, doble ka pa nga.", "mula sa “Ikaw Ang Nanay At Tatay Niya”", _thumb_bg, H + "extras/hugot-thumb-photo.png")
+    preview(H + "extras/hugot-thumb-photo.png", "img/hugot-thumb-photo", (720, 900))
+    _hthumb = "/img/hugot-thumb-photo"
+else:
+    preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900)); _hthumb = "/img/hugot-thumb"
+ITEMS.append(("hugot-lines", "/hugot-lines/", _hthumb, "Hugot Lines", "Hugot Lines", "Mga linya mula sa mga tula ng Hangad, handang kopyahin.", f"{n} linya · kopyahin"))
 
 # ---------------- poems (topic pages)
 TOPICS = [
@@ -569,6 +614,23 @@ for k, _ in CARD_SETS:
         except OSError: pass
 
 # ---------------- home
+# "Hugot ngayong araw": 3 lines as photo images (groups that have background photos), changes with each build day
+import random as _rnd, datetime as _dt2
+_rng = _rnd.Random(_dt2.date.today().toordinal())
+_pool = [(slug(nm), t, c) for nm, ls in hugot for t, c in ls if slug(nm) in HBG and len(t) < 95]
+_rng.shuffle(_pool); _pick, _seen = [], set()
+for g_, t_, c_ in _pool:
+    if g_ in _seen: continue
+    _seen.add(g_); _pick.append((g_, t_, c_))
+    if len(_pick) == 4: break
+_hl = []
+for i_, (g_, t_, c_) in enumerate(_pick, 1):
+    n_ = _rng.choice(HBG[g_]); cr_ = f"mula sa “{c_}”" if c_ else ""
+    png_ = hugot_image(t_, cr_, f"{HBG_DIR}{g_}_{n_}.png", f"{H}extras/home-hugot-{i_}.png")
+    rel_ = preview(png_, f"img/home/hugot-{i_}", (720, 900))
+    _hl.append(f'<li class="hugot himg" data-g="{g_}">{pic(rel_, t_ + (" (" + cr_ + ")" if cr_ else ""), 720, 900)}<p class="sr">{E(t_)}</p>{f"<cite class=sr>{E(cr_)}</cite>" if cr_ else ""}<div class="hbtns"><button class="copy" type="button" data-copy="{E(t_)}">Kopyahin</button><button class="copy" type="button" data-img>Gawing larawan</button></div></li>')
+home_hugot = (f'''<section class="section" aria-labelledby="hugot-araw"><div class="subhead"><h2 id="hugot-araw">Hugot ngayong araw</h2><a class="more" href="/hugot-lines/">Lahat ng {sum(len(l) for _, l in hugot)} hugot lines →</a></div>
+<ul class="himgs">{"".join(_hl)}</ul></section>{HBG_JS}''' if _hl else "")
 preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
@@ -609,10 +671,7 @@ body = f'''<section class="hero">
 <h2 id="lahat">Lahat ng libreng downloads</h2>
 <div class="grid">{''.join(grid)}</div>
 </section>
-<section class="quote">
-<p class="q">"Trabaho lang ang pinasok ko,<br>pero kaibigan ang naiuwi ko."</p>
-<small>mula sa "<a href="/tula/kaibigan/#para-sa-katrabahong-naging-kaibigan">Para Sa Katrabahong Naging Kaibigan</a>"</small>
-</section>
+{home_hugot}
 <section class="book" id="libro">
 <a href="{AMAZON}" rel="noopener" class="cover-img"><img src="/img/books/kapit-lang.jpg" alt="Cover ng librong Kapit Lang: Hold On, Hangad Poetry Collection Book 1" width="400" height="640" loading="lazy"></a>
 <div class="text">
