@@ -80,12 +80,14 @@ BANNER = f'''<!--AD:banner--><a class="ad-banner" href="{FB}" rel="noopener">
 <div class="in"><small>Hangad sa Facebook</small><b>Isang tula araw-araw, para sa mga taong mahalaga sa'yo.</b><span>Doon unang lumalabas ang bawat bagong tula at libreng download.</span><span class="go">Bisitahin ang page</span></div>
 </a><!--/AD:banner-->'''
 
-NAV = [("/", "Downloads"), ("/para-kanino/", "Para kanino?"), ("/tula/", "Mga Tula"), ("/hugot-lines/", "Hugot Lines"), ("/libro/", "Libro")]
+NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/para-kanino/", "Para kanino?"), ("/tula/", "Mga Tula"), ("/hugot-lines/", "Hugot Lines"), ("/libro/", "Libro")]
 
-def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None):
+def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None, parent=None):
     PAGES.append(path)
-    nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{t}</a>' for u, t in NAV)
+    nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == path or (u != "/" and path.startswith(u)) else ""}>{t}</a>' for u, t in NAV)
     back = '' if path == "/" or not crumbs else '<p class="crumb"><a href="/">← Lahat ng libreng downloads</a></p>'
+    if parent and crumbs:
+        back = f'<p class="crumb"><a href="/">Downloads</a> / <a href="{parent[0]}">{E(parent[1])}</a></p>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     t = full_title or f"{title} | Hangad"
     return f'''<!doctype html>
@@ -143,7 +145,8 @@ def badge(key):
 
 ITEMS = []  # home grid: (key, url, img_rel, alt, title, desc, meta)
 
-# ---------------- card sets
+# ---------------- card sets (all under /cards/<set>/)
+CARD_SETS = []
 PREFIX = {}
 for k in READY:
     s = sets[k]
@@ -179,8 +182,9 @@ for k in READY:
 <h2>Paano ipadala sa Messenger?</h2>
 <p>Pindutin ang "Ipadala" sa ilalim ng card, piliin ang Messenger, tapos ang taong gusto mong batiin. Kung walang lumabas, pindutin ang "I-download", tapos i-attach ang larawan mula sa Gallery o Photos.</p>
 </section>'''
-    write(f"/{k}/", page(f"/{k}/", s["title"], s["desc"], f"/img/{k}/{s['cards'][0]['id']}.jpg", body))
-    ITEMS.append((k, f"/{k}/", f"/img/{k}/{s['cards'][0]['id']}", s["title"], s["title"], s["lead"].split(".")[0] + ".", f"{n} larawan · PNG · may pangalan"))
+    write(f"/cards/{k}/", page(f"/cards/{k}/", s["title"], s["desc"], f"/img/{k}/{s['cards'][0]['id']}.jpg", body, parent=("/cards/", "Cards")))
+    CARD_SETS.append((k, n))
+    ITEMS.append((k, f"/cards/{k}/", f"/img/{k}/{s['cards'][0]['id']}", s["title"], s["title"], s["lead"].split(".")[0] + ".", f"{n} larawan · PNG · may pangalan"))
 
 # ---------------- phone freebies (calendar, wallpapers; dark + light)
 def phone_fig(label, alt, src, rel_dir, name):
@@ -413,7 +417,7 @@ for who, f in WHO:
         continue
     sid = slug(who)
     chips.append(f'<a class="chip" href="#{sid}">{E(who)}</a>')
-    tiles = "".join(f'<a class="tile" href="/{k}/#{k}-{c["id"]}">{pic(f"/img/{k}/{c["id"]}", c["label"], 720, 900)}<span>{E(sets[k]["title"])}</span></a>' for k, c in hits)
+    tiles = "".join(f'<a class="tile" href="/cards/{k}/#{k}-{c["id"]}">{pic(f"/img/{k}/{c["id"]}", c["label"], 720, 900)}<span>{E(sets[k]["title"])}</span></a>' for k, c in hits)
     groups.append(f'<section class="who" id="{sid}"><h2>Para kay/sa {E(who)}</h2><div class="tiles">{tiles}</div></section>')
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Para kanino?</h1>
@@ -424,11 +428,41 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <p class="note">May mga hugot lines at tula din para sa kanila: <a href="/hugot-lines/">Hugot Lines</a> · <a href="/tula/">Mga Tula</a></p>'''
 write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card para kay Nanay, Tatay, Ate, Kuya, asawa, anak, kaibigan, katrabaho, OFW, at iba pa.", "/img/pasko/nanay.jpg", body))
 
+# ---------------- cards hub
+CARD_ORDER = ["pasko", "bagong-taon", "kaarawan", "puso", "paalis", "pakikiramay"]
+by0 = {i[0]: i for i in ITEMS}
+corder = [k for k in CARD_ORDER if k in by0] + [k for k, _ in CARD_SETS if k not in CARD_ORDER]
+ctiles = []
+for k in corder:
+    _, url, img, alt, title, desc, meta = by0[k]
+    ctiles.append(f'<a class="item" href="{url}">{badge(k)}{pic(img, alt, 720, 900)}<div class="in"><b>{E(title)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
+total = sum(n for _, n in CARD_SETS)
+body = f'''<section class="section" style="padding-bottom:8px">
+<h1>Cards</h1>
+<p class="lead">Mga card na may maikling tula para sa bawat okasyon. Pumili ng okasyon, ilagay ang pangalan kung gusto mo, tapos i-download o ipadala.</p>
+<div class="chips">{"".join(f'<a class="chip" href="/cards/{k}/">{E(sets[k]["title"])}</a>' for k in corder)}</div>
+</section>
+<section class="section" aria-label="Mga okasyon">
+<div class="grid">{"".join(ctiles)}</div>
+</section>
+<p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
+write("/cards/", page("/cards/", "Cards", f"{total} libreng card na may maikling tula: Pasko, Bagong Taon, kaarawan, pag-ibig, paalam at pakikiramay. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
+ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Cards", "Cards", "Pasko, Bagong Taon, kaarawan, pag-ibig, paalam at pakikiramay.", f"{len(corder)} okasyon · {total} card · may pangalan"))
+
+# old card URLs (before /cards/) keep working
+open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS))
+for k, _ in CARD_SETS:
+    old = os.path.join(R, k, "index.html")
+    if os.path.exists(old):
+        os.remove(old)
+        try: os.rmdir(os.path.join(R, k))
+        except OSError: pass
+
 # ---------------- home
 preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
-order = ["pasko", "bagong-taon", "kaarawan", "puso", "paalis", "pakikiramay", "hugot-lines", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
+order = ["cards", "hugot-lines", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
 by = {i[0]: i for i in ITEMS}
 grid = []
 for k in order:
@@ -437,7 +471,7 @@ for k in order:
     _, url, img, alt, title, desc, meta = by[k]
     w, h = (720, 900)
     grid.append(f'<a class="item" href="{url}">{badge(k)}{pic(img, alt, w, h)}<div class="in"><b>{E(title)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
-latest = [by[k] for k in order if k in by and k in NEW]
+latest = [by[k] for k in corder + order if k in by and k in NEW]
 strip = "".join(f'<a href="{u}">{E(t)}</a>' for _, u, _, _, t, _, _ in latest)
 who_chips = "".join(f'<a class="chip" href="/para-kanino/#{slug(w)}">{E(w)}</a>' for w, _ in WHO[:10])
 body = f'''<section class="hero">
@@ -452,7 +486,7 @@ body = f'''<section class="hero">
 <span class="tag">Ngayong Disyembre</span>
 <h2>Pasko 2026 Cards</h2>
 <p>{len(sets["pasko"]["cards"])} maiikling tula para kay Nanay, Tatay, Ate, sa kaibigan, sa nasa malayo, at sa may pinagdadaanan.</p>
-<a class="btn light" href="/pasko/" style="align-self:flex-start">Tingnan ang mga card</a>
+<a class="btn light" href="/cards/pasko/" style="align-self:flex-start">Tingnan ang mga card</a>
 </div>
 </div>
 </section>
@@ -513,7 +547,7 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-pasko.jpg", '''<section class="section">
 <h1>Hindi mahanap ang pahinang ito.</h1>
 <p class="lead">Baka nailipat na. Narito ang mga pinakabinibisita:</p>
-<div class="chips"><a class="chip" href="/pasko/">Pasko cards</a><a class="chip" href="/bagong-taon/">Bagong Taon cards</a><a class="chip" href="/kaarawan/">Birthday cards</a><a class="chip" href="/hugot-lines/">Hugot lines</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
+<div class="chips"><a class="chip" href="/cards/">Cards</a><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/hugot-lines/">Hugot lines</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
 </section>''', crumbs=False)
 PAGES.remove("/404.html")
 open(os.path.join(R, "404.html"), "w").write(nf)
