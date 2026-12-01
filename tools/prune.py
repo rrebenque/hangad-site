@@ -14,6 +14,8 @@ for top in ("downloads", "img"):
     for root, _, files in os.walk(os.path.join(R, top)):
         for f in files:
             rel = "/" + os.path.relpath(os.path.join(root, f), R)
+            if rel.startswith("/img/hugot-bg/"):  # loaded by site.js, not linked in HTML
+                continue
             stem = rel.rsplit(".", 1)[0]
             if rel in refs or stem + ".jpg" in refs or stem + ".webp" in refs:
                 continue
