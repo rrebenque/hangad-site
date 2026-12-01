@@ -141,6 +141,7 @@
     if (cite) { var c = document.createElement('cite'); c.textContent = cite.textContent; box.appendChild(c); }
     var btn = document.createElement('button'); btn.className = 'btn light'; btn.type = 'button'; btn.style.marginTop = '12px';
     btn.textContent = 'Kopyahin'; btn.setAttribute('data-copy', $('p', li).textContent); box.appendChild(btn);
+    box.setAttribute('data-g', li.getAttribute('data-g') || ''); var ib = document.createElement('button'); ib.className = 'btn light'; ib.type = 'button'; ib.style.margin = '12px 0 0 8px'; ib.textContent = 'Gawing larawan'; ib.setAttribute('data-img', ''); box.appendChild(ib);
     box.hidden = false;
   });
 
@@ -152,5 +153,86 @@
     var li = document.querySelector('[data-date="' + iso + '"]') || $('.prayer');
     $$('.prayer.today').forEach(function (x) { x.classList.remove('today'); });
     li.classList.add('today'); li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // hugot line -> image (made in the browser, nothing is uploaded)
+  var IMG = { fmt: 'post', dark: true, text: '', credit: '', g: '', bg: 0, bgImg: null };
+  function wrapLines(ctx, text, maxW) {
+    var words = text.split(/\s+/), lines = [], cur = '';
+    words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur); return lines;
+  }
+  function drawHugot() {
+    var W = 1080, H = IMG.fmt === 'story' ? 1920 : 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    var bg = IMG.dark ? '#161616' : '#F6F4F0', ink = IMG.dark ? '#F6F4F0' : '#161616', mut = IMG.dark ? '#A39C91' : '#6B655C';
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    if (IMG.bg && IMG.bgImg) {
+      var im = IMG.bgImg, sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      x.fillStyle = 'rgba(0,0,0,0.48)'; x.fillRect(0, 0, W, H);
+      ink = '#FFFFFF'; mut = 'rgba(255,255,255,0.82)';
+    }
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    var size = 72, lines;
+    do { x.font = size + 'px Lora'; lines = wrapLines(x, IMG.text, W - 220); size -= 4; } while (lines.length * size * 1.45 > H * 0.5 && size > 40);
+    size += 4; x.font = size + 'px Lora'; var lh = Math.round(size * 1.45);
+    var y = Math.round(H / 2 - (lines.length * lh) / 2 + size * 0.8 - 40);
+    x.fillStyle = ink; lines.forEach(function (l) { x.fillText(l, W / 2, y); y += lh; });
+    if (IMG.credit) { x.font = 'italic 34px Lora'; x.fillStyle = mut; x.fillText(IMG.credit, W / 2, y + 30); }
+    var cy = H - 215; x.strokeStyle = mut; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, cy, 58, 0, Math.PI * 2); x.stroke();
+    x.font = 'italic 26px Lora'; x.fillStyle = mut; x.fillText('hangad', W / 2, cy + 8);
+    x.font = '500 30px Inter'; x.fillText('facebook.com/HangadPoetry', W / 2, H - 110);
+    return c;
+  }
+  var modal;
+  function openImg() {
+    if (!modal) {
+      modal = document.createElement('div'); modal.className = 'imgmodal'; modal.hidden = true;
+      modal.innerHTML = '<div class="imgbox" role="dialog" aria-label="Gawing larawan"><div class="imgopts"><button type="button" class="chip" data-f="post">Post (4:5)</button><button type="button" class="chip" data-f="story">My Day / Story</button></div><div class="imgopts" data-bgs style="margin-top:6px"></div><img alt="Preview ng larawan"><div class="imgrow"><a class="btn" download="hangad-hugot.png">I-download</a><button type="button" class="btn ghost" data-ishare hidden>Ipadala</button><button type="button" class="btn ghost" data-iclose>Isara</button></div></div>';
+      document.body.appendChild(modal);
+      modal.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t === modal || t.hasAttribute('data-iclose')) { modal.hidden = true; return; }
+        if (t.hasAttribute('data-f')) { IMG.fmt = t.getAttribute('data-f'); render(); }
+        if (t.hasAttribute('data-d')) { IMG.dark = t.getAttribute('data-d') === '1'; IMG.bg = 0; render(); }
+        if (t.hasAttribute('data-bg')) { IMG.bg = +t.getAttribute('data-bg'); render(); }
+        if (t.hasAttribute('data-ishare') && IMG.blob) {
+          var f = new File([IMG.blob], 'hangad-hugot.png', { type: 'image/png' });
+          navigator.share({ files: [f], text: IMG.text + '\n— Hangad (facebook.com/HangadPoetry)' }).catch(function () {});
+        }
+      });
+    }
+    var ns = (window.HBG && window.HBG[IMG.g]) || [], n = ns.length, box = $('[data-bgs]', modal), h = '';
+    ns.forEach(function (k, i) { h += '<button type="button" class="chip" data-bg="' + k + '">Larawan ' + (i + 1) + '</button>'; });
+    box.innerHTML = h + '<button type="button" class="chip" data-d="1">Madilim</button><button type="button" class="chip" data-d="0">Maliwanag</button>';
+    IMG.bg = n ? ns[Math.floor(Math.random() * n)] : 0;
+    render(); modal.hidden = false;
+  }
+  function render() {
+    var fonts = [document.fonts.load('72px Lora'), document.fonts.load('italic 34px Lora'), document.fonts.load('500 30px Inter')];
+    IMG.bgImg = null;
+    if (IMG.bg) fonts.push(new Promise(function (res) { var im = new Image(); im.onload = function () { IMG.bgImg = im; res(); }; im.onerror = res; im.src = '/img/hugot-bg/' + IMG.g + '-' + IMG.bg + '.jpg'; }));
+    Promise.all(fonts).catch(function () {}).then(function () {
+      var c = drawHugot();
+      $$('[data-f]', modal).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === IMG.fmt); });
+      $$('[data-d]', modal).forEach(function (b) { b.classList.toggle('on', !IMG.bg && (b.getAttribute('data-d') === '1') === IMG.dark); });
+      $$('[data-bg]', modal).forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-bg') === IMG.bg); });
+      c.toBlob(function (blob) {
+        IMG.blob = blob; var u = URL.createObjectURL(blob);
+        $('img', modal).src = u; var a = $('a[download]', modal); a.href = u;
+        a.download = 'hangad-hugot-' + IMG.fmt + '.png';
+        var sh = $('[data-ishare]', modal);
+        sh.hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], 'x.png', { type: 'image/png' })] }));
+      }, 'image/png');
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-img]'); if (!b) return;
+    var li = b.closest('.hugot, [data-hout]'); if (!li) return;
+    IMG.text = $('p', li).textContent.trim();
+    var ct = $('cite', li); IMG.credit = ct ? ct.textContent.trim() : '';
+    IMG.g = li.getAttribute('data-g') || '';
+    openImg();
   });
 })();

@@ -326,16 +326,31 @@ ITEMS.append(("panalangin", "/panalangin/", f"/img/panalangin/{slug(MP[live[0]][
 
 # ---------------- hugot lines (main page: a few per group + "See more" to /hugot-lines/<group>/)
 HUGOT_SHOW = 3
-def hugot_li(text, credit, extra=False):
+HBG_DIR = H + "hugot_bg/"   # <group-slug>_<n>.png from ChatGPT, published as /img/hugot-bg/<group-slug>-<n>.jpg (1080x1920)
+HBG = {}
+if os.path.isdir(HBG_DIR):
+    from PIL import Image as _Im, ImageOps as _IO
+    os.makedirs(os.path.join(R, "img/hugot-bg"), exist_ok=True)
+    for f in sorted(os.listdir(HBG_DIR)):
+        if not f.endswith(".png"):
+            continue
+        g_, n_ = f[:-4].rsplit("_", 1)
+        out_ = os.path.join(R, f"img/hugot-bg/{g_}-{n_}.jpg")
+        if not os.path.exists(out_) or os.path.getmtime(out_) < os.path.getmtime(HBG_DIR + f):
+            _IO.fit(_Im.open(HBG_DIR + f).convert("RGB"), (1080, 1920), method=_Im.LANCZOS).save(out_, quality=82, optimize=True, progressive=True)
+        HBG.setdefault(g_, []).append(int(n_))
+HBG_JS = f'<script>window.HBG={json.dumps(HBG)}</script>'
+def hugot_li(text, credit, extra=False, g=""):
     cr = f'<cite>mula sa “{E(credit)}”</cite>' if credit else ""
-    x = ' extra" hidden' if extra else '"'
-    return f'<li class="hugot{x}><p>{E(text)}</p>{cr}<button class="copy" type="button" data-copy="{E(text)}">Kopyahin</button></li>'
+    cls = "hugot extra" if extra else "hugot"
+    hid = " hidden" if extra else ""
+    return f'<li class="{cls}" data-g="{g}"{hid}><p>{E(text)}</p>{cr}<div class="hbtns"><button class="copy" type="button" data-copy="{E(text)}">Kopyahin</button><button class="copy" type="button" data-img>Gawing larawan</button></div></li>'
 TOOLS = '<div class="tools"><label class="search"><span class="sr">Hanapin</span><input type="search" placeholder="{ph}" data-hsearch></label><button class="btn ghost" type="button" data-hrandom>Bigyan mo ako ng isa</button></div>'
 secs, n = [], 0
 for name, lines in hugot:
     sg = slug(name)
     n += len(lines)
-    items = [hugot_li(t, c, i >= HUGOT_SHOW) for i, (t, c) in enumerate(lines)]
+    items = [hugot_li(t, c, i >= HUGOT_SHOW, sg) for i, (t, c) in enumerate(lines)]
     more = f'<p class="more"><a href="/hugot-lines/{sg}/">See more: lahat ng {len(lines)} linya →</a></p>' if len(lines) > HUGOT_SHOW else ""
     secs.append(f'<section class="hgroup" id="{sg}"><h2><a href="/hugot-lines/{sg}/">{E(name)}</a> <small>{len(lines)}</small></h2><ul>{"".join(items)}</ul>{more}</section>')
     others = "".join(f'<a class="chip" href="/hugot-lines/{slug(nm)}/">{E(nm)}</a>' for nm, _ in hugot if nm != name)
@@ -345,7 +360,7 @@ for name, lines in hugot:
 {TOOLS.format(ph="Hanapin sa " + E(name) + "...")}
 <div class="randombox" data-hout hidden></div>
 </section>
-<section class="hgroup"><ul>{"".join(hugot_li(t, c) for t, c in lines)}</ul></section>
+<section class="hgroup"><ul>{"".join(hugot_li(t, c, False, sg) for t, c in lines)}</ul></section>{HBG_JS}
 <section class="section"><h2>Iba pang hugot lines</h2><div class="chips">{others}</div></section>'''
     write(f"/hugot-lines/{sg}/", page(f"/hugot-lines/{sg}/", f"Hugot Lines: {name}", f"{len(lines)} hugot lines sa Tagalog tungkol sa {name.lower()}, mula sa mga tula ng Hangad.", "/img/hugot-og.jpg", body=sub, parent=("/hugot-lines/", "Hugot Lines"), full_title=f"Hugot Lines Tagalog: {name} | Hangad"))
 chips = "".join(f'<a class="chip" href="#{slug(nm)}">{E(nm)}</a>' for nm, _ in hugot)
@@ -357,6 +372,7 @@ body = f'''<section class="section" style="padding-bottom:12px">
 <div class="randombox" data-hout hidden></div>
 </section>
 {chr(10).join(secs)}
+{HBG_JS}
 <p class="note">Gusto mo ng mas mahaba? <a href="/tula/">Basahin ang buong tula</a>, o kunin ang <a href="/wallpapers/">wallpaper</a> ng paborito mong linya.</p>'''
 write("/hugot-lines/", page("/hugot-lines/", "Hugot Lines Tagalog", f"{n} hugot lines sa Tagalog mula sa mga tula ng Hangad: pamilya, pag-ibig, kaibigan, breadwinner, sarili, pag-asa, pananampalataya, OFW at paalam.", "/img/hugot-og.jpg", body, full_title="Hugot Lines Tagalog: mga linya mula sa mga tula ng Hangad"))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))

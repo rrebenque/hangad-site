@@ -174,3 +174,12 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .prayer.today{outline:2px solid var(--ink)}
 .wgroup{padding-top:8px}
 .wgroup .phones{margin-top:8px}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.imgmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.imgmodal[hidden]{display:none}
+.imgbox{background:var(--paper);border-radius:14px;padding:16px;max-width:440px;width:100%;max-height:96vh;overflow:auto}
+.imgbox img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;margin:12px 0;border-radius:8px;background:#000}
+.imgopts{display:flex;flex-wrap:wrap;gap:6px}
+.imgopts .chip{cursor:pointer;font-family:inherit;color:var(--ink)}
+.imgopts .chip.on{background:var(--ink);color:var(--paper)}
+.imgrow{display:flex;gap:8px;flex-wrap:wrap}
