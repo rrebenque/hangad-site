@@ -126,7 +126,7 @@
     var v = q.value.trim().toLowerCase();
     $$('.hgroup').forEach(function (g) {
       var any = false;
-      $$('.hugot', g).forEach(function (li) { var hit = !v || li.textContent.toLowerCase().indexOf(v) > -1; li.hidden = !hit; if (hit) any = true; });
+      $$('.hugot', g).forEach(function (li) { var hit = !v || li.textContent.toLowerCase().indexOf(v) > -1; li.hidden = v ? !hit : li.classList.contains('extra'); if (hit) any = true; });
       g.hidden = !any;
     });
   });
@@ -142,5 +142,15 @@
     var btn = document.createElement('button'); btn.className = 'btn light'; btn.type = 'button'; btn.style.marginTop = '12px';
     btn.textContent = 'Kopyahin'; btn.setAttribute('data-copy', $('p', li).textContent); box.appendChild(btn);
     box.hidden = false;
+  });
+
+  // monthly prayers: jump to today's prayer
+  var td = $('[data-today]');
+  if (td) td.addEventListener('click', function (e) {
+    e.preventDefault();
+    var d = new Date(); var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var li = document.querySelector('[data-date="' + iso + '"]') || $('.prayer');
+    $$('.prayer.today').forEach(function (x) { x.classList.remove('today'); });
+    li.classList.add('today'); li.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
