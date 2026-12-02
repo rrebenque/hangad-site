@@ -84,7 +84,7 @@ BANNER = f'''<!--AD:banner--><a class="ad-banner" href="{FB}" rel="noopener">
 <div class="in"><small>Hangad sa Facebook</small><b>Isang tula araw-araw, para sa mga taong mahalaga sa'yo.</b><span>Doon unang lumalabas ang bawat bagong tula at libreng download.</span><span class="go">Bisitahin ang page</span></div>
 </a><!--/AD:banner-->'''
 
-NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/para-kanino/", "Para kanino?"), ("/tula/", "Mga Tula"), ("/hugot-lines/", "Hugot Lines"), ("/libro/", "Libro")]
+NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/para-kanino/", "Para kanino?"), ("/libro/", "Libro")]
 
 def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None, parent=None):
     PAGES.append(path)
@@ -395,42 +395,44 @@ def hugot_li(text, credit, extra=False, g=""):
     return f'<li class="{cls}" data-g="{g}"{hid}><p>{E(text)}</p>{cr}<div class="hbtns"><button class="copy" type="button" data-copy="{E(text)}">Copy</button><button class="copy" type="button" data-img>Gawing picture</button></div></li>'
 TOOLS = '<div class="tools"><label class="search"><span class="sr">Hanapin</span><input type="search" placeholder="{ph}" data-hsearch></label><button class="btn ghost" type="button" data-hrandom>Random line</button></div>'
 secs, n = [], 0
-for name, lines in hugot:
-    sg = slug(name)
-    n += len(lines)
-    items = [hugot_li(t, c, i >= HUGOT_SHOW, sg) for i, (t, c) in enumerate(lines)]
-    more = f'<p class="more"><a href="/hugot-lines/{sg}/">See more: lahat ng {len(lines)} linya →</a></p>' if len(lines) > HUGOT_SHOW else ""
-    secs.append(f'<section class="hgroup" id="{sg}"><h2><a href="/hugot-lines/{sg}/">{E(name)}</a> <small>{len(lines)}</small></h2><ul>{"".join(items)}</ul>{more}</section>')
-    others = "".join(f'<a class="chip" href="/hugot-lines/{slug(nm)}/">{E(nm)}</a>' for nm, _ in hugot if nm != name)
-    sub = f'''<section class="section" style="padding-bottom:12px">
-<h1>Hugot Lines: {E(name)}</h1>
-<p class="lead">{len(lines)} hugot lines mula sa mga tula ng Hangad. I-tap ang "Copy" para sa caption, o "Gawing picture" para sa post o My Day.</p>
-{TOOLS.format(ph="Search sa " + E(name) + "...")}
-<div class="randombox" data-hout hidden></div>
-</section>
-<section class="hgroup"><ul>{"".join(hugot_li(t, c, False, sg) for t, c in lines)}</ul></section>{HBG_JS}
-<section class="section"><h2>Iba pang hugot lines</h2><div class="chips">{others}</div></section>'''
-    write(f"/hugot-lines/{sg}/", page(f"/hugot-lines/{sg}/", f"Hugot Lines: {name}", f"{len(lines)} hugot lines sa Tagalog tungkol sa {name.lower()}, mula sa mga tula ng Hangad.", "/img/hugot-og.jpg", body=sub, parent=("/hugot-lines/", "Hugot Lines"), full_title=f"Hugot Lines Tagalog: {name} | Hangad"))
-chips = "".join(f'<a class="chip" href="#{slug(nm)}">{E(nm)}</a>' for nm, _ in hugot)
-body = f'''<section class="section" style="padding-bottom:12px">
-<h1>Hugot Lines Tagalog</h1>
-<p class="lead">{n} hugot lines mula sa mga tula ng Hangad, nakaayos ayon sa paksa. I-tap ang "Copy" para sa caption, o "Gawing picture" para sa post o My Day.</p>
-{TOOLS.format(ph="Search: Nanay, Ate, kaibigan...")}
-<div class="chips">{chips}</div>
-<div class="randombox" data-hout hidden></div>
-</section>
-{chr(10).join(secs)}
-{HBG_JS}
-<p class="note">Gusto mo ng mas mahaba? <a href="/tula/">Basahin ang buong tula</a>, o kunin ang <a href="/wallpapers/">wallpaper</a> ng paborito mong linya.</p>'''
-write("/hugot-lines/", page("/hugot-lines/", "Hugot Lines Tagalog", f"{n} hugot lines sa Tagalog mula sa mga tula ng Hangad: pamilya, pag-ibig, kaibigan, breadwinner, sarili, pag-asa, pananampalataya, OFW at paalam.", "/img/hugot-og.jpg", body, full_title="Hugot Lines Tagalog: mga linya mula sa mga tula ng Hangad"))
-_thumb_bg = HBG_DIR + "pamilya_1.png"
-if os.path.exists(_thumb_bg):
-    hugot_image("Hindi ka kalahating magulang, doble ka pa nga.", "mula sa “Ikaw Ang Nanay At Tatay Niya”", _thumb_bg, H + "extras/hugot-thumb-photo.png")
-    preview(H + "extras/hugot-thumb-photo.png", "img/hugot-thumb-photo", (720, 900))
-    _hthumb = "/img/hugot-thumb-photo"
-else:
-    preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900)); _hthumb = "/img/hugot-thumb"
-ITEMS.append(("hugot-lines", "/hugot-lines/", _hthumb, "Hugot Lines", "Hugot Lines", "Mga linya mula sa mga tula ng Hangad, ready i-copy o i-post.", f"{n} lines · copy o gawing picture"))
+SHOW_TEXT = False  # user, Dec 2: site is downloads only; hugot lines and poems removed (old URLs 301 to /)
+if SHOW_TEXT:
+    for name, lines in hugot:
+        sg = slug(name)
+        n += len(lines)
+        items = [hugot_li(t, c, i >= HUGOT_SHOW, sg) for i, (t, c) in enumerate(lines)]
+        more = f'<p class="more"><a href="/hugot-lines/{sg}/">See more: lahat ng {len(lines)} linya →</a></p>' if len(lines) > HUGOT_SHOW else ""
+        secs.append(f'<section class="hgroup" id="{sg}"><h2><a href="/hugot-lines/{sg}/">{E(name)}</a> <small>{len(lines)}</small></h2><ul>{"".join(items)}</ul>{more}</section>')
+        others = "".join(f'<a class="chip" href="/hugot-lines/{slug(nm)}/">{E(nm)}</a>' for nm, _ in hugot if nm != name)
+        sub = f'''<section class="section" style="padding-bottom:12px">
+    <h1>Hugot Lines: {E(name)}</h1>
+    <p class="lead">{len(lines)} hugot lines mula sa mga tula ng Hangad. I-tap ang "Copy" para sa caption, o "Gawing picture" para sa post o My Day.</p>
+    {TOOLS.format(ph="Search sa " + E(name) + "...")}
+    <div class="randombox" data-hout hidden></div>
+    </section>
+    <section class="hgroup"><ul>{"".join(hugot_li(t, c, False, sg) for t, c in lines)}</ul></section>{HBG_JS}
+    <section class="section"><h2>Iba pang hugot lines</h2><div class="chips">{others}</div></section>'''
+        write(f"/hugot-lines/{sg}/", page(f"/hugot-lines/{sg}/", f"Hugot Lines: {name}", f"{len(lines)} hugot lines sa Tagalog tungkol sa {name.lower()}, mula sa mga tula ng Hangad.", "/img/hugot-og.jpg", body=sub, parent=("/hugot-lines/", "Hugot Lines"), full_title=f"Hugot Lines Tagalog: {name} | Hangad"))
+    chips = "".join(f'<a class="chip" href="#{slug(nm)}">{E(nm)}</a>' for nm, _ in hugot)
+    body = f'''<section class="section" style="padding-bottom:12px">
+    <h1>Hugot Lines Tagalog</h1>
+    <p class="lead">{n} hugot lines mula sa mga tula ng Hangad, nakaayos ayon sa paksa. I-tap ang "Copy" para sa caption, o "Gawing picture" para sa post o My Day.</p>
+    {TOOLS.format(ph="Search: Nanay, Ate, kaibigan...")}
+    <div class="chips">{chips}</div>
+    <div class="randombox" data-hout hidden></div>
+    </section>
+    {chr(10).join(secs)}
+    {HBG_JS}
+    <p class="note">Gusto mo ng mas mahaba? <a href="/tula/">Basahin ang buong tula</a>, o kunin ang <a href="/wallpapers/">wallpaper</a> ng paborito mong linya.</p>'''
+    write("/hugot-lines/", page("/hugot-lines/", "Hugot Lines Tagalog", f"{n} hugot lines sa Tagalog mula sa mga tula ng Hangad: pamilya, pag-ibig, kaibigan, breadwinner, sarili, pag-asa, pananampalataya, OFW at paalam.", "/img/hugot-og.jpg", body, full_title="Hugot Lines Tagalog: mga linya mula sa mga tula ng Hangad"))
+    _thumb_bg = HBG_DIR + "pamilya_1.png"
+    if os.path.exists(_thumb_bg):
+        hugot_image("Hindi ka kalahating magulang, doble ka pa nga.", "mula sa “Ikaw Ang Nanay At Tatay Niya”", _thumb_bg, H + "extras/hugot-thumb-photo.png")
+        preview(H + "extras/hugot-thumb-photo.png", "img/hugot-thumb-photo", (720, 900))
+        _hthumb = "/img/hugot-thumb-photo"
+    else:
+        preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900)); _hthumb = "/img/hugot-thumb"
+    ITEMS.append(("hugot-lines", "/hugot-lines/", _hthumb, "Hugot Lines", "Hugot Lines", "Mga linya mula sa mga tula ng Hangad, ready i-copy o i-post.", f"{n} lines · copy o gawing picture"))
 
 # ---------------- poems (topic pages)
 TOPICS = [
@@ -452,27 +454,28 @@ def poem_html(p):
 <button class="copy" type="button" data-copy="{E(plain)}">Copy poem</button>
 </article>'''
 
-idx = []
-for t, title, lead, kw in TOPICS:
-    ps = [p for p in sorted(poems, key=lambda x: x["date"], reverse=True) if t in p["topics"]]
-    other = "".join(f'<a class="chip" href="/tula/{tt}/">{E(tl)}</a>' for tt, tl, *_ in TOPICS if tt != t)
-    body = f'''<section class="section" style="padding-bottom:8px">
-<h1>{E(title)}</h1>
-<p class="lead">{E(lead)}</p>
-<div class="chips">{other}</div>
-</section>
-{''.join(poem_html(p) for p in ps)}
-<p class="note">Bawat linggo, may bagong tula na idinadagdag dito. Para sa pinakabago, sundan ang <a href="{FB}" rel="noopener">Hangad sa Facebook</a>.</p>'''
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "inLanguage": "tl",
-          "hasPart": [{"@type": "CreativeWork", "name": p["title"], "author": {"@type": "Organization", "name": "Hangad"}, "inLanguage": "tl"} for p in ps]}
-    write(f"/tula/{t}/", page(f"/tula/{t}/", title, f"{title}: {len(ps)} orihinal na tulang Tagalog mula sa Hangad. {lead}", "/img/hugot-og.jpg", body, jsonld=ld, full_title=f"{title} | Mga Tagalog na Tula ng Hangad"))
-    idx.append(f'<a class="topic" href="/tula/{t}/"><b>{E(title)}</b><span>{len(ps)} tula</span></a>')
-body = f'''<section class="section">
-<h1>Mga Tula ng Hangad</h1>
-<p class="lead">Mga orihinal na tulang Tagalog na unang lumabas sa Hangad sa Facebook. Pumili ng paksa.</p>
-<div class="topics">{''.join(idx)}</div>
-</section>'''
-write("/tula/", page("/tula/", "Mga Tula ng Hangad", "Mga orihinal na tulang Tagalog tungkol sa ina, pamilya, pag-ibig, kaibigan, at sa sarili.", "/img/hugot-og.jpg", body, full_title="Mga Tagalog na Tula: para sa ina, pamilya, pag-ibig, kaibigan | Hangad"))
+if SHOW_TEXT:
+    idx = []
+    for t, title, lead, kw in TOPICS:
+        ps = [p for p in sorted(poems, key=lambda x: x["date"], reverse=True) if t in p["topics"]]
+        other = "".join(f'<a class="chip" href="/tula/{tt}/">{E(tl)}</a>' for tt, tl, *_ in TOPICS if tt != t)
+        body = f'''<section class="section" style="padding-bottom:8px">
+    <h1>{E(title)}</h1>
+    <p class="lead">{E(lead)}</p>
+    <div class="chips">{other}</div>
+    </section>
+    {''.join(poem_html(p) for p in ps)}
+    <p class="note">Bawat linggo, may bagong tula na idinadagdag dito. Para sa pinakabago, sundan ang <a href="{FB}" rel="noopener">Hangad sa Facebook</a>.</p>'''
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "inLanguage": "tl",
+              "hasPart": [{"@type": "CreativeWork", "name": p["title"], "author": {"@type": "Organization", "name": "Hangad"}, "inLanguage": "tl"} for p in ps]}
+        write(f"/tula/{t}/", page(f"/tula/{t}/", title, f"{title}: {len(ps)} orihinal na tulang Tagalog mula sa Hangad. {lead}", "/img/hugot-og.jpg", body, jsonld=ld, full_title=f"{title} | Mga Tagalog na Tula ng Hangad"))
+        idx.append(f'<a class="topic" href="/tula/{t}/"><b>{E(title)}</b><span>{len(ps)} tula</span></a>')
+    body = f'''<section class="section">
+    <h1>Mga Tula ng Hangad</h1>
+    <p class="lead">Mga orihinal na tulang Tagalog na unang lumabas sa Hangad sa Facebook. Pumili ng paksa.</p>
+    <div class="topics">{''.join(idx)}</div>
+    </section>'''
+    write("/tula/", page("/tula/", "Mga Tula ng Hangad", "Mga orihinal na tulang Tagalog tungkol sa ina, pamilya, pag-ibig, kaibigan, at sa sarili.", "/img/hugot-og.jpg", body, full_title="Mga Tagalog na Tula: para sa ina, pamilya, pag-ibig, kaibigan | Hangad"))
 
 # ---------------- printables by subcategory + facebook covers + libro
 PM = json.load(open(H + "extras/printables/printables.json"))
@@ -597,8 +600,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <p class="lead">Piliin kung para kanino, at makikita mo ang lahat ng card para sa kanya, mula Pasko hanggang kaarawan.</p>
 <div class="chips">{''.join(chips)}</div>
 </section>
-{''.join(groups)}
-<p class="note">May mga hugot lines at tula din para sa kanila: <a href="/hugot-lines/">Hugot Lines</a> · <a href="/tula/">Mga Tula</a></p>'''
+{''.join(groups)}'''
 write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card para kay Nanay, Tatay, Ate, Kuya, asawa, anak, kaibigan, katrabaho, OFW, at iba pa.", "/img/pasko/nanay.jpg", body))
 
 # ---------------- cards hub
@@ -623,7 +625,8 @@ write("/cards/", page("/cards/", "Cards", f"{total} libreng card na may maikling
 ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Cards", "Cards", "Pasko, kaarawan, kasal, graduation, Mother's Day, salamat, get well, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
 
 # old card URLs (before /cards/) keep working
-open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS))
+open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
+    + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
@@ -635,7 +638,7 @@ for k, _ in CARD_SETS:
 # "Hugot ngayong araw": 3 lines as photo images (groups that have background photos), changes with each build day
 import random as _rnd, datetime as _dt2
 _rng = _rnd.Random(_dt2.date.today().toordinal())
-_pool = [(slug(nm), t, c) for nm, ls in hugot for t, c in ls if slug(nm) in HBG and len(t) < 95]
+_pool = [(slug(nm), t, c) for nm, ls in hugot for t, c in ls if slug(nm) in HBG and len(t) < 95] if SHOW_TEXT else []
 _rng.shuffle(_pool); _pick, _seen = [], set()
 for g_, t_, c_ in _pool:
     if g_ in _seen: continue
@@ -653,7 +656,7 @@ preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
-order = ["cards", "hugot-lines", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
+order = ["cards", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
 by = {i[0]: i for i in ITEMS}
 grid = []
 for k in order:
@@ -701,13 +704,13 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Hangad", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Hangad", "sameAs": [FB]}}
-write("/", page("/", "Hangad: Libreng Downloads", "Libreng Pasko, Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, hugot lines, at dasal mula sa Hangad. May pangalan pa.", "/img/og-pasko.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at hugot lines sa Tagalog"))
+write("/", page("/", "Hangad: Libreng Downloads", "Libreng Pasko, Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, printables at dasal mula sa Hangad. May pangalan pa.", "/img/og-pasko.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at hugot lines sa Tagalog"))
 
 # ---------------- about / privacy / terms / 404
 write("/tungkol/", page("/tungkol/", "Tungkol sa Hangad", "Ang Hangad ay Facebook page ng mga orihinal na tulang Filipino tungkol sa pamilya, pag-ibig, pagkakaibigan at sa sarili.", "/img/og-pasko.jpg", f'''<section class="section prose">
 <h1>Tungkol sa Hangad</h1>
 <p>Ang Hangad ay isang Facebook page ng mga orihinal na tulang Filipino: para kay Nanay at Tatay, sa Ate na breadwinner, sa kaibigang hindi umalis, sa OFW na binibilang ang mga tulog bago umuwi, at sa sarili mong pagod pero lumalaban pa rin.</p>
-<p>Ang site na ito ang tahanan ng mga libreng download ng Hangad: mga card na may maikling tula, wallpaper, hugot lines, dasal at iba pa. Libre lahat, at walang kailangang sign-up.</p>
+<p>Ang site na ito ang tahanan ng mga libreng download ng Hangad: mga card na may maikling tula, wallpaper, printables, dasal at iba pa. Libre lahat, at walang kailangang sign-up.</p>
 <p>Ang mga tula ay may kasamang libro na rin: ang <a href="/libro/">Hangad Poetry Collection</a>.</p>
 <h2>Makipag-ugnayan</h2>
 <p>Mag-message sa <a href="{FB}" rel="noopener">Hangad sa Facebook</a>.</p>
@@ -728,14 +731,14 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 <h1>Terms</h1>
 <p><b>Libre para sa personal na gamit.</b> Puwede mong i-download, i-print, gamiting wallpaper o cover photo, at ipadala sa pamilya at kaibigan ang lahat ng nasa site na ito.</p>
 <p><b>Huwag ibenta.</b> Bawal ibenta o gamitin sa produkto (hal. damit, tasa, naka-print na card na ibinebenta) ang mga tula, larawan at file nang walang pahintulot ng Hangad.</p>
-<p><b>Huwag alisin ang credit.</b> Pakiusap, huwag tanggalin ang "hangad" at facebook.com/HangadPoetry sa mga file. Kapag nagkopya ng tula o hugot line, isama ang "Hangad".</p>
+<p><b>Huwag alisin ang credit.</b> Pakiusap, huwag tanggalin ang "hangad" at facebook.com/HangadPoetry sa mga file. Kapag nagkopya ng tula, isama ang "Hangad".</p>
 <p>© 2026 Hangad. Lahat ng tula ay orihinal na akda ng Hangad.</p>
 <p>Huling na-update: ''' + TODAY + '''</p>
 </section>'''))
 nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-pasko.jpg", '''<section class="section">
 <h1>Hindi makita ang page na ito.</h1>
 <p class="lead">Baka nailipat na. Narito ang mga pinakabinibisita:</p>
-<div class="chips"><a class="chip" href="/cards/">Cards</a><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/hugot-lines/">Hugot lines</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
+<div class="chips"><a class="chip" href="/cards/">Cards</a><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
 </section>''', crumbs=False)
 PAGES.remove("/404.html")
 open(os.path.join(R, "404.html"), "w").write(nf)
