@@ -28,7 +28,7 @@ if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: p
     for k in sets:
         sets[k]["cards"] = [c for c in sets[k]["cards"] if os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png")]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
-NEW = {"wall-art", "printables", "wallpapers", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
+NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
 
 def slug(s):
     s = s.lower().replace("'", "")
@@ -595,11 +595,14 @@ body = f'''<section class="section" style="padding-bottom:16px">
 <p class="lead">Mga linya ng tula para sa cover photo mo sa Facebook. Nasa gitna ang sulat para hindi maputol sa phone.</p>
 <a class="btn" href="{zc}" download style="align-self:flex-start">{DL}I-download lahat ({len(covers)}, ZIP)</a>
 </section>
-<section class="covers">{''.join(cf)}</section>
+<section class="section" style="padding:8px 0 0"><h2>Pasko at Bagong Taon</h2></section>
+<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" in p)}</section>
+<section class="section" style="padding:24px 0 0"><h2>Buong taon</h2></section>
+<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" not in p)}</section>
 <section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang image. Sa Facebook, pumunta sa profile mo, i-tap ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
 write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos na may mga linya mula sa mga tula ng Hangad.", "/img/facebook-covers/" + os.path.basename(covers[0])[:-4] + ".jpg", body))
 preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
-ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo.", f"{len(covers)} covers · PNG"))
+ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo. May bagong Pasko set.", f"{len(covers)} covers · PNG"))
 
 body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
