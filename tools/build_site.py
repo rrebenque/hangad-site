@@ -11,6 +11,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/hangad-repo"
 SITE = "https://hangad-site.pages.dev"
 FB = "https://www.facebook.com/HangadPoetry"
 AMAZON = "https://www.amazon.com/dp/B0HKYKTRD8"
+AMAZON2 = "https://www.amazon.com/dp/B0HQ1TTZK8"  # Tahanan, Book 2 (live Dec 2, 2026)
 TODAY = date.today().isoformat()
 E = html.escape
 
@@ -540,7 +541,16 @@ body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
 <p class="lead">Ang Hangad Poetry Collection: mga tula ng Hangad sa Filipino, may kasamang bersyon sa English.</p>
 <div class="book">
-<a href="{AMAZON}" rel="noopener" class="cover-img"><img src="/img/books/kapit-lang.jpg" alt="Cover ng librong Kapit Lang: Hold On, Hangad Poetry Collection Book 1" width="400" height="640"></a>
+<a href="{AMAZON2}" rel="noopener" class="cover-img"><img src="/img/books/tahanan.jpg" alt="Cover ng librong Tahanan: Home, Hangad Poetry Collection Book 2" width="400" height="640"></a>
+<div class="text">
+<p class="note" style="font-weight:600">Bagong labas</p>
+<h2>Tahanan: Home</h2>
+<p>Book 2. Mga tula tungkol sa pamilya: kay Nanay at Tatay, sa mga anak, sa malayo, at sa mga wala na. Sa Filipino at English. Kindle, paperback at hardcover.</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{AMAZON2}" rel="noopener">Tingnan sa Amazon</a></div>
+</div>
+</div>
+<div class="book">
+<a href="{AMAZON}" rel="noopener" class="cover-img"><img src="/img/books/kapit-lang.jpg" alt="Cover ng librong Kapit Lang: Hold On, Hangad Poetry Collection Book 1" width="400" height="640" loading="lazy"></a>
 <div class="text">
 <h2>Kapit Lang: Hold On</h2>
 <p>Book 1. Mga tula ng pag-asa, pananampalataya at lakas, sa Filipino at English. Kindle, paperback at hardcover.</p>
@@ -549,9 +559,9 @@ body = f'''<section class="section">
 </div>
 </div>
 </section>'''
-write("/libro/", page("/libro/", "Mga Libro ng Hangad", "Kapit Lang: Hold On, Hangad Poetry Collection Book 1. Mga tula ng pag-asa sa Filipino at English, sa Amazon.", "/img/books/kapit-lang.jpg", body))
+write("/libro/", page("/libro/", "Mga Libro ng Hangad", "Hangad Poetry Collection sa Amazon: Book 2 Tahanan (mga tula ng pamilya) at Book 1 Kapit Lang (mga tula ng pag-asa), sa Filipino at English.", "/img/books/tahanan.jpg", body))
 preview(H + "extras/libro-thumb.png", "img/books/thumb", (720, 900))
-ITEMS.append(("libro", "/libro/", "/img/books/thumb", "Kapit Lang, Hangad Poetry Collection Book 1", "Mga Libro ng Hangad", "Kapit Lang: mga tula ng pag-asa, sa Filipino at English.", "Kindle · paperback · hardcover"))
+ITEMS.append(("libro", "/libro/", "/img/books/thumb", "Tahanan at Kapit Lang, Hangad Poetry Collection Books 1 at 2", "Mga Libro ng Hangad", "Bago: Tahanan, mga tula ng pamilya. Kasama ang Kapit Lang.", "2 libro · Kindle · paperback · hardcover"))
 
 # ---------------- para kanino
 WHO = [
@@ -642,6 +652,7 @@ home_hugot = (f'''<section class="section" aria-labelledby="hugot-araw"><div cla
 preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
+preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
 order = ["cards", "hugot-lines", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
 by = {i[0]: i for i in ITEMS}
 grid = []
@@ -681,11 +692,11 @@ body = f'''<section class="hero">
 </section>
 {home_hugot}
 <section class="book" id="libro">
-<a href="{AMAZON}" rel="noopener" class="cover-img"><img src="/img/books/kapit-lang.jpg" alt="Cover ng librong Kapit Lang: Hold On, Hangad Poetry Collection Book 1" width="400" height="640" loading="lazy"></a>
+<a href="{AMAZON2}" rel="noopener" class="cover-img"><img src="/img/books/tahanan.jpg" alt="Cover ng librong Tahanan: Home, Hangad Poetry Collection Book 2" width="400" height="640" loading="lazy"></a>
 <div class="text">
-<h2>Gusto mo pa ng tula?</h2>
-<p>Hangad Poetry Collection, Book 1: <i>Kapit Lang</i>. Mga tula ng pag-asa, sa Filipino at English. Kindle, paperback at hardcover.</p>
-<p><a href="{AMAZON}" rel="noopener" style="font-weight:600">Tingnan sa Amazon →</a></p>
+<h2>Bagong libro: Tahanan</h2>
+<p>Hangad Poetry Collection, Book 2: <i>Tahanan</i>. 60 tula tungkol sa pamilya, kay Nanay at Tatay, sa Filipino at English. Kindle, paperback at hardcover.</p>
+<p><a href="{AMAZON2}" rel="noopener" style="font-weight:600">Tingnan sa Amazon →</a> &nbsp; <a href="/libro/">Lahat ng libro →</a></p>
 </div>
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Hangad", "url": SITE + "/", "inLanguage": "tl",
