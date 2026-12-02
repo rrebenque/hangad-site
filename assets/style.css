@@ -195,3 +195,9 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .wart .wsz{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .wart .wsz .btn{padding:8px 12px;font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cp .label{margin:10px 2px 0;font-size:15px;line-height:1.4}
+.cp .label span{color:var(--muted,#6b655c);font-size:14px}
+.cp .wsz{justify-content:flex-start}
+.cp img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent}
+.cp .label{text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink,#161616)}
+.cp .label b{font-weight:600}

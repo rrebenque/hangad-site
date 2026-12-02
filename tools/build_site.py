@@ -28,7 +28,7 @@ if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: p
     for k in sets:
         sets[k]["cards"] = [c for c in sets[k]["cards"] if os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png")]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
-NEW = {"wall-art", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
+NEW = {"wall-art", "printables", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
 
 def slug(s):
     s = s.lower().replace("'", "")
@@ -224,11 +224,10 @@ for i, (name, text) in enumerate(fb["calendar"], 1):
     cal_d.append(phone_fig(name, alt, sd, "kalendaryo-2027", n)); fd.append(sd)
     cal_l.append(phone_fig(name, alt + " (maliwanag)", sl, "kalendaryo-2027", n + "-light")); fl.append(sl)
 zd = make_zip(fd, "downloads/hangad-kalendaryo-2027.zip"); zl = make_zip(fl, "downloads/hangad-kalendaryo-2027-light.zip")
-pdfcal = copy(H + "extras/hangad-2027-wall-calendar-a4.pdf", "downloads/hangad-2027-wall-calendar-a4.pdf")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>2027 Lock Screen Calendar</h1>
 <p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may kasamang isang linya ng pag-asa. Dark o light, ikaw ang bahala.</p>
-<p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Planners</a> ang A4 wall calendar.</p>
+<p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Planners</a> ang mga A4 wall calendar.</p>
 </section>
 {tabs("".join(cal_d), "".join(cal_l), zd, zl, "12 buwan")}
 {HOWTO}'''
@@ -481,49 +480,37 @@ if SHOW_TEXT:
     </section>'''
     write("/tula/", page("/tula/", "Mga Tula ng Hangad", "Mga orihinal na tulang Tagalog tungkol sa ina, pamilya, pag-ibig, kaibigan, at sa sarili.", "/img/hugot-og.jpg", body, full_title="Mga Tagalog na Tula: para sa ina, pamilya, pag-ibig, kaibigan | Hangad"))
 
-# ---------------- printables by subcategory + facebook covers + libro
-PM = json.load(open(H + "extras/printables/printables.json"))
-PORDER = ["kalendaryo-planner"]  # Dec 2: bahay and kuwarto-ng-bata dropped; old text wall-art replaced by the abstract Wall Art category (/wall-art/)
-psecs, ptotal = [], 0
-pdfcal = copy(H + "extras/hangad-2027-wall-calendar-a4.pdf", "downloads/hangad-2027-wall-calendar-a4.pdf")
-for g in PORDER:
-    info = PM[g]; figs = []
-    if "files" in info:
-        for fi in info["files"]:
-            nm = os.path.basename(fi["png"])[:-4]
-            png = copy(fi["png"], f"downloads/printables/{g}/{nm}.png")
-            prev = preview(fi["png"], f"img/printables/{g}/{nm}", (480, 600))
-            alt = (fi["kicker"] + ": " if fi["kicker"] else "Print: ") + fi["text"].replace("|", " ")
-            figs.append(f'<figure class="card">{pic(prev, alt, 480, 600)}<div class="row"><a class="btn" href="{png}" download>I-download (8x10)</a></div></figure>')
-        zp = make_zip([fi["png"] for fi in info["files"]], f"downloads/printables/hangad-{g}-8x10.zip")
-        pdfp = copy(info["pdf"], f"downloads/printables/hangad-{g}-a4.pdf")
-        btns = f'<a class="btn" href="{zp}" download>{DL}Lahat ng 8x10 (ZIP)</a><a class="btn ghost" href="{pdfp}" download>Lahat sa A4 (PDF)</a>'
-        cover = f"img/printables/{g}/" + os.path.basename(info["files"][0]["png"])[:-4]
-    else:
-        for it in info["pdfs"]:
-            pdfp = copy(it["pdf"], f"downloads/printables/{g}/hangad-{it['slug']}-a4.pdf")
-            prev = preview(it["thumb"], f"img/printables/{g}/{it['slug']}", (480, 600))
-            figs.append(f'<figure class="card">{pic(prev, it["title"] + ", " + it["sub"], 480, 600)}<p class="label">{E(it["title"])}</p><div class="row"><a class="btn" href="{pdfp}" download>I-download (A4 PDF)</a></div></figure>')
-        btns = ""
-        cover = f"img/printables/{g}/{info['pdfs'][0]['slug']}"
-    ptotal += len(figs)
-    others = "".join(f'<a class="chip" href="/printables/{o}/">{E(PM[o]["title"])}</a>' for o in PORDER if o != g)
-    body = f'''<section class="section" style="padding-bottom:16px">
-<h1>Printables: {E(info["title"])}</h1>
-<p class="lead">{E(info["lead"])} Malaki ang file (300 dpi) para malinaw kahit naka-print.</p>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{btns}</div>
-</section>
-<section class="cards">{"".join(figs)}</section>
-<section class="section"><h2>Iba pang printables</h2><div class="chips">{others}</div></section>'''
-    write(f"/printables/{g}/", page(f"/printables/{g}/", f"Printables: {info['title']}", f"Libreng printables ng Hangad: {info['title']}. {info['lead']}", f"/{cover}.jpg", body, parent=("/printables/", "Printables")))
-    psecs.append(f'<a class="item" href="/printables/{g}/">{pic("/" + cover, info["title"], 480, 600)}<div class="in"><b>{E(info["title"])}</b><span>{E(info["lead"])}</span><small>{len(figs)} file</small></div></a>')
+# ---------------- Calendars at Planners (Dec 2 redesign; PDFs made by /home/claude/hangad/cal_build.py)
+CP = H + "calplan/"; CT = CP + "thumbs/"
+def cp_card(title, desc, thumb, btns, wh=(480, 679)):
+    prev = preview(CT + thumb, "img/calplan/" + thumb[:-4], wh)
+    links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{copy(CP + f, "downloads/calplan/" + f)}" download>{lab}</a>' for i, (lab, f) in enumerate(btns))
+    return f'<figure class="card cp">{pic(prev, title, *wh)}<p class="label"><b>{E(title)}</b><br><span>{E(desc)}</span></p><div class="row wsz">{links}</div></figure>'
+CAL3 = [("Terracotta", "terracotta"), ("Sage", "sage"), ("Dusk", "dusk")]
+cal_cards = [
+    cp_card("2027 Wall Calendar: Abstract", "13 pages, A4. Isang buwan bawat pahina, may linya ng pag-asa at mga holiday.", "w_abstract_01.jpg", [("I-download (PDF)", "hangad-2027-wall-calendar-abstract.pdf")]),
+    cp_card("2027 Wall Calendar: Photo", "13 pages, A4. May larawan ng pamilya bawat buwan.", "w_photo_05.jpg", [("I-download (PDF)", "hangad-2027-wall-calendar-photo.pdf")]),
+    cp_card("2027 Wall Calendar: Minimal", "13 pages, A4. Malinis at simple.", "w_minimal_04.jpg", [("I-download (PDF)", "hangad-2027-wall-calendar-minimal.pdf")]),
+    cp_card("2027 sa Isang Pahina", "Buong taon sa isang A4, may lahat ng holiday sa Pilipinas.", "y_terracotta.jpg", [(n, f"hangad-2027-isang-pahina-{k}.pdf") for n, k in CAL3], (679, 480)),
+    cp_card("Desk Calendar 2027", "12 maliit na card, 2 bawat A4. Gupitin at ilagay sa stand o CD case.", "d_terracotta_01.jpg", [(n, f"hangad-2027-desk-calendar-{k}.pdf") for n, k in CAL3], (679, 452)),
+]
+plan_cards = [
+    cp_card("Budget Planner", "Hati sa kinsenas at katapusan. Isang pahina, A4.", "b_abstract.jpg", [("Abstract", "hangad-budget-planner-abstract.pdf"), ("Minimal", "hangad-budget-planner-minimal.pdf")]),
+    cp_card("Ulam Planner", "Almusal, tanghalian at hapunan sa buong linggo, may listahan para sa palengke.", "m_abstract.jpg", [("Abstract", "hangad-ulam-planner-abstract.pdf"), ("Minimal", "hangad-ulam-planner-minimal.pdf")], (679, 480)),
+    cp_card("2027 Planner", "Buwanan at lingguhan, may mga holiday. A4 landscape.", "pl_abstract_m03.jpg", [("Abstract", "hangad-2027-planner-abstract.pdf"), ("Minimal", "hangad-2027-planner-minimal.pdf")], (679, 480)),
+    cp_card("Pasasalamat Journal", "30 araw ng pasasalamat at dasal. A4.", "j_abstract_00.jpg", [("Abstract", "hangad-pasasalamat-journal-abstract.pdf"), ("Minimal", "hangad-pasasalamat-journal-minimal.pdf")]),
+]
+ptotal = len(cal_cards) + len(plan_cards)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Calendars at Planners</h1>
-<p class="lead">2027 wall calendar, planner, budget sheet at gratitude journal. Libre lahat, i-print sa A4.</p>
+<p class="lead">2027 calendars na may mga holiday sa Pilipinas (Proclamation No. 1427), at mga planner para sa budget, ulam, buong taon at pasasalamat. Libre lahat, PDF na handang i-print.</p>
+<div class="chips"><a class="chip" href="#calendars">Calendars</a><a class="chip" href="#planners">Planners</a></div>
 </section>
-<section class="section"><div class="grid">{"".join(psecs)}</div></section>'''
-write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 2027 wall calendar, planner, budget sheet at gratitude journal mula sa Hangad. A4, i-print.", "/" + cover + ".jpg", body))
-ITEMS.append(("printables", "/printables/", "/" + cover, "Calendars at Planners", "Calendars at Planners", "2027 wall calendar, planner, budget at journal.", f"{ptotal} files · A4"))
+<section class="section" id="calendars"><h2>Calendars 2027</h2><section class="cards">{"".join(cal_cards)}</section></section>
+<section class="section" id="planners"><h2>Planners</h2><section class="cards">{"".join(plan_cards)}</section></section>
+<p class="note">Gusto mo ng calendar sa phone? Nasa <a href="/wallpapers/kalendaryo-2027/">Phone Wallpapers</a> ang 2027 lock screen calendar.</p>'''
+write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 2027 wall calendar (abstract, photo, minimal), desk calendar, buong taon sa isang pahina na may PH holidays, budget planner, ulam planner, 2027 planner at pasasalamat journal.", "/img/calplan/w_abstract_01.jpg", body))
+ITEMS.append(("printables", "/printables/", "/img/calplan/w_abstract_01", "Calendars at Planners", "Calendars at Planners", "2027 calendars na may PH holidays, at mga planner.", f"{ptotal} downloads · PDF"))
 
 # ---------------- Wall Art (abstract posters, Dec 2): 12 posters x 3 colorways x 3 sizes, made by wallart3.py
 WA = json.load(open(H + "wallart3/posters.json")); WA_PAL = [("terracotta", "Terracotta", "#c4704e"), ("sage", "Sage", "#80947a"), ("dusk", "Dusk", "#5c708c")]
@@ -657,7 +644,7 @@ ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /printables/ 301\n/printables/kalendaryo-planner /printables/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
