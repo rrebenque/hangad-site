@@ -653,7 +653,7 @@ body = f'''<section class="hero">
 <p class="lead">I-save, gamitin, o ipadala. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
 </div>
 <div class="feature">
-{pic("/img/pasko/hero", "Itim at puting larawan ng mesa ng Noche Buena na may bakanteng upuan", 1200, 800, lazy=False)}
+{pic("/img/pasko/hero", "Mesa ng Noche Buena na may bakanteng upuan para sa nasa malayo, at parol sa bintana", 1200, 800, lazy=False)}
 <div class="in">
 <span class="tag">Ngayong Disyembre</span>
 <h2>Pasko 2026 Cards</h2>
