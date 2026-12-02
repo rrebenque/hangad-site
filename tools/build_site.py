@@ -28,7 +28,7 @@ if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: p
     for k in sets:
         sets[k]["cards"] = [c for c in sets[k]["cards"] if os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png")]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
-NEW = {"wall-art", "printables", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
+NEW = {"wall-art", "printables", "wallpapers", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
 
 def slug(s):
     s = s.lower().replace("'", "")
@@ -205,9 +205,9 @@ HOWTO = '''<section class="how">
 <p>I-download ang image. Sa Android: buksan sa Gallery, i-tap ang three dots, tapos "Set as wallpaper" at piliin ang Lock screen. Sa iPhone: buksan sa Photos, pindutin ang Share, tapos "Use as Wallpaper".</p>
 </section>'''
 
-def tabs(dark_html, light_html, zd, zl, what, photo_html="", zp=""):
-    ph_tab = '<button class="tab" role="tab" aria-selected="false" data-tab="photo">Photo</button>' if photo_html else ""
-    ph_panel = f'''<div data-panel="photo" hidden><p class="dlall"><a class="btn" href="{zp}" download>{DL}I-download lahat ({what}, photo, ZIP)</a></p><section class="phones">{photo_html}</section></div>''' if photo_html else ""
+def tabs(dark_html, light_html, zd, zl, what, photo_html="", zp="", ph_label="Photo"):
+    ph_tab = f'<button class="tab" role="tab" aria-selected="false" data-tab="photo">{ph_label}</button>' if photo_html else ""
+    ph_panel = f'''<div data-panel="photo" hidden><p class="dlall"><a class="btn" href="{zp}" download>{DL}I-download lahat ({what}, {ph_label.lower()}, ZIP)</a></p><section class="phones">{photo_html}</section></div>''' if photo_html else ""
     return f'''<div class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" data-tab="dark">Dark</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="light">Light</button>
@@ -224,15 +224,22 @@ for i, (name, text) in enumerate(fb["calendar"], 1):
     cal_d.append(phone_fig(name, alt, sd, "kalendaryo-2027", n)); fd.append(sd)
     cal_l.append(phone_fig(name, alt + " (maliwanag)", sl, "kalendaryo-2027", n + "-light")); fl.append(sl)
 zd = make_zip(fd, "downloads/hangad-kalendaryo-2027.zip"); zl = make_zip(fl, "downloads/hangad-kalendaryo-2027-light.zip")
+P2 = H + "phone2/"
+cal_a, fa = [], []
+for i, (name, text) in enumerate(fb["calendar"], 1):
+    sa = f"{P2}calendar/hangad-2027-{i:02d}-{name.lower()}-abstract.jpg"
+    if os.path.exists(sa):
+        cal_a.append(phone_fig(name, f"{name} 2027 lock screen calendar, abstract", sa, "kalendaryo-2027", f"hangad-2027-{i:02d}-{name.lower()}-abstract")); fa.append(sa)
+za = make_zip(fa, "downloads/hangad-kalendaryo-2027-abstract.zip") if fa else ""
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>2027 Lock Screen Calendar</h1>
-<p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may kasamang isang linya ng pag-asa. Dark o light, ikaw ang bahala.</p>
+<p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may kasamang isang linya ng pag-asa at mga holiday. Dark, light o abstract, ikaw ang bahala.</p>
 <p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Planners</a> ang mga A4 wall calendar.</p>
 </section>
-{tabs("".join(cal_d), "".join(cal_l), zd, zl, "12 buwan")}
+{tabs("".join(cal_d), "".join(cal_l), zd, zl, "12 buwan", "".join(cal_a), za, "Abstract")}
 {HOWTO}'''
 write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. ", "/img/kalendaryo-2027/hangad-2027-01-enero.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
-CAL_PREV = "".join(cal_d[:4])
+CAL_PREV = "".join((cal_a or cal_d)[:4])
 ITEMS.append(("kalendaryo-2027", "/wallpapers/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · dark o light"))
 
 WG = fb.get("wallpaper_groups") or ["Lahat"]
@@ -277,15 +284,51 @@ for g in WG:
     hub_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ws)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(WG_LEAD.get(g, ""))}</p>
 <section class="phones">{"".join(hub)}</section></section>''')
+# ---- new sets (Dec 2): abstract, Pasko at Bagong Taon, home screen (made by /home/claude/hangad/phone2.py)
+WPMAP = {w[0]: w for w in fb["wallpapers"]}
+def set_label(f):
+    b = os.path.basename(f)[:-4]
+    if b.startswith("hangad-homescreen-"):
+        pt, pal = b[len("hangad-homescreen-"):].split("-")
+        return {"arches": "Arches", "hills": "Hills", "leaves": "Leaves"}[pt] + " · " + pal.capitalize(), f"Home screen wallpaper: {pt}, {pal}"
+    sl = b[len("hangad-wallpaper-"):]
+    for suf in ("-bagong-taon", "-pasko", "-abstract"):
+        if sl.endswith(suf): sl = sl[:-len(suf)]
+    t = WPMAP[sl][1]
+    return t.split("|")[0].rstrip(",."), "Phone wallpaper: " + t.replace("|", " ")
+NEWSETS = [("abstract", "Abstract", "Mga linya ng tula sa abstract design, kapareho ng Wall Art.", "abstract/*.jpg"),
+           ("pasko-at-bagong-taon", "Pasko at Bagong Taon", "Parol, bituin at paputok, may linya ng tula.", "pasko/*.jpg"),
+           ("home-screen", "Home Screen", "Walang sulat, para malinaw ang mga app mo. Arches, hills o leaves.", "home/*.jpg")]
+new_secs = []
+for sg, title, lead, pat in NEWSETS:
+    files = sorted(glob.glob(P2 + pat))
+    if not files: continue
+    figs = []
+    for f in files:
+        lab, alt = set_label(f); figs.append(phone_fig(lab, alt, f, "wallpapers/" + sg, os.path.basename(f)[:-4]))
+    z = make_zip(files, f"downloads/hangad-wallpapers-{sg}.zip")
+    body = f'''<section class="section" style="padding-bottom:16px">
+<h1>Wallpapers: {E(title)}</h1>
+<p class="lead">{len(files)} phone wallpapers. {E(lead)}</p>
+<p class="dlall"><a class="btn" href="{z}" download>{DL}I-download lahat ({len(files)}, ZIP)</a></p>
+</section>
+<section class="phones">{"".join(figs)}</section>
+{HOWTO}'''
+    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {title}", f"{len(files)} libreng phone wallpaper ng Hangad: {title.lower()}. {lead}", f"/img/wallpapers/{sg}/{os.path.basename(files[0])[:-4]}.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
+    new_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(title)}</a> <span class="sub-count">{len(files)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
+<p class="note" style="margin-top:0">{E(lead)}</p>
+<section class="phones">{"".join(figs[:4])}</section></section>''')
+    nw += len(files)
 chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g in WG)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">Wallpapers at 2027 lock screen calendar. {nw} linya mula sa mga tula ng Hangad, nakaayos ayon sa paksa, may dark, light at photo version.</p>
-<div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{chips}</div>
+<p class="lead">{nw} wallpapers at 2027 lock screen calendar: abstract, Pasko at Bagong Taon, home screen, at mga linya ng tula ayon sa paksa (dark, light o photo).</p>
+<div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{"".join(f'<a class="chip" href="/wallpapers/{sg}/">{E(t)}</a>' for sg, t, *_ in NEWSETS)}{chips}</div>
 </section>
 <section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
-<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, may linya ng pag-asa. Dark o light.</p>
+<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, may linya ng pag-asa at mga holiday. Dark, light o abstract.</p>
 <section class="phones">{CAL_PREV}</section></section>
+{"".join(new_secs)}
 {"".join(hub_secs)}
 {HOWTO}'''
 write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"Libreng 2027 lock screen calendar at {nw} phone wallpapers ng Hangad: pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at para sa sarili. Dark o light.", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli.jpg", body))
