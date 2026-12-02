@@ -223,7 +223,7 @@ MOCKS = {"cards": (["card"], "Halimbawa: greeting card ng Hangad na nakatayo sa 
          "wall-art": (["wa_sala", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
          "printables": (["calendar"], "Halimbawa: 2027 wall calendar ng Hangad na nakasabit sa pader"),
          "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
-         "panalangin": (["booklet"], "Halimbawa: Panalangin booklet ng Hangad sa mesa, may rosaryo at kape"),
+         "panalangin": (["tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
          "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
 MOCKHERO = {k: mock_hero(*v) for k, v in MOCKS.items()}
 MOCKTILE = {k: mock_tile(v[0][0]) for k, v in MOCKS.items()}
@@ -758,7 +758,7 @@ for k in order:
         continue
     _, url, img, alt, title, desc, meta = by[k]
     w, h = (720, 900)
-    grid.append(f'<a class="item" href="{url}">{badge(k)}{pic(img, alt, w, h)}<div class="in"><b>{E(title)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
+    grid.append(f'<a class="item" href="{url}">{pic(img, alt, w, h)}<div class="in"><b>{E(title)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
 latest = [by[k] for k in corder + order if k in by and k in NEW]
 strip = "".join(f'<a href="{u}">{E(t)}</a>' for _, u, _, _, t, _, _ in latest)
 who_chips = "".join(f'<a class="chip" href="/para-kanino/#{slug(w)}">{E(w)}</a>' for w, _ in WHO[:10])
@@ -778,7 +778,7 @@ body = f'''<section class="hero">
 </div>
 </div>
 </section>
-<section class="latest" aria-label="Bago sa site"><b>Bago:</b> {strip}</section>
+
 <section class="section" aria-labelledby="kanino" style="padding-bottom:8px">
 <h2 id="kanino">Para kanino?</h2>
 <div class="chips">{who_chips}<a class="chip" href="/para-kanino/">Iba pa →</a></div>
