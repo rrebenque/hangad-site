@@ -191,7 +191,7 @@ for k in READY:
 
 # ---------------- phone freebies (calendar, wallpapers; dark + light)
 def phone_fig(label, alt, src, rel_dir, name):
-    png = copy(src, f"downloads/{rel_dir}/{name}.png")
+    png = copy(src, f"downloads/{rel_dir}/{name}{os.path.splitext(src)[1]}")
     prev = preview(src, f"img/{rel_dir}/{name}", (432, 960))
     return f'''<figure class="phone">
 {pic(prev, alt, 432, 960)}
@@ -256,7 +256,7 @@ for g in WG:
         fig = phone_fig(label, alt, sd, "wallpapers", n)
         wp_d.append(fig); fd.append(sd)
         wp_l.append(phone_fig(label, alt + " (maliwanag)", sl, "wallpapers", n + "-light")); fl.append(sl)
-        sp = f"{H}out/photo/wallpapers/{n}-photo.png"
+        sp = f"{H}out/photo/wallpapers/{n}-photo.jpg"
         if os.path.exists(sp):
             wp_p.append(phone_fig(label, alt + " (may larawan)", sp, "wallpapers", n + "-photo")); fp.append(sp)
         if len(hub) < WP_SHOW:
