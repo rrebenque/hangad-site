@@ -189,3 +189,9 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .himg .hbtns{padding:12px 12px 0}
 .prayer .plabel{display:inline-block;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9e7a47;margin-bottom:2px}
 .prayer p+p{margin-top:10px}
+.wart .swatches{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.15);cursor:pointer;padding:0}
+.swatch[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #161616}
+.wart .wsz{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.wart .wsz .btn{padding:8px 12px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

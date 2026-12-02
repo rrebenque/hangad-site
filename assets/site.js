@@ -236,3 +236,12 @@
     openImg();
   });
 })();
+
+// Wall Art: color swatches switch the preview and the download links of one poster
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.swatch');
+  if (!b) return;
+  var fig = b.closest('.wart'); var pal = b.getAttribute('data-sw');
+  fig.querySelectorAll('[data-wpal]').forEach(function (p) { p.hidden = p.getAttribute('data-wpal') !== pal; });
+  fig.querySelectorAll('.swatch').forEach(function (s) { s.setAttribute('aria-pressed', s === b ? 'true' : 'false'); });
+});
