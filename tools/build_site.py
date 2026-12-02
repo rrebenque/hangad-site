@@ -704,7 +704,7 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Hangad", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Hangad", "sameAs": [FB]}}
-write("/", page("/", "Hangad: Libreng Downloads", "Libreng Pasko, Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, printables at dasal mula sa Hangad. May pangalan pa.", "/img/og-pasko.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at hugot lines sa Tagalog"))
+write("/", page("/", "Hangad: Libreng Downloads", "Libreng Pasko, Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, printables at dasal mula sa Hangad. May pangalan pa.", "/img/og-pasko.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at printables sa Tagalog"))
 
 # ---------------- about / privacy / terms / 404
 write("/tungkol/", page("/tungkol/", "Tungkol sa Hangad", "Ang Hangad ay Facebook page ng mga orihinal na tulang Filipino tungkol sa pamilya, pag-ibig, pagkakaibigan at sa sarili.", "/img/og-pasko.jpg", f'''<section class="section prose">
