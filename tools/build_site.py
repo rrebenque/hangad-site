@@ -301,37 +301,37 @@ for k in live:
     cov = preview(f"{H}out/panalangin-{k}-cover.png", f"img/panalangin/{sg}", (600, 900))
     lis = []
     for i, (p_,) in enumerate(m["days"], 1):
-        d_ = _dt.date(y_, mo_, i)
-        lis.append(f'<li class="hugot prayer" id="araw-{i}" data-date="{d_.isoformat()}"><small>{E(m["name"].split()[0])} {i} · {DAYS_TL[d_.weekday()]}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)} Amen.">Copy</button></li>')
+        d_ = _dt.date(y_, mo_, i); n_ = fb["prayers"][(i - 1) % len(fb["prayers"])]   # bedtime prayer: the 30 Sa Gabi prayers, looped
+        lis.append(f'<li class="hugot prayer" id="araw-{i}" data-date="{d_.isoformat()}"><small>{E(m["name"].split()[0])} {i} · {DAYS_TL[d_.weekday()]}</small><p><b class="plabel">Sa araw na ito</b><br>{E(p_)}</p><p><b class="plabel">Bago matulog</b><br>{E(n_)}</p><button class="copy" type="button" data-copy="{E(p_)} Amen.">Copy</button></li>')
     body = f'''<section class="section" style="padding-bottom:12px">
 <h1>{E(m["title"])}</h1>
-<p class="lead">{len(m["days"])} maikling dasal, isa bawat araw. {E(m["theme"])}. Basahin dito, kopyahin, o i-download ang PDF.</p>
+<p class="lead">Isang dasal bawat araw, at isang dasal bago matulog. {E(m["theme"])}. Basahin dito, o i-download ang PDF booklet.</p>
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Share</button><a class="btn ghost" href="#" data-today>Panalangin ngayong araw</a></div>
 </section>
 <section class="hgroup"><ul>{"".join(lis)}</ul></section>
-<p class="note">Iba pang panalangin: <a href="/panalangin/">Lahat ng panalangin</a> · <a href="/panalangin/sa-gabi/">Panalangin sa Gabi</a></p>'''
+<p class="note"><a href="/panalangin/">Lahat ng panalangin</a></p>'''
     write(f"/panalangin/{sg}/", page(f"/panalangin/{sg}/", m["title"], f"{len(m['days'])} maikling dasal para sa bawat araw ng {m['name']}, libreng PDF mula sa Hangad.", f"/img/panalangin/{sg}.jpg", body, parent=("/panalangin/", "Panalangin")))
-    cards.append(f'<a class="item" href="/panalangin/{sg}/">{pic(cov, "Cover ng " + m["title"], 600, 851)}<div class="in"><b>{E(m["name"])}</b><span>{E(m["theme"])}.</span><small>{len(m["days"])} panalangin · PDF</small></div></a>')
-# Panalangin sa Gabi (moved to /panalangin/sa-gabi/)
-pdf = copy(H + "out/hangad-panalangin-sa-gabi.pdf", "downloads/hangad-panalangin-sa-gabi.pdf")
-np_ = len(fb["prayers"])
-cov = preview(H + "out/panalangin-cover.png", "img/panalangin/cover", (600, 900))
-lis = "".join(f'<li class="hugot prayer"><small>Gabi {i}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)}">Copy</button></li>' for i, p_ in enumerate(fb["prayers"], 1))
-body = f'''<section class="section" style="padding-bottom:12px">
-<h1>Panalangin sa Gabi</h1>
-<p class="lead">{np_} maikling dasal bago matulog. Madaling basahin sa phone, o i-print.</p>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Share</button></div>
-</section>
-<section class="hgroup"><ul>{lis}</ul></section>'''
-write("/panalangin/sa-gabi/", page("/panalangin/sa-gabi/", "Panalangin sa Gabi", f"{np_} maikling dasal bago matulog, libreng PDF mula sa Hangad.", "/img/panalangin/cover.jpg", body, parent=("/panalangin/", "Panalangin")))
-cards.append(f'<a class="item" href="/panalangin/sa-gabi/">{pic(cov, "Cover ng Panalangin sa Gabi", 600, 851)}<div class="in"><b>Panalangin sa Gabi</b><span>Maikling dasal bago matulog.</span><small>{np_} panalangin · PDF</small></div></a>')
+    cards.append(f'<a class="item" href="/panalangin/{sg}/">{pic(cov, "Cover ng " + m["title"], 600, 851)}<div class="in"><b>{E(m["name"])}</b><span>{E(m["theme"])}.</span><small>{len(m["days"])} araw · may dasal bago matulog · PDF</small></div></a>')
+if False:  # Panalangin sa Gabi page removed Dec 2 (user): its 30 prayers are now the "Bago matulog" part of each monthly booklet (moved to /panalangin/sa-gabi/)
+    pdf = copy(H + "out/hangad-panalangin-sa-gabi.pdf", "downloads/hangad-panalangin-sa-gabi.pdf")
+    np_ = len(fb["prayers"])
+    cov = preview(H + "out/panalangin-cover.png", "img/panalangin/cover", (600, 900))
+    lis = "".join(f'<li class="hugot prayer"><small>Gabi {i}</small><p>{E(p_)}</p><button class="copy" type="button" data-copy="{E(p_)}">Copy</button></li>' for i, p_ in enumerate(fb["prayers"], 1))
+    body = f'''<section class="section" style="padding-bottom:12px">
+    <h1>Panalangin sa Gabi</h1>
+    <p class="lead">{np_} maikling dasal bago matulog. Madaling basahin sa phone, o i-print.</p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{pdf}" download>{DL}I-download ang PDF</a><button class="btn ghost" type="button" data-share="{pdf}">Share</button></div>
+    </section>
+    <section class="hgroup"><ul>{lis}</ul></section>'''
+    write("/panalangin/sa-gabi/", page("/panalangin/sa-gabi/", "Panalangin sa Gabi", f"{np_} maikling dasal bago matulog, libreng PDF mula sa Hangad.", "/img/panalangin/cover.jpg", body, parent=("/panalangin/", "Panalangin")))
+    cards.append(f'<a class="item" href="/panalangin/sa-gabi/">{pic(cov, "Cover ng Panalangin sa Gabi", 600, 851)}<div class="in"><b>Panalangin sa Gabi</b><span>Maikling dasal bago matulog.</span><small>{np_} panalangin · PDF</small></div></a>')
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Panalangin</h1>
-<p class="lead">Isang maikling dasal bawat araw ng buwan, at mga dasal bago matulog. Laging may panalangin para sa buwang ito at sa susunod.</p>
+<p class="lead">Buwanang booklet: isang dasal bawat araw, at isang dasal bago matulog. Laging may panalangin para sa buwang ito at sa susunod.</p>
 </section>
 <section class="section"><div class="grid">{"".join(cards)}</div></section>'''
-write("/panalangin/", page("/panalangin/", "Panalangin", "Libreng buwanang panalangin (isa bawat araw) at Panalangin sa Gabi mula sa Hangad, PDF at kopyahin.", f"/img/panalangin/{slug(MP[live[0]]['name'])}.jpg" if live else "/img/panalangin/cover.jpg", body))
-ITEMS.append(("panalangin", "/panalangin/", f"/img/panalangin/{slug(MP[live[0]]['name'])}" if live else "/img/panalangin/cover", "Panalangin", "Panalangin", "Isang dasal bawat araw ng buwan, at dasal bago matulog.", " · ".join(MP[k]["name"] for k in live) + " · Sa Gabi"))
+write("/panalangin/", page("/panalangin/", "Panalangin", "Libreng buwanang panalangin mula sa Hangad: isang dasal bawat araw at isang dasal bago matulog, PDF booklet.", f"/img/panalangin/{slug(MP[live[0]]['name'])}.jpg" if live else "/img/panalangin/cover.jpg", body))
+ITEMS.append(("panalangin", "/panalangin/", f"/img/panalangin/{slug(MP[live[0]]['name'])}" if live else "/img/panalangin/cover", "Panalangin", "Panalangin", "Isang dasal bawat araw ng buwan, at dasal bago matulog.", " · ".join(MP[k]["name"] for k in live)))
 
 # ---------------- hugot lines (main page: a few per group + "See more" to /hugot-lines/<group>/)
 HUGOT_SHOW = 3
@@ -626,7 +626,7 @@ ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
