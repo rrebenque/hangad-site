@@ -226,14 +226,15 @@ for i, (name, text) in enumerate(fb["calendar"], 1):
 zd = make_zip(fd, "downloads/hangad-kalendaryo-2027.zip"); zl = make_zip(fl, "downloads/hangad-kalendaryo-2027-light.zip")
 pdfcal = copy(H + "extras/hangad-2027-wall-calendar-a4.pdf", "downloads/hangad-2027-wall-calendar-a4.pdf")
 body = f'''<section class="section" style="padding-bottom:16px">
-<h1>2027 Phone Calendar</h1>
+<h1>2027 Lock Screen Calendar</h1>
 <p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may kasamang isang linya ng pag-asa. Dark o light, ikaw ang bahala.</p>
-<p class="note">May wall calendar din: <a href="{pdfcal}" download>I-download ang A4 version (PDF, 13 pages)</a>.</p>
+<p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/kalendaryo-planner/">Printables</a> ang A4 wall calendar.</p>
 </section>
 {tabs("".join(cal_d), "".join(cal_l), zd, zl, "12 buwan")}
 {HOWTO}'''
-write("/kalendaryo-2027/", page("/kalendaryo-2027/", "2027 Phone Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. May A4 wall calendar din.", "/img/kalendaryo-2027/hangad-2027-01-enero.jpg", body))
-ITEMS.append(("kalendaryo-2027", "/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · dark o light"))
+write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. ", "/img/kalendaryo-2027/hangad-2027-01-enero.jpg", body, parent=("/wallpapers/", "Para sa Phone")))
+CAL_PREV = "".join(cal_d[:4])
+ITEMS.append(("kalendaryo-2027", "/wallpapers/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · dark o light"))
 
 WG = fb.get("wallpaper_groups") or ["Lahat"]
 WG_LEAD = {"Pag-asa at Lakas": "Para sa mga araw na gusto mo nang sumuko.", "Pamilya": "Para kay Nanay, Tatay, sa kapatid at sa buong tahanan.",
@@ -273,20 +274,23 @@ for g in WG:
 <section class="section"><h2>Iba pang wallpapers</h2><div class="chips">{others}</div></section>
 {HOWTO}'''
     first = f"hangad-wallpaper-{ws[0][0]}"
-    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ws)} libreng phone wallpaper ng Hangad: {g.lower()}. Dark, light o may photo.", f"/img/wallpapers/{first}.jpg", body, parent=("/wallpapers/", "Wallpapers")))
+    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ws)} libreng phone wallpaper ng Hangad: {g.lower()}. Dark, light o may photo.", f"/img/wallpapers/{first}.jpg", body, parent=("/wallpapers/", "Para sa Phone")))
     hub_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ws)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(WG_LEAD.get(g, ""))}</p>
 <section class="phones">{"".join(hub)}</section></section>''')
 chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g in WG)
 body = f'''<section class="section" style="padding-bottom:8px">
-<h1>Phone Wallpapers</h1>
-<p class="lead">{nw} linya mula sa mga tula ng Hangad para sa lock screen mo, nakaayos ayon sa paksa. Bawat isa ay may dark, light at photo version.</p>
-<div class="chips">{chips}</div>
+<h1>Para sa Phone</h1>
+<p class="lead">Wallpapers at 2027 lock screen calendar. {nw} linya mula sa mga tula ng Hangad, nakaayos ayon sa paksa, may dark, light at photo version.</p>
+<div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{chips}</div>
 </section>
+<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
+<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, may linya ng pag-asa. Dark o light.</p>
+<section class="phones">{CAL_PREV}</section></section>
 {"".join(hub_secs)}
 {HOWTO}'''
-write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"{nw} libreng phone wallpapers ng Hangad: pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at para sa sarili. Dark o light.", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli.jpg", body))
-ITEMS.append(("wallpapers", "/wallpapers/", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli", "Phone Wallpapers", "Phone Wallpapers", "Pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at sarili.", f"{len(WG)} topics · {nw} wallpapers"))
+write("/wallpapers/", page("/wallpapers/", "Para sa Phone", f"Libreng 2027 lock screen calendar at {nw} phone wallpapers ng Hangad: pag-asa, pamilya, pag-ibig, pananampalataya, Pasko at para sa sarili. Dark o light.", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli.jpg", body))
+ITEMS.append(("wallpapers", "/wallpapers/", "/img/wallpapers/hangad-wallpaper-hindi-ka-nahuhuli-photo", "Para sa Phone: wallpapers at 2027 lock screen calendar", "Para sa Phone", "Wallpapers at 2027 lock screen calendar.", f"{nw} wallpapers · 12-month calendar"))
 
 # ---------------- prayers: hub + monthly (current and next month only) + Panalangin sa Gabi
 import datetime as _dt
@@ -505,21 +509,21 @@ for g in PORDER:
     ptotal += len(figs)
     others = "".join(f'<a class="chip" href="/printables/{o}/">{E(PM[o]["title"])}</a>' for o in PORDER if o != g)
     body = f'''<section class="section" style="padding-bottom:16px">
-<h1>Para i-print: {E(info["title"])}</h1>
+<h1>Printables: {E(info["title"])}</h1>
 <p class="lead">{E(info["lead"])} Malaki ang file (300 dpi) para malinaw kahit naka-print.</p>
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{btns}</div>
 </section>
 <section class="cards">{"".join(figs)}</section>
 <section class="section"><h2>Iba pang printables</h2><div class="chips">{others}</div></section>'''
-    write(f"/printables/{g}/", page(f"/printables/{g}/", f"Para i-print: {info['title']}", f"Libreng printables ng Hangad: {info['title']}. {info['lead']}", f"/{cover}.jpg", body, parent=("/printables/", "Para i-print")))
+    write(f"/printables/{g}/", page(f"/printables/{g}/", f"Printables: {info['title']}", f"Libreng printables ng Hangad: {info['title']}. {info['lead']}", f"/{cover}.jpg", body, parent=("/printables/", "Printables")))
     psecs.append(f'<a class="item" href="/printables/{g}/">{pic("/" + cover, info["title"], 480, 600)}<div class="in"><b>{E(info["title"])}</b><span>{E(info["lead"])}</span><small>{len(figs)} file</small></div></a>')
 body = f'''<section class="section" style="padding-bottom:8px">
-<h1>Para i-print</h1>
+<h1>Printables</h1>
 <p class="lead">Mga linya ng tula na pwedeng i-frame, at kalendaryo at planner. Libre lahat, i-print at i-frame.</p>
 </section>
 <section class="section"><div class="grid">{"".join(psecs)}</div></section>'''
-write("/printables/", page("/printables/", "Para i-print", "Libreng printables ng Hangad: wall art 8x10, 2027 calendar, planner at budget sheet.", "/img/printables/wall-art/hangad-print-tahanan-8x10.jpg", body))
-ITEMS.append(("printables", "/printables/", "/img/printables/wall-art/hangad-print-nanay-8x10", "Para i-print", "Para i-print", "Wall art, kalendaryo at planner.", f"{len(PORDER)} topics · {ptotal} files"))
+write("/printables/", page("/printables/", "Printables", "Libreng printables ng Hangad: wall art 8x10, 2027 calendar, planner at budget sheet.", "/img/printables/wall-art/hangad-print-tahanan-8x10.jpg", body))
+ITEMS.append(("printables", "/printables/", "/img/printables/wall-art/hangad-print-nanay-8x10", "Printables: wall art, wall calendar at planner", "Printables", "Wall art, 2027 wall calendar at planner.", f"{len(PORDER)} topics · {ptotal} files"))
 
 covers = sorted(glob.glob(H + "extras/covers/*.png"))
 cf = []
@@ -626,7 +630,7 @@ ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
@@ -656,7 +660,7 @@ preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
-order = ["cards", "kalendaryo-2027", "wallpapers", "panalangin", "facebook-covers", "printables"]
+order = ["cards", "wallpapers", "panalangin", "facebook-covers", "printables"]
 by = {i[0]: i for i in ITEMS}
 grid = []
 for k in order:
