@@ -205,6 +205,29 @@ HOWTO = '''<section class="how">
 <p>I-download ang image. Sa Android: buksan sa Gallery, i-tap ang three dots, tapos "Set as wallpaper" at piliin ang Lock screen. Sa iPhone: buksan sa Photos, pindutin ang Share, tapos "Use as Wallpaper".</p>
 </section>'''
 
+# ---------------- mockups (Dec 3): ChatGPT scenes with a green placeholder + real designs, made by /home/claude/hangad/mock_comp.py
+MK = H + "mockups/out/"
+def mock_tile(name):
+    src = MK + name + ".jpg"; im = Image.open(src).convert("RGB"); w, h = im.size
+    tw = min(w, int(h * 0.8)); th = int(tw / 0.8); l = (w - tw) // 2; t = max(0, (h - th) // 2)
+    cp = MK + "tile-" + name + ".jpg"; im.crop((l, t, l + tw, t + th)).save(cp, quality=90)
+    return preview(cp, "img/mockups/tile-" + name, (720, 900))
+def mock_hero(names, alt):
+    figs = ""
+    for n in names:
+        rel = preview(MK + n + ".jpg", "img/mockups/" + n, (1000, 1250)); w_, h_ = Image.open(R + rel + ".jpg").size
+        figs += f'<figure class="mock">{pic(rel, alt, w_, h_)}</figure>'
+
+    return f'<div class="mockrow n{len(names)}">{figs}</div>'
+MOCKS = {"cards": (["card"], "Halimbawa: greeting card ng Hangad na nakatayo sa mesa"),
+         "wall-art": (["wa_sala", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
+         "printables": (["calendar"], "Halimbawa: 2027 wall calendar ng Hangad na nakasabit sa pader"),
+         "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
+         "panalangin": (["booklet"], "Halimbawa: Panalangin booklet ng Hangad sa mesa, may rosaryo at kape"),
+         "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
+MOCKHERO = {k: mock_hero(*v) for k, v in MOCKS.items()}
+MOCKTILE = {k: mock_tile(v[0][0]) for k, v in MOCKS.items()}
+
 def tabs(dark_html, light_html, zd, zl, what, photo_html="", zp="", ph_label="Photo"):
     ph_tab = f'<button class="tab" role="tab" aria-selected="false" data-tab="photo">{ph_label}</button>' if photo_html else ""
     ph_panel = f'''<div data-panel="photo" hidden><p class="dlall"><a class="btn" href="{zp}" download>{DL}I-download lahat ({what}, {ph_label.lower()}, ZIP)</a></p><section class="phones">{photo_html}</section></div>''' if photo_html else ""
@@ -323,6 +346,7 @@ chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for 
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
 <p class="lead">{nw} wallpapers at 2027 lock screen calendar: abstract, Pasko at Bagong Taon, home screen, at mga linya ng tula ayon sa paksa (dark, light o photo).</p>
+{MOCKHERO["wallpapers"]}
 <div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{"".join(f'<a class="chip" href="/wallpapers/{sg}/">{E(t)}</a>' for sg, t, *_ in NEWSETS)}{chips}</div>
 </section>
 <section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
@@ -374,6 +398,7 @@ if False:  # Panalangin sa Gabi page removed Dec 2 (user): its 30 prayers are no
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Panalangin</h1>
 <p class="lead">Buwanang booklet: isang dasal bawat araw, at isang dasal bago matulog. Laging may panalangin para sa buwang ito at sa susunod.</p>
+{MOCKHERO["panalangin"]}
 </section>
 <section class="section"><div class="grid">{"".join(cards)}</div></section>'''
 write("/panalangin/", page("/panalangin/", "Panalangin", "Libreng buwanang panalangin mula sa Hangad: isang dasal bawat araw at isang dasal bago matulog, PDF booklet.", f"/img/panalangin/{slug(MP[live[0]]['name'])}.jpg" if live else "/img/panalangin/cover.jpg", body))
@@ -547,6 +572,7 @@ ptotal = len(cal_cards) + len(plan_cards)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Calendars at Planners</h1>
 <p class="lead">2027 calendars na may mga holiday sa Pilipinas (Proclamation No. 1427), at mga planner para sa budget, ulam, buong taon at pasasalamat. Libre lahat, PDF na handang i-print.</p>
+{MOCKHERO["printables"]}
 <div class="chips"><a class="chip" href="#calendars">Calendars</a><a class="chip" href="#planners">Planners</a></div>
 </section>
 <section class="section" id="calendars"><h2>Calendars 2027</h2><section class="cards">{"".join(cal_cards)}</section></section>
@@ -574,6 +600,7 @@ zbtn = "".join(f'<a class="btn{" ghost" if i else ""}" href="{z}" download>{DL}L
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wall Art</h1>
 <p class="lead">{len(WA)} posters na may linya mula sa mga tula ng Hangad. Pumili ng kulay na bagay sa pader mo: terracotta, sage o dusk. May 8x10, A4 at 11x14, 300 dpi para malinaw kahit naka-print.</p>
+{MOCKHERO["wall-art"]}
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{zbtn}</div>
 </section>
 <section class="cards">{"".join(figs)}</section>
@@ -593,6 +620,7 @@ zc = make_zip(covers, "downloads/hangad-facebook-covers.zip")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Facebook Cover Photos</h1>
 <p class="lead">Mga linya ng tula para sa cover photo mo sa Facebook. Nasa gitna ang sulat para hindi maputol sa phone.</p>
+{MOCKHERO["facebook-covers"]}
 <a class="btn" href="{zc}" download style="align-self:flex-start">{DL}I-download lahat ({len(covers)}, ZIP)</a>
 </section>
 <section class="section" style="padding:8px 0 0"><h2>Pasko at Bagong Taon</h2></section>
@@ -679,6 +707,7 @@ total = sum(n for _, n in CARD_SETS)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Greeting Cards</h1>
 <p class="lead">Mga card na may maikling tula para sa bawat okasyon. Pumili ng okasyon, lagyan ng pangalan kung gusto mo, tapos i-download o i-share.</p>
+{MOCKHERO["cards"]}
 <div class="chips">{"".join(f'<a class="chip" href="/cards/{k}/">{E(sets[k]["title"])}</a>' for k in corder)}</div>
 </section>
 <section class="section" aria-label="Mga okasyon">
@@ -720,6 +749,7 @@ preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
+ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2])) + tuple(it[3:]) for it in ITEMS]
 order = ["cards", "wall-art", "printables", "wallpapers", "panalangin", "facebook-covers"]
 by = {i[0]: i for i in ITEMS}
 grid = []
