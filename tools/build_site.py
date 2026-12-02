@@ -204,11 +204,14 @@ HOWTO = '''<section class="how">
 <p>I-download ang image. Sa Android: buksan sa Gallery, i-tap ang three dots, tapos "Set as wallpaper" at piliin ang Lock screen. Sa iPhone: buksan sa Photos, pindutin ang Share, tapos "Use as Wallpaper".</p>
 </section>'''
 
-def tabs(dark_html, light_html, zd, zl, what):
+def tabs(dark_html, light_html, zd, zl, what, photo_html="", zp=""):
+    ph_tab = '<button class="tab" role="tab" aria-selected="false" data-tab="photo">Photo</button>' if photo_html else ""
+    ph_panel = f'''<div data-panel="photo" hidden><p class="dlall"><a class="btn" href="{zp}" download>{DL}I-download lahat ({what}, photo, ZIP)</a></p><section class="phones">{photo_html}</section></div>''' if photo_html else ""
     return f'''<div class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" data-tab="dark">Dark</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="light">Light</button>
-</div>
+{ph_tab}
+</div>{ph_panel}
 <div data-panel="dark"><p class="dlall"><a class="btn" href="{zd}" download>{DL}I-download lahat ({what}, dark, ZIP)</a></p><section class="phones">{dark_html}</section></div>
 <div data-panel="light" hidden><p class="dlall"><a class="btn" href="{zl}" download>{DL}I-download lahat ({what}, light, ZIP)</a></p><section class="phones">{light_html}</section></div>'''
 
@@ -243,6 +246,7 @@ for g in WG:
         continue
     sg = slug(g)
     wp_d, wp_l, fd, fl, hub = [], [], [], [], []
+    wp_p, fp = [], []
     for w in ws:
         sl_, text, credit = w[0], w[1], w[2]
         n = f"hangad-wallpaper-{sl_}"
@@ -252,26 +256,30 @@ for g in WG:
         fig = phone_fig(label, alt, sd, "wallpapers", n)
         wp_d.append(fig); fd.append(sd)
         wp_l.append(phone_fig(label, alt + " (maliwanag)", sl, "wallpapers", n + "-light")); fl.append(sl)
+        sp = f"{H}out/photo/wallpapers/{n}-photo.png"
+        if os.path.exists(sp):
+            wp_p.append(phone_fig(label, alt + " (may larawan)", sp, "wallpapers", n + "-photo")); fp.append(sp)
         if len(hub) < WP_SHOW:
             hub.append(fig)
     zd = make_zip(fd, f"downloads/hangad-wallpapers-{sg}.zip"); zl = make_zip(fl, f"downloads/hangad-wallpapers-{sg}-light.zip")
+    zp = make_zip(fp, f"downloads/hangad-wallpapers-{sg}-photo.zip") if fp else ""
     others = "".join(f'<a class="chip" href="/wallpapers/{slug(o)}/">{E(o)}</a>' for o in WG if o != g)
     body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wallpapers: {E(g)}</h1>
-<p class="lead">{len(ws)} phone wallpaper. {E(WG_LEAD.get(g, ""))} Dark o light, ikaw ang bahala.</p>
+<p class="lead">{len(ws)} phone wallpapers. {E(WG_LEAD.get(g, ""))} Dark, light o may photo, ikaw ang bahala.</p>
 </section>
-{tabs("".join(wp_d), "".join(wp_l), zd, zl, f"{len(ws)} wallpaper")}
+{tabs("".join(wp_d), "".join(wp_l), zd, zl, f"{len(ws)} wallpapers", "".join(wp_p), zp)}
 <section class="section"><h2>Iba pang wallpapers</h2><div class="chips">{others}</div></section>
 {HOWTO}'''
     first = f"hangad-wallpaper-{ws[0][0]}"
-    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ws)} libreng phone wallpaper ng Hangad: {g.lower()}. Dark o light.", f"/img/wallpapers/{first}.jpg", body, parent=("/wallpapers/", "Wallpapers")))
+    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ws)} libreng phone wallpaper ng Hangad: {g.lower()}. Dark, light o may photo.", f"/img/wallpapers/{first}.jpg", body, parent=("/wallpapers/", "Wallpapers")))
     hub_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ws)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(WG_LEAD.get(g, ""))}</p>
 <section class="phones">{"".join(hub)}</section></section>''')
 chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g in WG)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">{nw} linya mula sa mga tula ng Hangad para sa lock screen mo, nakaayos ayon sa paksa. Bawat isa ay may dark at light version.</p>
+<p class="lead">{nw} linya mula sa mga tula ng Hangad para sa lock screen mo, nakaayos ayon sa paksa. Bawat isa ay may dark, light at photo version.</p>
 <div class="chips">{chips}</div>
 </section>
 {"".join(hub_secs)}
