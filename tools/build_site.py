@@ -479,7 +479,7 @@ if SHOW_TEXT:
 
 # ---------------- printables by subcategory + facebook covers + libro
 PM = json.load(open(H + "extras/printables/printables.json"))
-PORDER = ["wall-art", "bahay", "kuwarto-ng-bata", "kalendaryo-planner"]
+PORDER = ["wall-art", "kalendaryo-planner"]  # bahay and kuwarto-ng-bata dropped Dec 2 (user); new posters go in wall-art
 psecs, ptotal = [], 0
 pdfcal = copy(H + "extras/hangad-2027-wall-calendar-a4.pdf", "downloads/hangad-2027-wall-calendar-a4.pdf")
 for g in PORDER:
@@ -515,11 +515,11 @@ for g in PORDER:
     psecs.append(f'<a class="item" href="/printables/{g}/">{pic("/" + cover, info["title"], 480, 600)}<div class="in"><b>{E(info["title"])}</b><span>{E(info["lead"])}</span><small>{len(figs)} file</small></div></a>')
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Para i-print</h1>
-<p class="lead">Mga linya ng tula, dasal para sa bahay, prints para sa kuwarto ng bata, at kalendaryo at planner. Libre lahat, i-print at i-frame.</p>
+<p class="lead">Mga linya ng tula na pwedeng i-frame, at kalendaryo at planner. Libre lahat, i-print at i-frame.</p>
 </section>
 <section class="section"><div class="grid">{"".join(psecs)}</div></section>'''
-write("/printables/", page("/printables/", "Para i-print", "Libreng printables ng Hangad: wall art 8x10, dasal para sa bahay, prints para sa kuwarto ng bata, 2027 calendar, planner at budget sheet.", "/img/printables/wall-art/hangad-print-tahanan-8x10.jpg", body))
-ITEMS.append(("printables", "/printables/", "/img/printables/wall-art/hangad-print-nanay-8x10", "Para i-print", "Para i-print", "Wall art, dasal sa bahay, kuwarto ng bata, kalendaryo at planner.", f"{len(PORDER)} topics · {ptotal} files"))
+write("/printables/", page("/printables/", "Para i-print", "Libreng printables ng Hangad: wall art 8x10, 2027 calendar, planner at budget sheet.", "/img/printables/wall-art/hangad-print-tahanan-8x10.jpg", body))
+ITEMS.append(("printables", "/printables/", "/img/printables/wall-art/hangad-print-nanay-8x10", "Para i-print", "Para i-print", "Wall art, kalendaryo at planner.", f"{len(PORDER)} topics · {ptotal} files"))
 
 covers = sorted(glob.glob(H + "extras/covers/*.png"))
 cf = []
@@ -626,7 +626,7 @@ ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
