@@ -28,7 +28,7 @@ if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: p
     for k in sets:
         sets[k]["cards"] = [c for c in sets[k]["cards"] if os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png")]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
-NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "salamat", "pagaling", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers"}
+NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "binyag", "bagong-bahay", "retirement", "bagong-taon"}
 
 def slug(s):
     s = s.lower().replace("'", "")
@@ -221,7 +221,7 @@ def mock_hero(names, alt):
     return f'<div class="mockrow n{len(names)}">{figs}</div>'
 MOCKS = {"cards": (["card"], "Halimbawa: greeting card ng Hangad na nakatayo sa mesa"),
          "wall-art": (["wa_sala", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
-         "printables": (["calendar"], "Halimbawa: 2027 wall calendar ng Hangad na nakasabit sa pader"),
+         "printables": (["calendar", "planner"], "Halimbawa: 2027 wall calendar at planner ng Hangad"),
          "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
          "panalangin": (["tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
          "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
@@ -696,7 +696,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card para kay Nanay, Tatay, Ate, Kuya, asawa, anak, kaibigan, katrabaho, OFW, at iba pa.", "/img/pasko/nanay.jpg", body))
 
 # ---------------- cards hub
-CARD_ORDER = ["pasko", "bagong-taon", "kaarawan", "puso", "anibersaryo", "kasal", "graduation", "mothers-day", "fathers-day", "teachers", "salamat", "pagaling", "paalis", "pakikiramay"]
+CARD_ORDER = ["pasko", "bagong-taon", "kaarawan", "puso", "anibersaryo", "kasal", "binyag", "bagong-bahay", "graduation", "mothers-day", "fathers-day", "teachers", "retirement", "salamat", "pagaling", "paalis", "pakikiramay"]
 by0 = {i[0]: i for i in ITEMS}
 corder = [k for k in CARD_ORDER if k in by0] + [k for k, _ in CARD_SETS if k not in CARD_ORDER]
 ctiles = []
@@ -714,8 +714,8 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <div class="grid">{"".join(ctiles)}</div>
 </section>
 <p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
-write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng card na may maikling tula: Pasko, Bagong Taon, kaarawan, anibersaryo, kasal, graduation, Mother's Day, Father's Day, Teacher's Day, salamat, get well, paalam at pakikiramay. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
-ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Greeting Cards", "Greeting Cards", "Pasko, kaarawan, kasal, graduation, Mother's Day, salamat, get well, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
+write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng card na may maikling tula: Pasko, Bagong Taon, kaarawan, anibersaryo, kasal, binyag, bagong bahay, graduation, Mother's Day, Father's Day, Teacher's Day, retirement, salamat, get well, paalam at pakikiramay. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
+ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Greeting Cards", "Greeting Cards", "Pasko, kaarawan, kasal, binyag, bagong bahay, graduation, retirement, salamat, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
