@@ -28,7 +28,7 @@ if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: p
     for k in sets:
         sets[k]["cards"] = [c for c in sets[k]["cards"] if os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png")]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
-NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "binyag", "bagong-bahay", "retirement", "bagong-taon"}
+NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "binyag", "bagong-bahay", "retirement", "bagong-taon", "komiks"}
 
 def slug(s):
     s = s.lower().replace("'", "")
@@ -632,6 +632,19 @@ write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "L
 preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
 ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo. May bagong Pasko set.", f"{len(covers)} covers · PNG"))
 
+# ---------------- Komiks (Dec 11): complete story #1 as a free PDF
+kpdf = copy(H + "extras/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf", "downloads/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf")
+kcov = preview(H + "extras/komiks/cover-silid.jpg", "img/komiks/silid", (720, 900))
+body = f'''<section class="section" style="padding-bottom:12px">
+<h1>Komiks</h1>
+<p class="lead">Kumpletong kuwento ng Hangad Komiks, sa isang libreng PDF. Basahin sa phone o i-save para mamaya.</p>
+</section>
+<section class="section"><div class="grid"><a class="item" href="{kpdf}" download>{pic(kcov, "Cover ng komiks na Ang Silid sa Dulo ng Pasilyo", 720, 900)}<div class="in"><b>Ang Silid sa Dulo ng Pasilyo</b><span>Barrio, 1974. May silid na hindi dapat buksan.</span><small>10 kabanata · 35 pahina · PDF</small></div></a></div></section>
+<section class="section" style="padding-top:0"><a class="btn" href="{kpdf}" download>{DL}I-download ang PDF</a> &nbsp; <button class="btn ghost" type="button" data-share="{kpdf}">Share</button></section>
+<p class="note">Kathang-isip ang kuwento. Mas marami pang tula at kuwento sa <a href="https://facebook.com/HangadPoetry" rel="noopener">facebook.com/HangadPoetry</a>.</p>'''
+write("/komiks/", page("/komiks/", "Komiks", "Libreng PDF ng kumpletong komiks na Ang Silid sa Dulo ng Pasilyo, 10 kabanata mula sa Hangad Komiks.", "/img/komiks/silid.jpg", body))
+ITEMS.append(("komiks", "/komiks/", "/img/komiks/silid", "Cover ng komiks na Ang Silid sa Dulo ng Pasilyo", "Komiks", "Ang kumpletong kuwento: Ang Silid sa Dulo ng Pasilyo.", "10 kabanata · 35 pahina · PDF"))
+
 body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
 <p class="lead">Ang Hangad Poetry Collection: mga tula ng Hangad sa Filipino, may kasamang bersyon sa English.</p>
@@ -750,7 +763,7 @@ preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2])) + tuple(it[3:]) for it in ITEMS]
-order = ["cards", "wall-art", "printables", "wallpapers", "panalangin", "facebook-covers"]
+order = ["cards", "wall-art", "printables", "wallpapers", "panalangin", "facebook-covers", "komiks"]
 by = {i[0]: i for i in ITEMS}
 grid = []
 for k in order:
