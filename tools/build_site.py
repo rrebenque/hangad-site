@@ -635,15 +635,17 @@ ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thum
 # ---------------- Komiks (Dec 11): complete story #1 as a free PDF
 kpdf = copy(H + "extras/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf", "downloads/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf")
 kcov = preview(H + "extras/komiks/cover-silid.jpg", "img/komiks/silid", (720, 900))
+kpdf2 = copy(H + "extras/komiks/hangad-komiks-siyam-na-gabi.pdf", "downloads/komiks/hangad-komiks-siyam-na-gabi.pdf")
+kcov2 = preview(H + "extras/komiks/cover-siyam.jpg", "img/komiks/siyam", (720, 900))
 body = f'''<section class="section" style="padding-bottom:12px">
 <h1>Komiks</h1>
-<p class="lead">Kumpletong kuwento ng Hangad Komiks, sa isang libreng PDF. Basahin sa phone o i-save para mamaya.</p>
+<p class="lead">Dalawang kumpletong kuwento ng Hangad Komiks, bawat isa sa isang libreng PDF. Basahin sa phone o i-save para mamaya.</p>
 </section>
-<section class="section"><div class="grid"><a class="item" href="{kpdf}" download>{pic(kcov, "Cover ng komiks na Ang Silid sa Dulo ng Pasilyo", 720, 900)}<div class="in"><b>Ang Silid sa Dulo ng Pasilyo</b><span>Barrio, 1974. May silid na hindi dapat buksan.</span><small>10 kabanata · 35 pahina · PDF</small></div></a></div></section>
-<section class="section" style="padding-top:0"><a class="btn" href="{kpdf}" download>{DL}I-download ang PDF</a> &nbsp; <button class="btn ghost" type="button" data-share="{kpdf}">Share</button></section>
+<section class="section"><div class="grid"><a class="item" href="{kpdf}" download>{pic(kcov, "Cover ng komiks na Ang Silid sa Dulo ng Pasilyo", 720, 900)}<div class="in"><b>Ang Silid sa Dulo ng Pasilyo</b><span>Barrio, 1974. May silid na hindi dapat buksan.</span><small>10 kabanata · 35 pahina · PDF</small></div></a><a class="item" href="{kpdf2}" download>{pic(kcov2, "Cover ng komiks na Siyam na Gabi", 720, 900)}<div class="in"><b>Siyam na Gabi</b><span>Barrio Talisay, Disyembre 1986. Isang anak na hindi pa umuuwi.</span><small>10 kabanata · 33 pahina · PDF</small></div></a></div></section>
+<section class="section" style="padding-top:0"><a class="btn" href="{kpdf}" download>{DL}Ang Silid sa Dulo ng Pasilyo (PDF)</a> &nbsp; <a class="btn" href="{kpdf2}" download>{DL}Siyam na Gabi (PDF)</a> &nbsp; <button class="btn ghost" type="button" data-share="{kpdf}">Share</button></section>
 <p class="note">Kathang-isip ang kuwento. Mas marami pang tula at kuwento sa <a href="https://facebook.com/HangadPoetry" rel="noopener">facebook.com/HangadPoetry</a>.</p>'''
-write("/komiks/", page("/komiks/", "Komiks", "Libreng PDF ng kumpletong komiks na Ang Silid sa Dulo ng Pasilyo, 10 kabanata mula sa Hangad Komiks.", "/img/komiks/silid.jpg", body))
-ITEMS.append(("komiks", "/komiks/", "/img/komiks/silid", "Cover ng komiks na Ang Silid sa Dulo ng Pasilyo", "Komiks", "Ang kumpletong kuwento: Ang Silid sa Dulo ng Pasilyo.", "10 kabanata · 35 pahina · PDF"))
+write("/komiks/", page("/komiks/", "Komiks", "Libreng PDF ng dalawang kumpletong komiks: Ang Silid sa Dulo ng Pasilyo at Siyam na Gabi, 10 kabanata bawat isa.", "/img/komiks/silid.jpg", body))
+ITEMS.append(("komiks", "/komiks/", "/img/komiks/silid", "Cover ng komiks na Ang Silid sa Dulo ng Pasilyo", "Komiks", "2 kumpletong kuwento: Ang Silid sa Dulo ng Pasilyo at Siyam na Gabi.", "2 kuwento · libreng PDF"))
 
 body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
