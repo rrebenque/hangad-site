@@ -315,11 +315,11 @@ def set_label(f):
         pt, pal = b[len("hangad-homescreen-"):].split("-")
         return {"arches": "Arches", "hills": "Hills", "leaves": "Leaves"}[pt] + " · " + pal.capitalize(), f"Home screen wallpaper: {pt}, {pal}"
     sl = b[len("hangad-wallpaper-"):]
-    for suf in ("-bagong-taon", "-pasko", "-abstract", "-painterly"):
+    for suf in ("-bagong-taon", "-pasko", "-abstract", "-painterly", "-liwayway"):
         if sl.endswith(suf): sl = sl[:-len(suf)]
     t = WPMAP[sl][1]
     return t.split("|")[0].rstrip(",."), "Phone wallpaper: " + t.replace("|", " ")
-NEWSETS = [("painterly", "Painterly", "Mga linya ng tula sa painted na tanawin, kapareho ng Wall Art.", "painterly/*.jpg"),
+NEWSETS = [("liwayway", "Liwayway", "Mga painted na tanawin ng liwayway at hapon, kapareho ng Wall Art. Walang teksto, larawan lang.", "liwayway/*.jpg"),
            ("pasko-at-bagong-taon", "Pasko at Bagong Taon", "Parol, bituin at paputok, may linya ng tula.", "pasko/*.jpg"),
            ("home-screen", "Home Screen", "Walang sulat, para malinaw ang mga app mo. Arches, hills o leaves.", "home/*.jpg")]
 new_secs = []
@@ -345,7 +345,7 @@ for sg, title, lead, pat in NEWSETS:
 chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g in WG)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">{nw} wallpapers at 2027 lock screen calendar: painterly, Pasko at Bagong Taon, home screen, at mga linya ng tula ayon sa paksa (dark, light o photo).</p>
+<p class="lead">{nw} wallpapers at 2027 lock screen calendar: Liwayway collection, Pasko at Bagong Taon, home screen, at mga linya ng tula ayon sa paksa (dark, light o photo).</p>
 {MOCKHERO["wallpapers"]}
 <div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{"".join(f'<a class="chip" href="/wallpapers/{sg}/">{E(t)}</a>' for sg, t, *_ in NEWSETS)}{chips}</div>
 </section>
@@ -582,12 +582,12 @@ write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 202
 ITEMS.append(("printables", "/printables/", "/img/calplan/w_abstract_01", "Calendars at Planners", "Calendars at Planners", "2027 calendars na may PH holidays, at mga planner.", f"{ptotal} downloads · PDF"))
 
 # ---------------- Wall Art (abstract posters, Dec 2): 12 posters x 3 colorways x 3 sizes, made by wallart3.py
-WA = json.load(open(H + "wallart3/posters.json")); WA_PAL = [("painterly", "Painterly", "#d9a07a")]
+WA = json.load(open(H + "wallart3/posters.json")); WA_PAL = [("liwayway", "Liwayway", "#d9a07a")]
 WA_SZ = [("8x10", "8x10"), ("a4", "A4"), ("11x14", "11x14")]
 figs, zips = [], []
 for pal, pname, _ in WA_PAL:
     for sz, lab in WA_SZ:   # Cloudflare Pages limit is 25 MB a file, so each size is split into zips under ~21 MB
-        files = [f"{H}wallart4/hangad-wallart-{w['slug']}-{pal}-{sz}.jpg" for w in WA]; parts, cur, tot = [], [], 0
+        files = [f"{H}wallart5/hangad-wallart-{w['slug']}-{pal}-{sz}.jpg" for w in WA]; parts, cur, tot = [], [], 0
         for f in files:
             fs_ = os.path.getsize(f)
             if cur and tot + fs_ > 21_000_000: parts.append(cur); cur, tot = [], 0
@@ -596,25 +596,25 @@ for pal, pname, _ in WA_PAL:
         for n, part in enumerate(parts, 1):
             zips.append((f"{lab}" + (f" (bahagi {n} ng {len(parts)})" if len(parts) > 1 else ""), len(part), make_zip(part, f"downloads/wall-art/hangad-wall-art-{pal}-{sz}-{n}.zip")))
 for w in WA:
-    alt = "Wall art: " + " ".join(w["lines"])
+    alt = "Liwayway wall art: painted na tanawin"
     panels, sw = [], []
     for j, (pal, pname, hexc) in enumerate(WA_PAL):
-        prev = preview(f"{H}wallart4/hangad-wallart-{w['slug']}-{pal}-8x10.jpg", f"img/wall-art/{w['slug']}-{pal}", (480, 600))
-        links = "".join(f'<a class="btn{" ghost" if k else ""}" href="{copy(H + "wallart4/hangad-wallart-" + w["slug"] + "-" + pal + "-" + sz + ".jpg", "downloads/wall-art/hangad-wallart-" + w["slug"] + "-" + pal + "-" + sz + ".jpg")}" download>{lab}</a>' for k, (sz, lab) in enumerate(WA_SZ))
+        prev = preview(f"{H}wallart5/hangad-wallart-{w['slug']}-{pal}-8x10.jpg", f"img/wall-art/{w['slug']}-{pal}", (480, 600))
+        links = "".join(f'<a class="btn{" ghost" if k else ""}" href="{copy(H + "wallart5/hangad-wallart-" + w["slug"] + "-" + pal + "-" + sz + ".jpg", "downloads/wall-art/hangad-wallart-" + w["slug"] + "-" + pal + "-" + sz + ".jpg")}" download>{lab}</a>' for k, (sz, lab) in enumerate(WA_SZ))
         panels.append(f'<div data-wpal="{pal}"{" hidden" if j else ""}>{pic(prev, alt + " (" + pname + ")", 480, 600)}<div class="row wsz">{links}</div></div>')
         sw.append(f'<button type="button" class="swatch" data-sw="{pal}" aria-pressed="{"false" if j else "true"}" title="{pname}" style="background:{hexc}"><span class="sr">{pname}</span></button>')
     figs.append(f'<figure class="card wart">{"".join(panels)}{'<div class="swatches">' + "".join(sw) + '</div>' if len(WA_PAL) > 1 else ""}</figure>')
 zbtn = "".join(f'<a class="btn{" ghost" if i else ""}" href="{z}" download>{DL}{n}: {c} posters (ZIP)</a>' for i, (n, c, z) in enumerate(zips))
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wall Art</h1>
-<p class="lead">{len(WA)} posters na may linya mula sa mga tula ng Hangad. Mga painted na tanawin, gawa para sa pader mo. May 8x10, A4 at 11x14, 300 dpi para malinaw kahit naka-print.</p>
+<p class="lead">{len(WA)} posters mula sa Liwayway collection: mga painted na tanawin ng pagsikat at paglubog ng araw, gawa para sa pader mo. May 8x10, A4 at 11x14, 300 dpi para malinaw kahit naka-print.</p>
 {MOCKHERO["wall-art"]}
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{zbtn}</div>
 </section>
 <section class="cards">{"".join(figs)}</section>
 <section class="how"><h2>Paano i-print?</h2><p>Dalhin sa photo print shop o i-print sa bahay. Ang 8x10 ay bagay sa karaniwang frame, ang A4 sa bond o photo paper, at ang 11x14 sa mas malaking frame. Piliin ang "fit to page" kapag magpi-print.</p></section>'''
-write("/wall-art/", page("/wall-art/", "Wall Art", f"{len(WA)} libreng painterly wall art posters na may linya ng tula ng Hangad. 8x10, A4 at 11x14.", f"/img/wall-art/{WA[0]['slug']}-painterly.jpg", body))
-ITEMS.append(("wall-art", "/wall-art/", f"/img/wall-art/{WA[0]['slug']}-painterly", "Wall Art", "Wall Art", "Painterly posters na may linya ng tula.", f"{len(WA)} posters · 8x10, A4, 11x14"))
+write("/wall-art/", page("/wall-art/", "Wall Art", f"{len(WA)} libreng wall art posters mula sa Liwayway collection, mga painted na tanawin. 8x10, A4 at 11x14.", f"/img/wall-art/{WA[0]['slug']}-liwayway.jpg", body))
+ITEMS.append(("wall-art", "/wall-art/", f"/img/wall-art/{WA[0]['slug']}-liwayway", "Wall Art", "Wall Art", "Liwayway collection: painted na tanawin.", f"{len(WA)} posters · 8x10, A4, 11x14"))
 
 
 covers = sorted(glob.glob(H + "extras/covers/*.png"))
@@ -742,7 +742,7 @@ ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/wallpapers/abstract/ /wallpapers/painterly/ 301\n/wallpapers/abstract /wallpapers/painterly/ 301\n/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /printables/ 301\n/printables/kalendaryo-planner /printables/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "/wallpapers/abstract/ /wallpapers/liwayway/ 301\n/wallpapers/abstract /wallpapers/liwayway/ 301\n/wallpapers/painterly/ /wallpapers/liwayway/ 301\n/wallpapers/painterly /wallpapers/liwayway/ 301\n/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /printables/ 301\n/printables/kalendaryo-planner /printables/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
