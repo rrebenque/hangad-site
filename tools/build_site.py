@@ -343,7 +343,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{"".join(f'<a class="chip" href="/wallpapers/{sg}/">{E(t)}</a>' for sg, t, *_ in NEWSETS)}{chips}</div>
 </section>
 <section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
-<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, may linya ng pag-asa at mga holiday. Dark, light o abstract.</p>
+<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, may linya ng pag-asa at mga holiday..</p>
 <section class="phones">{CAL_PREV}</section></section>
 {"".join(new_secs)}
 {"".join(hub_secs)}
