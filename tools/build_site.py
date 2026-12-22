@@ -617,12 +617,13 @@ for p in covers:
     png = copy(p, f"downloads/facebook-covers/{nm}.png")
     prev = preview(p, f"img/facebook-covers/{nm}", (820, 312))
     cf.append(f'<figure class="cover">{pic(prev, "Facebook cover photo " + nm, 820, 312)}<div class="row"><a class="btn" href="{png}" download>I-download</a></div></figure>')
-zc = make_zip(covers, "downloads/hangad-facebook-covers.zip")
+_fest = [c for c in covers if "-00-" in c]; _year = [c for c in covers if "-00-" not in c]
+zc1 = make_zip(_fest, "downloads/hangad-facebook-covers-pasko-bagong-taon.zip"); zc2 = make_zip(_year, "downloads/hangad-facebook-covers-buong-taon.zip")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Facebook Cover Photos</h1>
 <p class="lead">Mga painted na tanawin mula sa Liwayway collection para sa cover photo mo sa Facebook. Walang teksto, larawan lang, kaya bagay sa kahit anong profile.</p>
 {MOCKHERO["facebook-covers"]}
-<a class="btn" href="{zc}" download style="align-self:flex-start">{DL}I-download lahat ({len(covers)}, ZIP)</a>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{zc2}" download>{DL}Buong taon ({len(_year)}, ZIP)</a><a class="btn ghost" href="{zc1}" download>{DL}Pasko at Bagong Taon ({len(_fest)}, ZIP)</a></div>
 </section>
 <section class="section" style="padding:8px 0 0"><h2>Pasko at Bagong Taon</h2></section>
 <section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" in p)}</section>
