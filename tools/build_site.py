@@ -84,7 +84,7 @@ BANNER = f'''<!--AD:banner--><a class="ad-banner" href="{FB}" rel="noopener">
 <div class="in"><small>Hangad sa Facebook</small><b>Isang tula araw-araw, para sa mga taong mahalaga sa'yo.</b><span>Doon unang lumalabas ang bawat bagong tula at libreng download.</span><span class="go">Bisitahin ang page</span></div>
 </a><!--/AD:banner-->'''
 
-NAV = [("/", "Downloads"), ("/cards/", "Greeting Cards"), ("/para-kanino/", "Para kanino?"), ("/libro/", "Libro")]
+NAV = [("/cards/", "Greeting Cards"), ("/para-kanino/", "Para kanino?"), ("/libro/", "Libro")]
 
 def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None, parent=None):
     PAGES.append(path)
@@ -113,11 +113,11 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261222c">
 {ld}
 </head>
-<body>
-{TOP_AD}
+<body{' class="home"' if path == "/" else ""}>
+{"" if path == "/" else TOP_AD}
 <header class="top">
 <div class="wrap">
 <a class="brand" href="/"><span class="mark" aria-hidden="true">hangad</span><b>Hangad</b></a>
@@ -769,12 +769,15 @@ preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2])) + tuple(it[3:]) for it in ITEMS]
 order = ["cards", "wall-art", "printables", "wallpapers", "panalangin", "facebook-covers", "komiks"]
 by = {i[0]: i for i in ITEMS}
+HOME_DESC = {"cards": "Para sa Pasko, kaarawan at iba pa.", "wall-art": "Painted posters para sa dingding.", "printables": "2027 calendars at planners.",
+             "wallpapers": "Painted wallpapers at lock screen calendar.", "panalangin": "Dasal bawat araw at bago matulog.", "facebook-covers": "Painted covers para sa profile mo.", "komiks": "2 kumpletong kuwento, libreng basahin."}
 grid = []
 for k in order:
     if k not in by:
         continue
     _, url, img, alt, title, desc, meta = by[k]
     w, h = (720, 900)
+    desc = HOME_DESC.get(k, desc)
     grid.append(f'<a class="item" href="{url}">{pic(img, alt, w, h)}<div class="in"><b>{E(title)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
 latest = [by[k] for k in corder + order if k in by and k in NEW]
 strip = "".join(f'<a href="{u}">{E(t)}</a>' for _, u, _, _, t, _, _ in latest)
@@ -782,7 +785,7 @@ who_chips = "".join(f'<a class="chip" href="/para-kanino/#{slug(w)}">{E(w)}</a>'
 body = f'''<section class="hero">
 <div class="text">
 <p class="eyebrow">Libreng downloads</p>
-<h1>Mga tula para sa mga taong mahalaga sa'yo.</h1>
+<h1>Mga tula at larawan para sa mga taong mahalaga sa'yo.</h1>
 <p class="lead">I-save, gamitin, o ipadala. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
 </div>
 <div class="feature">
@@ -796,13 +799,13 @@ body = f'''<section class="hero">
 </div>
 </section>
 
-<section class="section" aria-labelledby="kanino" style="padding-bottom:8px">
-<h2 id="kanino">Para kanino?</h2>
-<div class="chips">{who_chips}<a class="chip" href="/para-kanino/">Iba pa →</a></div>
-</section>
 <section class="section" aria-labelledby="lahat">
 <h2 id="lahat">Lahat ng libreng downloads</h2>
 <div class="grid">{''.join(grid)}</div>
+</section>
+<section class="section" aria-labelledby="kanino">
+<h2 id="kanino">Para kanino?</h2>
+<div class="chips swipe">{who_chips}<a class="chip" href="/para-kanino/">Iba pa →</a></div>
 </section>
 {home_hugot}
 <section class="book" id="libro">
