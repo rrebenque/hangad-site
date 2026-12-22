@@ -587,7 +587,7 @@ for pal, pname, _ in WA_PAL:
             cur.append(f); tot += fs_
         parts.append(cur)
         for n, part in enumerate(parts, 1):
-            zips.append((f"{lab}" + (f" (bahagi {n} ng {len(parts)})" if len(parts) > 1 else ""), len(part), make_zip(part, f"downloads/wall-art/hangad-wall-art-{pal}-{sz}-{n}.zip")))
+            zips.append(((f"{pname} " if len(WA_PAL) > 1 else "") + f"{lab}" + (f" (bahagi {n} ng {len(parts)})" if len(parts) > 1 else ""), len(part), make_zip(part, f"downloads/wall-art/hangad-wall-art-{pal}-{sz}-{n}.zip")))
 for w in WA:
     alt = "Liwayway wall art: painted na tanawin"
     panels, sw = [], []
@@ -620,7 +620,7 @@ for p in covers:
 zc = make_zip(covers, "downloads/hangad-facebook-covers.zip")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Facebook Cover Photos</h1>
-<p class="lead">Mga linya ng tula para sa cover photo mo sa Facebook. Nasa gitna ang sulat para hindi maputol sa phone.</p>
+<p class="lead">Mga painted na tanawin mula sa Liwayway collection para sa cover photo mo sa Facebook. Walang teksto, larawan lang, kaya bagay sa kahit anong profile.</p>
 {MOCKHERO["facebook-covers"]}
 <a class="btn" href="{zc}" download style="align-self:flex-start">{DL}I-download lahat ({len(covers)}, ZIP)</a>
 </section>
@@ -629,9 +629,9 @@ body = f'''<section class="section" style="padding-bottom:16px">
 <section class="section" style="padding:24px 0 0"><h2>Buong taon</h2></section>
 <section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" not in p)}</section>
 <section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang image. Sa Facebook, pumunta sa profile mo, i-tap ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
-write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos na may mga linya mula sa mga tula ng Hangad.", "/img/facebook-covers/" + os.path.basename(covers[0])[:-4] + ".jpg", body))
+write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos mula sa Liwayway collection ng Hangad: mga painted na tanawin.", "/img/facebook-covers/" + os.path.basename(covers[0])[:-4] + ".jpg", body))
 preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
-ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Linya ng tula para sa cover photo mo. May bagong Pasko set.", f"{len(covers)} covers · PNG"))
+ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Painted na tanawin para sa cover photo mo, may Pasko set.", f"{len(covers)} covers · PNG"))
 
 # ---------------- Komiks (Dec 11): complete story #1 as a free PDF
 kpdf = copy(H + "extras/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf", "downloads/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf")
