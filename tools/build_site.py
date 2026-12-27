@@ -10,6 +10,7 @@ H = "/home/claude/hangad/"
 R = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/hangad-repo"
 SITE = "https://hangad-site.pages.dev"
 FB = "https://www.facebook.com/HangadPoetry"
+SUBSTACK = "https://hangadpoetry.substack.com/"
 AMAZON = "https://www.amazon.com/dp/B0HKYKTRD8"
 AMAZON2 = "https://www.amazon.com/dp/B0HQ1TTZK8"  # Tahanan, Book 2 (live Dec 2, 2026)
 TODAY = date.today().isoformat()
@@ -82,7 +83,8 @@ TOP_AD = f'<!--AD:top--><div class="ad-top">May bagong tula araw-araw. <a href="
 BANNER = f'''<!--AD:banner--><a class="ad-banner" href="{FB}" rel="noopener">
 <img src="/img/banner-fb.jpg" alt="" width="480" height="480" loading="lazy">
 <div class="in"><small>Hangad sa Facebook</small><b>Isang tula araw-araw, para sa mga taong mahalaga sa'yo.</b><span>Doon unang lumalabas ang bawat bagong tula at libreng download.</span><span class="go">Bisitahin ang page</span></div>
-</a><!--/AD:banner-->'''
+</a><!--/AD:banner-->
+<p class="substack-line">Gusto mo ring basahin ang mga tula sa English? <a href="{SUBSTACK}" rel="noopener">Nasa Substack ang Hangad →</a></p>'''
 
 NAV = [("/cards/", "Greeting Cards"), ("/para-kanino/", "Para kanino?"), ("/libro/", "Libro")]
 
@@ -113,7 +115,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261222c">
+<link rel="stylesheet" href="/assets/style.css?v=20261227a">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -136,7 +138,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <footer class="foot">
 <div class="wrap">
 <p>Libre ang lahat ng nasa site na ito para sa personal na gamit at pagpapadala. Pakiusap, huwag ibenta. © 2026 Hangad</p>
-<nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a></nav>
+<nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
 <script src="/assets/site.js"></script>
