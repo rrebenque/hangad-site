@@ -625,16 +625,18 @@ body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Facebook Cover Photos</h1>
 <p class="lead">Mga painted na tanawin mula sa Liwayway collection para sa cover photo mo sa Facebook. Walang teksto, larawan lang, kaya bagay sa kahit anong profile.</p>
 {MOCKHERO["facebook-covers"]}
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{zc2}" download>{DL}Buong taon ({len(_year)}, ZIP)</a><a class="btn ghost" href="{zc1}" download>{DL}Pasko at Bagong Taon ({len(_fest)}, ZIP)</a></div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{zc2}" download>{DL}Buong taon ({len(_year)}, ZIP)</a><a class="btn ghost" href="{zc1}" download>{DL}Bagong Taon at Pasko ({len(_fest)}, ZIP)</a></div>
 </section>
-<section class="section" style="padding:8px 0 0"><h2>Pasko at Bagong Taon</h2></section>
-<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" in p)}</section>
+<section class="section" style="padding:8px 0 0"><h2>Bagong Taon</h2></section>
+<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-b-" in p)}</section>
 <section class="section" style="padding:24px 0 0"><h2>Buong taon</h2></section>
 <section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" not in p)}</section>
+<section class="section" style="padding:24px 0 0"><h2>Pasko</h2></section>
+<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-a-" in p)}</section>
 <section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang image. Sa Facebook, pumunta sa profile mo, i-tap ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
-write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos mula sa Liwayway collection ng Hangad: mga painted na tanawin.", "/img/facebook-covers/" + os.path.basename(covers[0])[:-4] + ".jpg", body))
+write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos mula sa Liwayway collection ng Hangad: mga painted na tanawin.", "/img/facebook-covers/" + "hangad-fb-cover-01" + ".jpg", body))
 preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
-ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Painted na tanawin para sa cover photo mo, may Pasko set.", f"{len(covers)} covers · PNG"))
+ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Painted na tanawin para sa cover photo mo, may Bagong Taon set.", f"{len(covers)} covers · PNG"))
 
 # ---------------- Komiks (Dec 11): complete story #1 as a free PDF
 kpdf = copy(H + "extras/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf", "downloads/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf")
@@ -699,7 +701,7 @@ WHO = [
 ]
 groups, chips = [], []
 for who, f in WHO:
-    hits = [(k, c) for k in READY for c in sets[k]["cards"] if f(k, c["id"])]
+    hits = [(k, c) for k in sorted(READY, key=lambda x: x == "pasko") for c in sets[k]["cards"] if f(k, c["id"])]
     if not hits:
         continue
     sid = slug(who)
@@ -708,14 +710,14 @@ for who, f in WHO:
     groups.append(f'<section class="who" id="{sid}"><h2>Para kay/sa {E(who)}</h2><div class="tiles">{tiles}</div></section>')
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Para kanino?</h1>
-<p class="lead">Piliin kung para kanino, at makikita mo ang lahat ng card para sa kanya, mula Pasko hanggang kaarawan.</p>
+<p class="lead">Piliin kung para kanino, at makikita mo ang lahat ng card para sa kanya, mula Bagong Taon hanggang kaarawan.</p>
 <div class="chips">{''.join(chips)}</div>
 </section>
 {''.join(groups)}'''
-write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card para kay Nanay, Tatay, Ate, Kuya, asawa, anak, kaibigan, katrabaho, OFW, at iba pa.", "/img/pasko/nanay.jpg", body))
+write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card para kay Nanay, Tatay, Ate, Kuya, asawa, anak, kaibigan, katrabaho, OFW, at iba pa.", "/img/bagong-taon/nanay.jpg", body))
 
 # ---------------- cards hub
-CARD_ORDER = ["pasko", "bagong-taon", "kaarawan", "puso", "anibersaryo", "kasal", "binyag", "bagong-bahay", "graduation", "mothers-day", "fathers-day", "teachers", "retirement", "salamat", "pagaling", "paalis", "pakikiramay"]
+CARD_ORDER = ["bagong-taon", "kaarawan", "puso", "anibersaryo", "kasal", "binyag", "bagong-bahay", "graduation", "mothers-day", "fathers-day", "teachers", "retirement", "salamat", "pagaling", "paalis", "pakikiramay", "pasko"]
 by0 = {i[0]: i for i in ITEMS}
 corder = [k for k in CARD_ORDER if k in by0] + [k for k, _ in CARD_SETS if k not in CARD_ORDER]
 ctiles = []
@@ -733,8 +735,8 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <div class="grid">{"".join(ctiles)}</div>
 </section>
 <p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
-write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng card na may maikling tula: Pasko, Bagong Taon, kaarawan, anibersaryo, kasal, binyag, bagong bahay, graduation, Mother's Day, Father's Day, Teacher's Day, retirement, salamat, get well, paalam at pakikiramay. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
-ITEMS.append(("cards", "/cards/", f"/img/pasko/{sets['pasko']['cards'][0]['id']}", "Greeting Cards", "Greeting Cards", "Pasko, kaarawan, kasal, binyag, bagong bahay, graduation, retirement, salamat, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
+write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng card na may maikling tula: Bagong Taon, kaarawan, anibersaryo, kasal, binyag, bagong bahay, graduation, Mother's Day, Father's Day, Teacher's Day, retirement, salamat, get well, paalam, pakikiramay at Pasko. May pangalan pa.", f"/img/bagong-taon/{sets['bagong-taon']['cards'][0]['id']}.jpg", body))
+ITEMS.append(("cards", "/cards/", f"/img/bagong-taon/{sets['bagong-taon']['cards'][0]['id']}", "Greeting Cards", "Greeting Cards", "Bagong Taon, kaarawan, kasal, binyag, bagong bahay, graduation, retirement, salamat, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
@@ -764,14 +766,14 @@ for i_, (g_, t_, c_) in enumerate(_pick, 1):
     _hl.append(f'<li class="hugot himg" data-g="{g_}">{pic(rel_, t_ + (" (" + cr_ + ")" if cr_ else ""), 720, 900)}<p class="sr">{E(t_)}</p>{f"<cite class=sr>{E(cr_)}</cite>" if cr_ else ""}<div class="hbtns"><button class="copy" type="button" data-copy="{E(t_)}">Copy</button><button class="copy" type="button" data-img>Gawing picture</button></div></li>')
 home_hugot = (f'''<section class="section" aria-labelledby="hugot-araw"><div class="subhead"><h2 id="hugot-araw">Hugot ngayong araw</h2><a class="more" href="/hugot-lines/">Lahat ng {sum(len(l) for _, l in hugot)} hugot lines →</a></div>
 <ul class="himgs">{"".join(_hl)}</ul></section>{HBG_JS}''' if _hl else "")
-preview(H + "photos/pasko/malayo.png", "img/pasko/hero", (1200, 800))
+preview(H + "photos/bagong-taon/pamilya.png", "img/bagong-taon/hero", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2])) + tuple(it[3:]) for it in ITEMS]
 order = ["cards", "wall-art", "printables", "wallpapers", "panalangin", "facebook-covers", "komiks"]
 by = {i[0]: i for i in ITEMS}
-HOME_DESC = {"cards": "Para sa Pasko, kaarawan at iba pa.", "wall-art": "Painted posters para sa dingding.", "printables": "2027 calendars at planners.",
+HOME_DESC = {"cards": "Para sa Bagong Taon, kaarawan at iba pa.", "wall-art": "Painted posters para sa dingding.", "printables": "2027 calendars at planners.",
              "wallpapers": "Painted wallpapers at lock screen calendar.", "panalangin": "Dasal bawat araw at bago matulog.", "facebook-covers": "Painted covers para sa profile mo.", "komiks": "2 kumpletong kuwento, libreng basahin."}
 grid = []
 for k in order:
@@ -791,12 +793,12 @@ body = f'''<section class="hero">
 <p class="lead">I-save, gamitin, o ipadala. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
 </div>
 <div class="feature">
-{pic("/img/pasko/hero", "Mesa ng Noche Buena na may bakanteng upuan para sa nasa malayo, at parol sa bintana", 1200, 800, lazy=False)}
+{pic("/img/bagong-taon/hero", "Pamilyang nagsasaya sa hapag habang may fireworks sa Bagong Taon", 1200, 800, lazy=False)}
 <div class="in">
-<span class="tag">Ngayong Disyembre</span>
-<h2>Pasko 2026 Cards</h2>
-<p>{len(sets["pasko"]["cards"])} maiikling tula para kay Nanay, Tatay, Ate, sa kaibigan, sa nasa malayo, at sa may pinagdadaanan.</p>
-<a class="btn light" href="/cards/pasko/" style="align-self:flex-start">Tingnan ang mga card</a>
+<span class="tag">Salubong sa 2027</span>
+<h2>Bagong Taon 2027 Cards</h2>
+<p>{len(sets["bagong-taon"]["cards"])} maiikling tula para kay Nanay, Tatay, Ate, sa kaibigan, sa nasa malayo, at sa may pinagdadaanan.</p>
+<a class="btn light" href="/cards/bagong-taon/" style="align-self:flex-start">Tingnan ang mga card</a>
 </div>
 </div>
 </section>
@@ -820,10 +822,10 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Hangad", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Hangad", "sameAs": [FB]}}
-write("/", page("/", "Hangad: Libreng Downloads", "Libreng Pasko, Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, printables at dasal mula sa Hangad. May pangalan pa.", "/img/og-pasko.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at printables sa Tagalog"))
+write("/", page("/", "Hangad: Libreng Downloads", "Libreng Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, printables at dasal mula sa Hangad. May pangalan pa.", "/img/og-hangad.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at printables sa Tagalog"))
 
 # ---------------- about / privacy / terms / 404
-write("/tungkol/", page("/tungkol/", "Tungkol sa Hangad", "Ang Hangad ay Facebook page ng mga orihinal na tulang Filipino tungkol sa pamilya, pag-ibig, pagkakaibigan at sa sarili.", "/img/og-pasko.jpg", f'''<section class="section prose">
+write("/tungkol/", page("/tungkol/", "Tungkol sa Hangad", "Ang Hangad ay Facebook page ng mga orihinal na tulang Filipino tungkol sa pamilya, pag-ibig, pagkakaibigan at sa sarili.", "/img/og-hangad.jpg", f'''<section class="section prose">
 <h1>Tungkol sa Hangad</h1>
 <p>Ang Hangad ay isang Facebook page ng mga orihinal na tulang Filipino: para kay Nanay at Tatay, sa Ate na breadwinner, sa kaibigang hindi umalis, sa OFW na binibilang ang mga tulog bago umuwi, at sa sarili mong pagod pero lumalaban pa rin.</p>
 <p>Ang site na ito ang tahanan ng mga libreng download ng Hangad: mga card na may maikling tula, wallpaper, printables, dasal at iba pa. Libre lahat, at walang kailangang sign-up.</p>
@@ -834,7 +836,7 @@ write("/tungkol/", page("/tungkol/", "Tungkol sa Hangad", "Ang Hangad ay Faceboo
 <p>Para sa mga gustong magbahagi nang naka-print: <a href="/img/qr-hangad-site.png" download>i-download ang QR code</a>.</p>
 <img src="/img/qr-hangad-site.png" alt="QR code papunta sa hangad-site.pages.dev" width="240" height="240" style="width:180px">
 </section>'''))
-write("/privacy/", page("/privacy/", "Privacy", "Paano pinangangalagaan ng site ng Hangad ang privacy mo.", "/img/og-pasko.jpg", '''<section class="section prose">
+write("/privacy/", page("/privacy/", "Privacy", "Paano pinangangalagaan ng site ng Hangad ang privacy mo.", "/img/og-hangad.jpg", '''<section class="section prose">
 <h1>Privacy</h1>
 <p>Walang account, walang sign-up, at hindi kami humihingi ng email.</p>
 <p><b>Pangalan sa card.</b> Kapag naglagay ka ng pangalan sa card, sa phone o computer mo lang ginagawa ang larawan. Hindi ito ipinapadala o sine-save sa amin.</p>
@@ -843,7 +845,7 @@ write("/privacy/", page("/privacy/", "Privacy", "Paano pinangangalagaan ng site 
 <p><b>Mga link.</b> May mga link papunta sa Facebook at Amazon. May sariling privacy policy ang mga site na iyon.</p>
 <p>Huling na-update: ''' + TODAY + '''</p>
 </section>'''))
-write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng downloads ng Hangad.", "/img/og-pasko.jpg", '''<section class="section prose">
+write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng downloads ng Hangad.", "/img/og-hangad.jpg", '''<section class="section prose">
 <h1>Terms</h1>
 <p><b>Libre para sa personal na gamit.</b> Puwede mong i-download, i-print, gamiting wallpaper o cover photo, at ipadala sa pamilya at kaibigan ang lahat ng nasa site na ito.</p>
 <p><b>Huwag ibenta.</b> Bawal ibenta o gamitin sa produkto (hal. damit, tasa, naka-print na card na ibinebenta) ang mga tula, larawan at file nang walang pahintulot ng Hangad.</p>
@@ -851,10 +853,10 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 <p>© 2026 Hangad. Lahat ng tula ay orihinal na akda ng Hangad.</p>
 <p>Huling na-update: ''' + TODAY + '''</p>
 </section>'''))
-nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-pasko.jpg", '''<section class="section">
+nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-hangad.jpg", '''<section class="section">
 <h1>Hindi makita ang page na ito.</h1>
 <p class="lead">Baka nailipat na. Narito ang mga pinakabinibisita:</p>
-<div class="chips"><a class="chip" href="/cards/">Cards</a><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
+<div class="chips"><a class="chip" href="/cards/">Cards</a><a class="chip" href="/cards/bagong-taon/">Bagong Taon cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/para-kanino/">Para kanino?</a></div>
 </section>''', crumbs=False)
 PAGES.remove("/404.html")
 open(os.path.join(R, "404.html"), "w").write(nf)
