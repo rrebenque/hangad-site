@@ -263,13 +263,13 @@ def mock_hero(names, alt):
 
     return f'<div class="mockrow n{len(names)}">{figs}</div>'
 MOCKS = {"cards": (["share-send"], "Halimbawa: ipinapadala kay Nanay ang birthday card ng Hangad sa chat"),
-         "wall-art": (["wa_sala", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
+         "wall-art": (["wa_sala3", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
          "printables": (["calendar", "planner"], "Halimbawa: 2027 wall calendar at planner ng Hangad"),
          "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
          "panalangin": (["tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
          "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
 MOCKHERO = {k: mock_hero(*v) for k, v in MOCKS.items()}
-MOCKTILE = {k: mock_tile(v[0][0]) for k, v in MOCKS.items()}
+MOCKTILE = {k: mock_tile({"wall-art": "wa_sala"}.get(k, v[0][0])) for k, v in MOCKS.items()}  # tile: one frame fits the narrow crop
 
 def tabs(dark_html, light_html, zd, zl, what, photo_html="", zp="", ph_label="Photo"):
     ph_tab = f'<button class="tab" role="tab" aria-selected="false" data-tab="photo">{ph_label}</button>' if photo_html else ""
