@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229e">
+<link rel="stylesheet" href="/assets/style.css?v=20261229f">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229e"></script>
+<script src="/assets/site.js?v=20261229f"></script>
 </body>
 </html>
 '''
@@ -621,16 +621,6 @@ ITEMS.append(("printables", "/printables/", "/img/calplan/w_abstract_01", "Calen
 WA = json.load(open(H + "wallart3/posters.json")); WA_PAL = [("liwayway", "Liwayway", "#d9a07a")]
 WA_SZ = [("8x10", "8x10"), ("a4", "A4"), ("11x14", "11x14")]
 figs, zips = [], []
-for pal, pname, _ in WA_PAL:
-    for sz, lab in WA_SZ:   # Cloudflare Pages limit is 25 MB a file, so each size is split into zips under ~21 MB
-        files = [f"{H}wallart5/hangad-wallart-{w['slug']}-{pal}-{sz}.jpg" for w in WA]; parts, cur, tot = [], [], 0
-        for f in files:
-            fs_ = os.path.getsize(f)
-            if cur and tot + fs_ > 21_000_000: parts.append(cur); cur, tot = [], 0
-            cur.append(f); tot += fs_
-        parts.append(cur)
-        for n, part in enumerate(parts, 1):
-            zips.append(((f"{pname} " if len(WA_PAL) > 1 else "") + f"{lab}" + (f" (bahagi {n} ng {len(parts)})" if len(parts) > 1 else ""), len(part), make_zip(part, f"downloads/wall-art/hangad-wall-art-{pal}-{sz}-{n}.zip")))
 WAT = json.load(open(H + "wallart_text.json")); _wt = {i[0]: i for g in WAT for i in g["items"]}
 assert set(_wt) == {w["slug"] for w in WA}, "wallart_text.json must cover every poster"
 wfig = {}
@@ -644,14 +634,14 @@ for w in WA:
         panels.append(f'<div data-wpal="{pal}"{" hidden" if j else ""}>{pic(prev, alt + " (" + pname + ")", 480, 600)}<div class="row wsz">{links}</div></div>')
         sw.append(f'<button type="button" class="swatch" data-sw="{pal}" aria-pressed="{"false" if j else "true"}" title="{pname}" style="background:{hexc}"><span class="sr">{pname}</span></button>')
     wfig[w["slug"]] = (f'<figure class="card wart" id="{slug(wtitle)}">{"".join(panels).replace('<div class="row wsz">', f'<figcaption class="plaque"><b>{E(wtitle)}</b><small>Liwayway collection, 2026 · Digital art</small><p>{E(wtext)}</p></figcaption><div class="row wsz">')}{'<div class="swatches">' + "".join(sw) + '</div>' if len(WA_PAL) > 1 else ""}</figure>')
-zbtn = "".join(f'<a class="btn{" ghost" if i else ""}" href="{z}" download>{DL}{n}: {c} posters (ZIP)</a>' for i, (n, c, z) in enumerate(zips))
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wall Art</h1>
-<p class="lead">{len(WA)} posters mula sa Liwayway collection: mga painted na tanawin ng pagsikat at paglubog ng araw, gawa para sa pader mo. May 8x10, A4 at 11x14, 300 dpi para malinaw kahit naka-print.</p>
+<p class="lead">Libreng wall art para sa bahay mo. Pumili ng piyesa, i&#8209;download sa sukat na kailangan mo, at i-print.</p>
 {MOCKHERO["wall-art"]}
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{zbtn}</div>
 </section>
-<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2><p class="lead">Mga tanawin sa pagsikat at paglubog ng araw, sa malalambot na kulay ng peach, rosas at lila.</p></section>
+<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2><div class="about"><p>Ang liwayway ay ang unang liwanag bago sumikat ang araw. Dito galing ang pangalan ng koleksiyon, at halos lahat ng {len(WA)} piyesa ay nangyayari sa oras na iyon o sa kapatid nitong takipsilim, kung kailan nagiging peach, rosas at lila ang langit.</p>
+<p>Pamilyar ang mga lugar: bangkang nakatali sa poste, daan sa tabi ng palayan, kusinang may umuusok na palayok, bintanang may ilaw pa. Walang tao sa mga larawan, para ikaw ang maglagay ng sarili mong alaala.</p>
+<p>Magkakaugnay ang mga kulay, kaya puwedeng isabit nang mag-isa o pagsamahin ang dalawa o tatlo sa iisang pader. May 8x10, A4 at 11x14 ang bawat isa, 300 dpi.</p></div></section>
 <section class="cards">{"".join(wfig[i[0]] for g in WAT for i in g["items"])}</section>
 <section class="how"><h2>Paano i-print?</h2><p>Dalhin sa photo print shop o i-print sa bahay. Ang 8x10 ay bagay sa karaniwang frame, ang A4 sa bond o photo paper, at ang 11x14 sa mas malaking frame. Piliin ang "fit to page" kapag magpi-print.</p></section>'''
 write("/wall-art/", page("/wall-art/", "Wall Art", f"{len(WA)} libreng wall art posters mula sa Liwayway collection, mga painted na tanawin. 8x10, A4 at 11x14.", f"/img/wall-art/{WA[0]['slug']}-liwayway.jpg", body))

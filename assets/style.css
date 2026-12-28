@@ -251,3 +251,4 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .plaque{margin:14px 2px 4px}.plaque b{display:block;font-family:Lora,Georgia,serif;font-size:21px;font-weight:500;line-height:1.25}
 .plaque small{display:block;margin:4px 0 8px;font-size:13px;color:var(--muted)}.plaque p{margin:0;font-size:15.5px;line-height:1.55}
 .wart{display:flex;flex-direction:column}.wart>[data-wpal]:not([hidden]){display:flex;flex-direction:column;flex:1}.wart .row{margin-top:auto;padding-top:12px}
+.about{max-width:68ch;margin:0 0 28px}.about p{margin:0 0 12px;font-size:17px;line-height:1.65}
