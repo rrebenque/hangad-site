@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229b">
+<link rel="stylesheet" href="/assets/style.css?v=20261229c">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229b"></script>
+<script src="/assets/site.js?v=20261229c"></script>
 </body>
 </html>
 '''
@@ -297,9 +297,9 @@ body = f'''<section class="section" style="padding-bottom:16px">
 </section>
 <section class="phones">{"".join(cal_a)}</section>
 {HOWTO}'''
-write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. ", "/img/kalendaryo-2027/hangad-2027-01-enero.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
+write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. ", "/img/kalendaryo-2027/hangad-2027-01-enero-liwayway.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
 CAL_PREV = "".join((cal_a or cal_d)[:4])
-ITEMS.append(("kalendaryo-2027", "/wallpapers/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · painted"))
+ITEMS.append(("kalendaryo-2027", "/wallpapers/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero-liwayway", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · painted"))
 
 WG = []
 WG_LEAD = {"Pag-asa at Lakas": "Para sa mga araw na gusto mo nang sumuko.", "Pamilya": "Para kay Nanay, Tatay, sa kapatid at sa buong tahanan.",
@@ -751,7 +751,7 @@ WHO = [
 ]
 groups, chips = [], []
 for who, f in WHO:
-    hits = [(k, c) for k in sorted(READY, key=lambda x: x == "pasko") for c in sets[k]["cards"] if f(k, c["id"])]
+    hits = [(k, c) for k in READY for c in sets[k]["cards"] if f(k, c["id"])]
     if not hits:
         continue
     sid = slug(who)
@@ -767,7 +767,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card para kay Nanay, Tatay, Ate, Kuya, asawa, anak, kaibigan, katrabaho, OFW, at iba pa.", "/img/bagong-taon/nanay.jpg", body))
 
 # ---------------- cards hub
-CARD_ORDER = ["bagong-taon", "kaarawan", "puso", "anibersaryo", "kasal", "binyag", "bagong-bahay", "graduation", "mothers-day", "fathers-day", "teachers", "retirement", "salamat", "pagaling", "paalis", "pakikiramay", "pasko"]
+CARD_ORDER = ["bagong-taon", "kaarawan", "puso", "anibersaryo", "kasal", "binyag", "bagong-bahay", "graduation", "mothers-day", "fathers-day", "teachers", "retirement", "salamat", "pagaling", "paalis", "pakikiramay"]
 by0 = {i[0]: i for i in ITEMS}
 corder = [k for k in CARD_ORDER if k in by0] + [k for k, _ in CARD_SETS if k not in CARD_ORDER]
 ctiles = []
@@ -785,11 +785,12 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <div class="grid">{"".join(ctiles)}</div>
 </section>
 <p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
-write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng card na may maikling tula: Bagong Taon, kaarawan, anibersaryo, kasal, binyag, bagong bahay, graduation, Mother's Day, Father's Day, Teacher's Day, retirement, salamat, get well, paalam, pakikiramay at Pasko. May pangalan pa.", f"/img/bagong-taon/{sets['bagong-taon']['cards'][0]['id']}.jpg", body))
+write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng card na may maikling tula: Bagong Taon, kaarawan, anibersaryo, kasal, binyag, bagong bahay, graduation, Mother's Day, Father's Day, Teacher's Day, retirement, salamat, get well, paalam at pakikiramay. May pangalan pa.", f"/img/bagong-taon/{sets['bagong-taon']['cards'][0]['id']}.jpg", body))
 ITEMS.append(("cards", "/cards/", f"/img/bagong-taon/{sets['bagong-taon']['cards'][0]['id']}", "Greeting Cards", "Greeting Cards", "Bagong Taon, kaarawan, kasal, binyag, bagong bahay, graduation, retirement, salamat, at iba pa.", f"{len(corder)} okasyon · {total} cards · lagyan ng pangalan"))
 
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
+    + "/cards/pasko/ /cards/ 301\n/cards/pasko /cards/ 301\n/pasko/ /cards/ 301\n/pasko /cards/ 301\n"
     + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/liwayway/ 301\n/wallpapers/abstract /wallpapers/liwayway/ 301\n/wallpapers/painterly/ /wallpapers/liwayway/ 301\n/wallpapers/painterly /wallpapers/liwayway/ 301\n/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /printables/ 301\n/printables/kalendaryo-planner /printables/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")

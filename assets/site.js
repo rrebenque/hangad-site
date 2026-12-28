@@ -36,7 +36,8 @@
       x.arc(c.width / 2 + w / 2 - 23 * s, (top + 23) * s, 23 * s, Math.PI * 1.5, Math.PI / 2);
       x.closePath();
       x.fill();
-      x.fillStyle = '#FFFAF2';
+      var rgb = parseInt(pill[1].slice(1), 16);
+      x.fillStyle = (0.3 * (rgb >> 16) + 0.59 * (rgb >> 8 & 255) + 0.11 * (rgb & 255)) > 150 ? '#221E2E' : '#FFFAF2';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.fillText(t, c.width / 2, (top + 24) * s);

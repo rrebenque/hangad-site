@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229b">
+<link rel="stylesheet" href="/assets/style.css?v=20261229c">
 
 </head>
 <body>
@@ -34,115 +34,128 @@
 <h1>Valentine&#x27;s Cards</h1>
 <p class="lead">Para sa Araw ng mga Puso: hindi lang para sa jowa, kundi para kay Nanay, Tatay, sa kaibigan, sa anak, at sa sarili.</p>
 <p class="note">Bago, puwede mo nang ilagay ang pangalan ng padadalhan mo. Isulat ito sa ilalim ng card, tapos i-download o ipadala. Sa phone mo lang ito ginagawa; walang naise-save sa amin.</p>
-<a class="btn" href="/downloads/hangad-valentines-cards.zip" download style="align-self:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>I-download lahat (12 cards, ZIP)</a>
+<p class="note">I-download lahat ng card sa isang disenyo:</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="/downloads/hangad-valentines-cards.zip" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Watercolor (12 cards, ZIP)</a><a class="btn ghost" href="/downloads/hangad-valentines-cards-gold.zip" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Gold (12 cards, ZIP)</a><a class="btn ghost" href="/downloads/hangad-valentines-cards-paper.zip" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Paper (12 cards, ZIP)</a></div>
 </section>
 <section class="cards" aria-label="Mga card">
-<figure class="card" id="puso-asawa" data-png="/downloads/puso/hangad-puso-asawa.png" data-file="hangad-puso-asawa">
+<figure class="card" id="puso-asawa" data-png="/downloads/puso/hangad-puso-asawa-watercolor.jpg" data-file="hangad-puso-asawa-watercolor" data-pill="225,#AC2C42,105">
 <p class="label">Para sa asawa</p>
 <picture><source srcset="/img/puso/asawa.webp" type="image/webp"><img src="/img/puso/asawa.jpg" alt="Valentine&#x27;s Cards, Para sa asawa: Hindi na tayo bata, / pero ikaw pa rin / ang kilig ko / sa bawat umaga." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-asawa-watercolor.jpg" data-prev="/img/puso/asawa" data-file="hangad-puso-asawa-watercolor" data-pill="225,#AC2C42,105"><img src="/img/puso/thumb/asawa-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-asawa-gold.jpg" data-prev="/img/puso/asawa-gold" data-file="hangad-puso-asawa-gold" data-pill="225,#926A22,150"><img src="/img/puso/thumb/asawa-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-asawa-paper.jpg" data-prev="/img/puso/asawa-paper" data-file="hangad-puso-asawa-paper" data-pill="225,#AC2C42,120"><img src="/img/puso/thumb/asawa-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-asawa.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-asawa.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-asawa-watercolor.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-asawa-watercolor.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-mahal" data-png="/downloads/puso/hangad-puso-mahal.png" data-file="hangad-puso-mahal">
+<figure class="card" id="puso-mahal" data-png="/downloads/puso/hangad-puso-mahal-gold.jpg" data-file="hangad-puso-mahal-gold" data-pill="263,#926A22,150">
 <p class="label">Para sa mahal ko</p>
 <picture><source srcset="/img/puso/mahal.webp" type="image/webp"><img src="/img/puso/mahal.jpg" alt="Valentine&#x27;s Cards, Para sa mahal ko: Hindi ko kailangan ng tsokolate, / sapat nang ikaw / ang kasama ko / sa simpleng araw." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-mahal-gold.jpg" data-prev="/img/puso/mahal" data-file="hangad-puso-mahal-gold" data-pill="263,#926A22,150"><img src="/img/puso/thumb/mahal-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-mahal-paper.jpg" data-prev="/img/puso/mahal-paper" data-file="hangad-puso-mahal-paper" data-pill="263,#AC2C42,120"><img src="/img/puso/thumb/mahal-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-mahal-watercolor.jpg" data-prev="/img/puso/mahal-watercolor" data-file="hangad-puso-mahal-watercolor" data-pill="263,#AC2C42,105"><img src="/img/puso/thumb/mahal-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-mahal.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-mahal.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-mahal-gold.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-mahal-gold.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-nanay" data-png="/downloads/puso/hangad-puso-nanay.png" data-file="hangad-puso-nanay">
+<figure class="card" id="puso-nanay" data-png="/downloads/puso/hangad-puso-nanay-paper.jpg" data-file="hangad-puso-nanay-paper" data-pill="237,#AC2C42,120">
 <p class="label">Para kay Nanay</p>
 <picture><source srcset="/img/puso/nanay.webp" type="image/webp"><img src="/img/puso/nanay.jpg" alt="Valentine&#x27;s Cards, Para kay Nanay: Ikaw ang unang pag-ibig / na nakilala ko. / Ngayong Araw ng mga Puso, / ikaw ang una kong babatiin." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-nanay-paper.jpg" data-prev="/img/puso/nanay" data-file="hangad-puso-nanay-paper" data-pill="237,#AC2C42,120"><img src="/img/puso/thumb/nanay-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-nanay-watercolor.jpg" data-prev="/img/puso/nanay-watercolor" data-file="hangad-puso-nanay-watercolor" data-pill="237,#AC2C42,105"><img src="/img/puso/thumb/nanay-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-nanay-gold.jpg" data-prev="/img/puso/nanay-gold" data-file="hangad-puso-nanay-gold" data-pill="237,#926A22,150"><img src="/img/puso/thumb/nanay-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-nanay.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-nanay.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-nanay-paper.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-nanay-paper.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-tatay" data-png="/downloads/puso/hangad-puso-tatay.png" data-file="hangad-puso-tatay">
+<figure class="card" id="puso-tatay" data-png="/downloads/puso/hangad-puso-tatay-watercolor.jpg" data-file="hangad-puso-tatay-watercolor" data-pill="227,#AC2C42,105">
 <p class="label">Para kay Tatay</p>
 <picture><source srcset="/img/puso/tatay.webp" type="image/webp"><img src="/img/puso/tatay.jpg" alt="Valentine&#x27;s Cards, Para kay Tatay: Ikaw ang unang lalaking / nagturo sa akin / kung paano dapat / mahalin ang isang babae." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-tatay-watercolor.jpg" data-prev="/img/puso/tatay" data-file="hangad-puso-tatay-watercolor" data-pill="227,#AC2C42,105"><img src="/img/puso/thumb/tatay-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-tatay-gold.jpg" data-prev="/img/puso/tatay-gold" data-file="hangad-puso-tatay-gold" data-pill="227,#926A22,150"><img src="/img/puso/thumb/tatay-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-tatay-paper.jpg" data-prev="/img/puso/tatay-paper" data-file="hangad-puso-tatay-paper" data-pill="227,#AC2C42,120"><img src="/img/puso/thumb/tatay-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-tatay.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-tatay.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-tatay-watercolor.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-tatay-watercolor.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-anak" data-png="/downloads/puso/hangad-puso-anak.png" data-file="hangad-puso-anak">
+<figure class="card" id="puso-anak" data-png="/downloads/puso/hangad-puso-anak-gold.jpg" data-file="hangad-puso-anak-gold" data-pill="208,#926A22,150">
 <p class="label">Para sa anak</p>
 <picture><source srcset="/img/puso/anak.webp" type="image/webp"><img src="/img/puso/anak.jpg" alt="Valentine&#x27;s Cards, Para sa anak: Ikaw ang pinakamagandang / regalo ng buhay ko. / Sa araw na ito, / ikaw ang Valentine ko." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-anak-gold.jpg" data-prev="/img/puso/anak" data-file="hangad-puso-anak-gold" data-pill="208,#926A22,150"><img src="/img/puso/thumb/anak-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-anak-paper.jpg" data-prev="/img/puso/anak-paper" data-file="hangad-puso-anak-paper" data-pill="208,#AC2C42,120"><img src="/img/puso/thumb/anak-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-anak-watercolor.jpg" data-prev="/img/puso/anak-watercolor" data-file="hangad-puso-anak-watercolor" data-pill="208,#AC2C42,105"><img src="/img/puso/thumb/anak-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-anak.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-anak.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-anak-gold.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-anak-gold.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-kaibigan" data-png="/downloads/puso/hangad-puso-kaibigan.png" data-file="hangad-puso-kaibigan">
+<figure class="card" id="puso-kaibigan" data-png="/downloads/puso/hangad-puso-kaibigan-paper.jpg" data-file="hangad-puso-kaibigan-paper" data-pill="250,#AC2C42,120">
 <p class="label">Para sa kaibigan</p>
 <picture><source srcset="/img/puso/kaibigan.webp" type="image/webp"><img src="/img/puso/kaibigan.jpg" alt="Valentine&#x27;s Cards, Para sa kaibigan: Walang bulaklak, walang date, / pero may kape tayo. / Ikaw ang Valentine ko, / kaibigang hindi bumibitaw." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-kaibigan-paper.jpg" data-prev="/img/puso/kaibigan" data-file="hangad-puso-kaibigan-paper" data-pill="250,#AC2C42,120"><img src="/img/puso/thumb/kaibigan-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-kaibigan-watercolor.jpg" data-prev="/img/puso/kaibigan-watercolor" data-file="hangad-puso-kaibigan-watercolor" data-pill="250,#AC2C42,105"><img src="/img/puso/thumb/kaibigan-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-kaibigan-gold.jpg" data-prev="/img/puso/kaibigan-gold" data-file="hangad-puso-kaibigan-gold" data-pill="250,#926A22,150"><img src="/img/puso/thumb/kaibigan-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-kaibigan.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-kaibigan.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-kaibigan-paper.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-kaibigan-paper.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-malayo" data-png="/downloads/puso/hangad-puso-malayo.png" data-file="hangad-puso-malayo">
+<figure class="card" id="puso-malayo" data-png="/downloads/puso/hangad-puso-malayo-watercolor.jpg" data-file="hangad-puso-malayo-watercolor" data-pill="306,#AC2C42,105">
 <p class="label">Para sa nasa malayo</p>
 <picture><source srcset="/img/puso/malayo.webp" type="image/webp"><img src="/img/puso/malayo.jpg" alt="Valentine&#x27;s Cards, Para sa nasa malayo: Magkaiba man ang oras natin, / iisa ang tibok ng puso. / Sa susunod na Pebrero, / magkatabi na tayo." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-malayo-watercolor.jpg" data-prev="/img/puso/malayo" data-file="hangad-puso-malayo-watercolor" data-pill="306,#AC2C42,105"><img src="/img/puso/thumb/malayo-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-malayo-gold.jpg" data-prev="/img/puso/malayo-gold" data-file="hangad-puso-malayo-gold" data-pill="306,#926A22,150"><img src="/img/puso/thumb/malayo-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-malayo-paper.jpg" data-prev="/img/puso/malayo-paper" data-file="hangad-puso-malayo-paper" data-pill="306,#AC2C42,120"><img src="/img/puso/thumb/malayo-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-malayo.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-malayo.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-malayo-watercolor.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-malayo-watercolor.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-sarili" data-png="/downloads/puso/hangad-puso-sarili.png" data-file="hangad-puso-sarili">
+<figure class="card" id="puso-sarili" data-png="/downloads/puso/hangad-puso-sarili-gold.jpg" data-file="hangad-puso-sarili-gold" data-pill="214,#926A22,150">
 <p class="label">Para sa sarili</p>
 <picture><source srcset="/img/puso/sarili.webp" type="image/webp"><img src="/img/puso/sarili.jpg" alt="Valentine&#x27;s Cards, Para sa sarili: Ngayong Araw ng mga Puso, / ako muna ang mamahalin ko. / Hindi dahil walang iba, / kundi dahil karapat-dapat ako." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-sarili-gold.jpg" data-prev="/img/puso/sarili" data-file="hangad-puso-sarili-gold" data-pill="214,#926A22,150"><img src="/img/puso/thumb/sarili-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-sarili-paper.jpg" data-prev="/img/puso/sarili-paper" data-file="hangad-puso-sarili-paper" data-pill="214,#AC2C42,120"><img src="/img/puso/thumb/sarili-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-sarili-watercolor.jpg" data-prev="/img/puso/sarili-watercolor" data-file="hangad-puso-sarili-watercolor" data-pill="214,#AC2C42,105"><img src="/img/puso/thumb/sarili-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-sarili.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-sarili.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-sarili-gold.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-sarili-gold.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-lolo-lola" data-png="/downloads/puso/hangad-puso-lolo-lola.png" data-file="hangad-puso-lolo-lola">
+<figure class="card" id="puso-lolo-lola" data-png="/downloads/puso/hangad-puso-lolo-lola-paper.jpg" data-file="hangad-puso-lolo-lola-paper" data-pill="323,#AC2C42,120">
 <p class="label">Para kina Lolo at Lola</p>
 <picture><source srcset="/img/puso/lolo-lola.webp" type="image/webp"><img src="/img/puso/lolo-lola.jpg" alt="Valentine&#x27;s Cards, Para kina Lolo at Lola: Hindi kayo nagsasabi / ng mahal kita araw-araw. / Pero kayo ang nagturo sa akin / kung ano ang tunay na pag-ibig." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-lolo-lola-paper.jpg" data-prev="/img/puso/lolo-lola" data-file="hangad-puso-lolo-lola-paper" data-pill="323,#AC2C42,120"><img src="/img/puso/thumb/lolo-lola-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-lolo-lola-watercolor.jpg" data-prev="/img/puso/lolo-lola-watercolor" data-file="hangad-puso-lolo-lola-watercolor" data-pill="323,#AC2C42,105"><img src="/img/puso/thumb/lolo-lola-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-lolo-lola-gold.jpg" data-prev="/img/puso/lolo-lola-gold" data-file="hangad-puso-lolo-lola-gold" data-pill="323,#926A22,150"><img src="/img/puso/thumb/lolo-lola-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-lolo-lola.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-lolo-lola.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-lolo-lola-paper.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-lolo-lola-paper.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-kapatid" data-png="/downloads/puso/hangad-puso-kapatid.png" data-file="hangad-puso-kapatid">
+<figure class="card" id="puso-kapatid" data-png="/downloads/puso/hangad-puso-kapatid-watercolor.jpg" data-file="hangad-puso-kapatid-watercolor" data-pill="275,#AC2C42,105">
 <p class="label">Para sa kapatid ko</p>
 <picture><source srcset="/img/puso/kapatid.webp" type="image/webp"><img src="/img/puso/kapatid.jpg" alt="Valentine&#x27;s Cards, Para sa kapatid ko: Hindi lang para sa magkasintahan / ang araw na ito. / Para rin sa kapatid / na laging kakampi ko." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-kapatid-watercolor.jpg" data-prev="/img/puso/kapatid" data-file="hangad-puso-kapatid-watercolor" data-pill="275,#AC2C42,105"><img src="/img/puso/thumb/kapatid-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-kapatid-gold.jpg" data-prev="/img/puso/kapatid-gold" data-file="hangad-puso-kapatid-gold" data-pill="275,#926A22,150"><img src="/img/puso/thumb/kapatid-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-kapatid-paper.jpg" data-prev="/img/puso/kapatid-paper" data-file="hangad-puso-kapatid-paper" data-pill="275,#AC2C42,120"><img src="/img/puso/thumb/kapatid-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-kapatid.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-kapatid.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-kapatid-watercolor.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-kapatid-watercolor.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-ate" data-png="/downloads/puso/hangad-puso-ate.png" data-file="hangad-puso-ate">
+<figure class="card" id="puso-ate" data-png="/downloads/puso/hangad-puso-ate-gold.jpg" data-file="hangad-puso-ate-gold" data-pill="201,#926A22,150">
 <p class="label">Para kay Ate</p>
 <picture><source srcset="/img/puso/ate.webp" type="image/webp"><img src="/img/puso/ate.jpg" alt="Valentine&#x27;s Cards, Para kay Ate: Ate, ikaw ang unang nagmahal / sa akin nang walang kapalit. / Sa Araw ng mga Puso, / ikaw ang una kong naaalala." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-ate-gold.jpg" data-prev="/img/puso/ate" data-file="hangad-puso-ate-gold" data-pill="201,#926A22,150"><img src="/img/puso/thumb/ate-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-ate-paper.jpg" data-prev="/img/puso/ate-paper" data-file="hangad-puso-ate-paper" data-pill="201,#AC2C42,120"><img src="/img/puso/thumb/ate-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-ate-watercolor.jpg" data-prev="/img/puso/ate-watercolor" data-file="hangad-puso-ate-watercolor" data-pill="201,#AC2C42,105"><img src="/img/puso/thumb/ate-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-ate.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-ate.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-ate-gold.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-ate-gold.jpg">Share</button>
 </div>
 </figure>
-<figure class="card" id="puso-single" data-png="/downloads/puso/hangad-puso-single.png" data-file="hangad-puso-single">
+<figure class="card" id="puso-single" data-png="/downloads/puso/hangad-puso-single-paper.jpg" data-file="hangad-puso-single-paper" data-pill="344,#AC2C42,120">
 <p class="label">Para sa walang ka-date</p>
 <picture><source srcset="/img/puso/single.webp" type="image/webp"><img src="/img/puso/single.jpg" alt="Valentine&#x27;s Cards, Para sa walang ka-date: Walang bulaklak ngayon, / walang date, walang problema. / Mahal ka ng pamilya mo, / at ng sarili mo." width="720" height="900" loading="lazy"></picture>
+<div class="styles" role="group" aria-label="Pumili ng disenyo"><button type="button" class="sty" aria-pressed="true" data-png="/downloads/puso/hangad-puso-single-paper.jpg" data-prev="/img/puso/single" data-file="hangad-puso-single-paper" data-pill="344,#AC2C42,120"><img src="/img/puso/thumb/single-paper.jpg" alt="" width="144" height="180" loading="lazy"><span>Paper</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-single-watercolor.jpg" data-prev="/img/puso/single-watercolor" data-file="hangad-puso-single-watercolor" data-pill="344,#AC2C42,105"><img src="/img/puso/thumb/single-watercolor.jpg" alt="" width="144" height="180" loading="lazy"><span>Watercolor</span></button><button type="button" class="sty" aria-pressed="false" data-png="/downloads/puso/hangad-puso-single-gold.jpg" data-prev="/img/puso/single-gold" data-file="hangad-puso-single-gold" data-pill="344,#926A22,150"><img src="/img/puso/thumb/single-gold.jpg" alt="" width="144" height="180" loading="lazy"><span>Gold</span></button></div>
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="/downloads/puso/hangad-puso-single.png" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-single.png">Share</button>
+<a class="btn" href="/downloads/puso/hangad-puso-single-paper.jpg" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="/downloads/puso/hangad-puso-single-paper.jpg">Share</button>
 </div>
 </figure>
 </section>
@@ -166,6 +179,6 @@
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://www.facebook.com/HangadPoetry" rel="noopener">Hangad sa Facebook →</a><a href="https://hangadpoetry.substack.com/" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229b"></script>
+<script src="/assets/site.js?v=20261229c"></script>
 </body>
 </html>
