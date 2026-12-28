@@ -172,7 +172,6 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .prayer small{font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .prayer p{font-size:17px}
 .prayer.today{outline:2px solid var(--ink)}
-.wgroup{padding-top:8px}
 .wgroup .phones{margin-top:8px}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
 .imgmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -251,5 +250,4 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 /* wall art: gallery plaque and theme groups */
 .plaque{margin:14px 2px 4px}.plaque b{display:block;font-family:Lora,Georgia,serif;font-size:21px;font-weight:500;line-height:1.25}
 .plaque small{display:block;margin:4px 0 8px;font-size:13px;color:var(--muted)}.plaque p{margin:0;font-size:15.5px;line-height:1.55}
-.wgroup{padding-top:28px;scroll-margin-top:16px}.wgroup h3{font-family:Lora,Georgia,serif;font-size:25px;font-weight:500;margin:0 0 4px}.wgroup>p{margin:0 0 18px;color:var(--muted)}
 .wart{display:flex;flex-direction:column}.wart>[data-wpal]:not([hidden]){display:flex;flex-direction:column;flex:1}.wart .row{margin-top:auto;padding-top:12px}

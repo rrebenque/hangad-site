@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229d">
+<link rel="stylesheet" href="/assets/style.css?v=20261229e">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229d"></script>
+<script src="/assets/site.js?v=20261229e"></script>
 </body>
 </html>
 '''
@@ -651,9 +651,8 @@ body = f'''<section class="section" style="padding-bottom:16px">
 {MOCKHERO["wall-art"]}
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{zbtn}</div>
 </section>
-<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2><p class="lead">Mga tanawin sa pagsikat at paglubog ng araw, sa malalambot na kulay ng peach, rosas at lila.</p>
-<div class="chips">{"".join(f'<a class="chip" href="#{g["id"]}">{E(g["name"])} ({len(g["items"])})</a>' for g in WAT)}</div></section>
-{"".join(f'<section class="wgroup" id="{g["id"]}"><h3>{E(g["name"])}</h3><p>{E(g["lead"])}</p><div class="cards">{"".join(wfig[i[0]] for i in g["items"])}</div></section>' for g in WAT)}
+<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2><p class="lead">Mga tanawin sa pagsikat at paglubog ng araw, sa malalambot na kulay ng peach, rosas at lila.</p></section>
+<section class="cards">{"".join(wfig[i[0]] for g in WAT for i in g["items"])}</section>
 <section class="how"><h2>Paano i-print?</h2><p>Dalhin sa photo print shop o i-print sa bahay. Ang 8x10 ay bagay sa karaniwang frame, ang A4 sa bond o photo paper, at ang 11x14 sa mas malaking frame. Piliin ang "fit to page" kapag magpi-print.</p></section>'''
 write("/wall-art/", page("/wall-art/", "Wall Art", f"{len(WA)} libreng wall art posters mula sa Liwayway collection, mga painted na tanawin. 8x10, A4 at 11x14.", f"/img/wall-art/{WA[0]['slug']}-liwayway.jpg", body))
 ITEMS.append(("wall-art", "/wall-art/", f"/img/wall-art/{WA[0]['slug']}-liwayway", "Wall Art", "Wall Art", "Liwayway collection: painted na tanawin.", f"{len(WA)} posters · 8x10, A4, 11x14"))
