@@ -262,7 +262,7 @@ def mock_hero(names, alt):
         figs += f'<figure class="mock">{pic(rel, alt, w_, h_)}</figure>'
 
     return f'<div class="mockrow n{len(names)}">{figs}</div>'
-MOCKS = {"cards": (["card"], "Halimbawa: greeting card ng Hangad na nakatayo sa mesa"),
+MOCKS = {"cards": (["share-send"], "Halimbawa: ipinapadala kay Nanay ang birthday card ng Hangad sa chat"),
          "wall-art": (["wa_sala", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
          "printables": (["calendar", "planner"], "Halimbawa: 2027 wall calendar at planner ng Hangad"),
          "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
