@@ -20,14 +20,32 @@
     var x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     var s = c.width / 1080;
-    x.fillStyle = '#F6F4F0';
-    x.fillRect(80 * s, 772 * s, 920 * s, 46 * s);
     try { await document.fonts.load('600 24px Inter'); } catch (e) {}
     var label = /^para\s/i.test(name) ? name : ((/,|\sat\s/i.test(name) ? 'Para kina ' : 'Para kay ') + name);
-    x.font = '600 ' + Math.round(24 * s) + 'px Inter, sans-serif';
-    x.fillStyle = '#6B655C';
-    x.textBaseline = 'alphabetic';
-    x.fillText(label.toUpperCase(), 96 * s, 805 * s);
+    if (fig.dataset.pill) {
+      // painted cards: repaint the recipient pill at the top, never narrower than the printed one
+      var pill = fig.dataset.pill.split(',');
+      x.font = '400 ' + Math.round(22 * s) + 'px Inter, sans-serif';
+      var t = label.toUpperCase();
+      var w = Math.max(+pill[0] * s, x.measureText(t).width + 48 * s);
+      x.fillStyle = pill[1];
+      x.beginPath();
+      x.arc(c.width / 2 - w / 2 + 23 * s, 75 * s, 23 * s, Math.PI / 2, Math.PI * 1.5);
+      x.arc(c.width / 2 + w / 2 - 23 * s, 75 * s, 23 * s, Math.PI * 1.5, Math.PI / 2);
+      x.closePath();
+      x.fill();
+      x.fillStyle = '#FFFAF2';
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.fillText(t, c.width / 2, 76 * s);
+    } else {
+      x.fillStyle = '#F6F4F0';
+      x.fillRect(80 * s, 772 * s, 920 * s, 46 * s);
+      x.font = '600 ' + Math.round(24 * s) + 'px Inter, sans-serif';
+      x.fillStyle = '#6B655C';
+      x.textBaseline = 'alphabetic';
+      x.fillText(label.toUpperCase(), 96 * s, 805 * s);
+    }
     var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
     var out = { blob: blob, url: URL.createObjectURL(blob), name: fig.dataset.file + '-' + slug(name) + '.png' };
     cache[key] = out;

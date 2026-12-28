@@ -117,7 +117,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261227a">
+<link rel="stylesheet" href="/assets/style.css?v=20261229a">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -143,7 +143,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=20261229a"></script>
 </body>
 </html>
 '''
@@ -160,13 +160,17 @@ for k in READY:
     s = sets[k]
     d = s.get("dir", k)
     files, figs = [], []
+    mp = f"{H}out/{k}/meta.json"
+    meta = json.load(open(mp)) if os.path.exists(mp) else {}
     for c in s["cards"]:
         src = f"{H}out/{k}/hangad-{k}-{c['id']}.png"
         png = copy(src, f"downloads/{d}/hangad-{k}-{c['id']}.png")
         files.append(src)
         prev = preview(src, f"img/{k}/{c['id']}", (720, 900))
         v = c["verse"].replace("\n", " / ")
-        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="hangad-{k}-{c['id']}">
+        m = meta.get(c["id"])
+        pill = f' data-pill="{m["pill"]},{m["color"]}"' if m else ""
+        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="hangad-{k}-{c['id']}"{pill}>
 <p class="label">{E(c['label'])}</p>
 {pic(prev, f"{s['title']}, {c['label']}: {v}", 720, 900)}
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
