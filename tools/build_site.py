@@ -13,6 +13,8 @@ FB = "https://www.facebook.com/HangadPoetry"
 SUBSTACK = "https://hangadpoetry.substack.com/"
 AMAZON = "https://www.amazon.com/dp/B0HKYKTRD8"
 AMAZON2 = "https://www.amazon.com/dp/B0HQ1TTZK8"  # Tahanan, Book 2 (live Dec 2, 2026)
+AMAZON3 = "https://www.amazon.com/dp/B0HY3CNMZL"  # Ikaw Pa Rin, Book 3 paperback (live Dec 28, 2026)
+AMAZON_SERIES = "https://www.amazon.com/dp/B0H4W5JWXW"  # series page, all books
 TODAY = date.today().isoformat()
 E = html.escape
 
@@ -656,10 +658,19 @@ ITEMS.append(("komiks", "/komiks/", "/img/komiks/silid", "Cover ng komiks na Ang
 body = f'''<section class="section">
 <h1>Mga Libro ng Hangad</h1>
 <p class="lead">Ang Hangad Poetry Collection: mga tula ng Hangad sa Filipino, may kasamang bersyon sa English.</p>
+<a class="series-banner" href="{AMAZON_SERIES}" rel="noopener" style="display:block;margin:18px 0 26px;border-radius:12px;overflow:hidden"><img src="/img/books/hangad-3-libro-1640.jpg" srcset="/img/books/hangad-3-libro-820.jpg 820w, /img/books/hangad-3-libro-1640.jpg 1640w" sizes="(max-width: 1120px) 100vw, 1080px" alt="Ang tatlong libro ng Hangad Poetry Collection: Kapit Lang, Tahanan at Ikaw Pa Rin, available na sa Amazon" width="1640" height="924" style="display:block;width:100%;height:auto"></a>
+<div class="book">
+<a href="{AMAZON3}" rel="noopener" class="cover-img"><img src="/img/books/ikaw-pa-rin.jpg" alt="Cover ng librong Ikaw Pa Rin: Still You, Hangad Poetry Collection Book 3" width="400" height="640"></a>
+<div class="text">
+<p class="note" style="font-weight:600">Bagong labas</p>
+<h2>Ikaw Pa Rin: Still You</h2>
+<p>Book 3. Mga tula ng pag-ibig: kilig, palihim na pagmamahal, paghihintay, at ang pag-ibig na pinipili pa rin. Sa Filipino at English. Kindle, paperback at hardcover.</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{AMAZON3}" rel="noopener">Tingnan sa Amazon</a></div>
+</div>
+</div>
 <div class="book">
 <a href="{AMAZON2}" rel="noopener" class="cover-img"><img src="/img/books/tahanan.jpg" alt="Cover ng librong Tahanan: Home, Hangad Poetry Collection Book 2" width="400" height="640"></a>
 <div class="text">
-<p class="note" style="font-weight:600">Bagong labas</p>
 <h2>Tahanan: Home</h2>
 <p>Book 2. Mga tula tungkol sa pamilya: kay Nanay at Tatay, sa mga anak, sa malayo, at sa mga wala na. Sa Filipino at English. Kindle, paperback at hardcover.</p>
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{AMAZON2}" rel="noopener">Tingnan sa Amazon</a></div>
@@ -675,9 +686,9 @@ body = f'''<section class="section">
 </div>
 </div>
 </section>'''
-write("/libro/", page("/libro/", "Mga Libro ng Hangad", "Hangad Poetry Collection sa Amazon: Book 2 Tahanan (mga tula ng pamilya) at Book 1 Kapit Lang (mga tula ng pag-asa), sa Filipino at English.", "/img/books/tahanan.jpg", body))
+write("/libro/", page("/libro/", "Mga Libro ng Hangad", "Hangad Poetry Collection sa Amazon: Book 3 Ikaw Pa Rin (mga tula ng pag-ibig), Book 2 Tahanan (mga tula ng pamilya) at Book 1 Kapit Lang (mga tula ng pag-asa), sa Filipino at English.", "/img/books/hangad-3-libro-1640.jpg", body))
 preview(H + "extras/libro-thumb.png", "img/books/thumb", (720, 900))
-ITEMS.append(("libro", "/libro/", "/img/books/thumb", "Tahanan at Kapit Lang, Hangad Poetry Collection Books 1 at 2", "Mga Libro ng Hangad", "Bago: Tahanan, mga tula ng pamilya. Kasama ang Kapit Lang.", "2 libro · Kindle · paperback · hardcover"))
+ITEMS.append(("libro", "/libro/", "/img/books/thumb", "Ikaw Pa Rin, Tahanan at Kapit Lang, Hangad Poetry Collection Books 1 hanggang 3", "Mga Libro ng Hangad", "Bago: Ikaw Pa Rin, mga tula ng pag-ibig. Kasama ang Tahanan at Kapit Lang.", "3 libro · Kindle · paperback · hardcover"))
 
 # ---------------- para kanino
 WHO = [
