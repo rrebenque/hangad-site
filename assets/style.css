@@ -28,7 +28,7 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .hero{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;padding:44px 0 40px}
 .hero .text{flex:1 1 380px;display:flex;flex-direction:column;gap:14px}
 .feature{flex:1 1 380px;background:var(--ink);color:var(--paper);border-radius:6px;overflow:hidden}
-.feature img{width:100%;height:240px !important;object-fit:cover}
+.feature img{width:100%;height:310px !important;object-fit:cover;object-position:50% 42%}
 .feature .in{padding:22px;display:flex;flex-direction:column;gap:12px}
 .feature p{margin:0;color:#D6D2CB;font-size:15px}
 .tag{align-self:flex-start;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--paper);padding:3px 8px;border-radius:3px}
@@ -221,7 +221,7 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .home .hero .eyebrow{display:none}
 .home .hero h1{font-size:27px}
 .home .hero .lead{font-size:14px}
-.home .hero .feature img{height:130px !important;aspect-ratio:auto;flex:none;width:100%;object-fit:cover}
+.home .hero .feature img{height:200px !important;aspect-ratio:auto;flex:none;width:100%;object-fit:cover}
 .home .hero .feature{min-height:0;flex-basis:100%}
 .home .feature .in{padding:14px 16px;gap:8px}
 .home .feature p{display:none}

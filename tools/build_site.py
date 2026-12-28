@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229f">
+<link rel="stylesheet" href="/assets/style.css?v=20261229g">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229f"></script>
+<script src="/assets/site.js?v=20261229g"></script>
 </body>
 </html>
 '''
@@ -812,7 +812,7 @@ for i_, (g_, t_, c_) in enumerate(_pick, 1):
     _hl.append(f'<li class="hugot himg" data-g="{g_}">{pic(rel_, t_ + (" (" + cr_ + ")" if cr_ else ""), 720, 900)}<p class="sr">{E(t_)}</p>{f"<cite class=sr>{E(cr_)}</cite>" if cr_ else ""}<div class="hbtns"><button class="copy" type="button" data-copy="{E(t_)}">Copy</button><button class="copy" type="button" data-img>Gawing picture</button></div></li>')
 home_hugot = (f'''<section class="section" aria-labelledby="hugot-araw"><div class="subhead"><h2 id="hugot-araw">Hugot ngayong araw</h2><a class="more" href="/hugot-lines/">Lahat ng {sum(len(l) for _, l in hugot)} hugot lines →</a></div>
 <ul class="himgs">{"".join(_hl)}</ul></section>{HBG_JS}''' if _hl else "")
-preview(H + "photos/bagong-taon/pamilya.png", "img/bagong-taon/hero", (1200, 800))
+preview(H + "mockups/out/home-bagong-taon.jpg", "img/bagong-taon/hero-cards", (1200, 800))
 preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
@@ -839,7 +839,7 @@ body = f'''<section class="hero">
 <p class="lead">I-save, gamitin, o ipadala. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
 </div>
 <div class="feature">
-{pic("/img/bagong-taon/hero", "Pamilyang nagsasaya sa hapag habang may fireworks sa Bagong Taon", 1200, 800, lazy=False)}
+{pic("/img/bagong-taon/hero-cards", "Tatlong Bagong Taon card ng Hangad sa mesa ng Media Noche, may fireworks sa bintana", 1200, 800, lazy=False)}
 <div class="in">
 <span class="tag">Salubong sa 2027</span>
 <h2>Bagong Taon 2027 Cards</h2>
