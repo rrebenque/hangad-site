@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229c">
+<link rel="stylesheet" href="/assets/style.css?v=20261229d">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229c"></script>
+<script src="/assets/site.js?v=20261229d"></script>
 </body>
 </html>
 '''
@@ -631,15 +631,19 @@ for pal, pname, _ in WA_PAL:
         parts.append(cur)
         for n, part in enumerate(parts, 1):
             zips.append(((f"{pname} " if len(WA_PAL) > 1 else "") + f"{lab}" + (f" (bahagi {n} ng {len(parts)})" if len(parts) > 1 else ""), len(part), make_zip(part, f"downloads/wall-art/hangad-wall-art-{pal}-{sz}-{n}.zip")))
+WAT = json.load(open(H + "wallart_text.json")); _wt = {i[0]: i for g in WAT for i in g["items"]}
+assert set(_wt) == {w["slug"] for w in WA}, "wallart_text.json must cover every poster"
+wfig = {}
 for w in WA:
-    alt = "Liwayway wall art: painted na tanawin"
+    _, wtitle, wtext = _wt[w["slug"]]
+    alt = f"{wtitle}, Liwayway wall art"
     panels, sw = [], []
     for j, (pal, pname, hexc) in enumerate(WA_PAL):
         prev = preview(f"{H}wallart5/hangad-wallart-{w['slug']}-{pal}-8x10.jpg", f"img/wall-art/{w['slug']}-{pal}", (480, 600))
         links = "".join(f'<a class="btn{" ghost" if k else ""}" href="{copy(H + "wallart5/hangad-wallart-" + w["slug"] + "-" + pal + "-" + sz + ".jpg", "downloads/wall-art/hangad-wallart-" + w["slug"] + "-" + pal + "-" + sz + ".jpg")}" download>{lab}</a>' for k, (sz, lab) in enumerate(WA_SZ))
         panels.append(f'<div data-wpal="{pal}"{" hidden" if j else ""}>{pic(prev, alt + " (" + pname + ")", 480, 600)}<div class="row wsz">{links}</div></div>')
         sw.append(f'<button type="button" class="swatch" data-sw="{pal}" aria-pressed="{"false" if j else "true"}" title="{pname}" style="background:{hexc}"><span class="sr">{pname}</span></button>')
-    figs.append(f'<figure class="card wart">{"".join(panels)}{'<div class="swatches">' + "".join(sw) + '</div>' if len(WA_PAL) > 1 else ""}</figure>')
+    wfig[w["slug"]] = (f'<figure class="card wart" id="{slug(wtitle)}">{"".join(panels).replace('<div class="row wsz">', f'<figcaption class="plaque"><b>{E(wtitle)}</b><small>Liwayway collection, 2026 · Digital art</small><p>{E(wtext)}</p></figcaption><div class="row wsz">')}{'<div class="swatches">' + "".join(sw) + '</div>' if len(WA_PAL) > 1 else ""}</figure>')
 zbtn = "".join(f'<a class="btn{" ghost" if i else ""}" href="{z}" download>{DL}{n}: {c} posters (ZIP)</a>' for i, (n, c, z) in enumerate(zips))
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wall Art</h1>
@@ -647,7 +651,9 @@ body = f'''<section class="section" style="padding-bottom:16px">
 {MOCKHERO["wall-art"]}
 <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">{zbtn}</div>
 </section>
-<section class="cards">{"".join(figs)}</section>
+<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2><p class="lead">Mga tanawin sa pagsikat at paglubog ng araw, sa malalambot na kulay ng peach, rosas at lila.</p>
+<div class="chips">{"".join(f'<a class="chip" href="#{g["id"]}">{E(g["name"])} ({len(g["items"])})</a>' for g in WAT)}</div></section>
+{"".join(f'<section class="wgroup" id="{g["id"]}"><h3>{E(g["name"])}</h3><p>{E(g["lead"])}</p><div class="cards">{"".join(wfig[i[0]] for i in g["items"])}</div></section>' for g in WAT)}
 <section class="how"><h2>Paano i-print?</h2><p>Dalhin sa photo print shop o i-print sa bahay. Ang 8x10 ay bagay sa karaniwang frame, ang A4 sa bond o photo paper, at ang 11x14 sa mas malaking frame. Piliin ang "fit to page" kapag magpi-print.</p></section>'''
 write("/wall-art/", page("/wall-art/", "Wall Art", f"{len(WA)} libreng wall art posters mula sa Liwayway collection, mga painted na tanawin. 8x10, A4 at 11x14.", f"/img/wall-art/{WA[0]['slug']}-liwayway.jpg", body))
 ITEMS.append(("wall-art", "/wall-art/", f"/img/wall-art/{WA[0]['slug']}-liwayway", "Wall Art", "Wall Art", "Liwayway collection: painted na tanawin.", f"{len(WA)} posters · 8x10, A4, 11x14"))
