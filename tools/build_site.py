@@ -25,11 +25,25 @@ poems = json.load(open(H + "poems.json"))
 PAGES = []  # for sitemap
 
 # sets that are complete (all card renders present) get published
+def card_meta(k):
+    mp = f"{H}out/{k}/meta.json"
+    return json.load(open(mp)) if os.path.exists(mp) else {}
+
+def card_files(k, cid):
+    """[(design info or None, source path)] for one card."""
+    m = card_meta(k).get(cid)
+    if m:
+        return [(d, f"{H}out/{k}/hangad-{k}-{cid}-{d['style']}.jpg") for d in m]
+    return [(None, f"{H}out/{k}/hangad-{k}-{cid}.png")]
+
+def has_card(k, cid):
+    return all(os.path.exists(f) for _, f in card_files(k, cid))
+
 def set_ready(k):
-    return all(os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png") for c in sets[k]["cards"])
+    return all(has_card(k, c["id"]) for c in sets[k]["cards"])
 if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: publish only rendered cards
     for k in sets:
-        sets[k]["cards"] = [c for c in sets[k]["cards"] if os.path.exists(f"{H}out/{k}/hangad-{k}-{c['id']}.png")]
+        sets[k]["cards"] = [c for c in sets[k]["cards"] if has_card(k, c["id"])]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
 NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "binyag", "bagong-bahay", "retirement", "bagong-taon", "komiks"}
 
@@ -117,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229a">
+<link rel="stylesheet" href="/assets/style.css?v=20261229b">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -143,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229a"></script>
+<script src="/assets/site.js?v=20261229b"></script>
 </body>
 </html>
 '''
@@ -159,33 +173,54 @@ PREFIX = {}
 for k in READY:
     s = sets[k]
     d = s.get("dir", k)
-    files, figs = [], []
-    mp = f"{H}out/{k}/meta.json"
-    meta = json.load(open(mp)) if os.path.exists(mp) else {}
+    files, figs, by_style = [], [], {}
     for c in s["cards"]:
-        src = f"{H}out/{k}/hangad-{k}-{c['id']}.png"
-        png = copy(src, f"downloads/{d}/hangad-{k}-{c['id']}.png")
-        files.append(src)
-        prev = preview(src, f"img/{k}/{c['id']}", (720, 900))
         v = c["verse"].replace("\n", " / ")
-        m = meta.get(c["id"])
-        pill = f' data-pill="{m["pill"]},{m["color"]}"' if m else ""
-        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="hangad-{k}-{c['id']}"{pill}>
+        designs = []
+        for i, (m, src) in enumerate(card_files(k, c["id"])):
+            fn = os.path.basename(src)
+            url = copy(src, f"downloads/{d}/{fn}")
+            sfx = f"-{m['style']}" if m and i else ""
+            prev = preview(src, f"img/{k}/{c['id']}{sfx}", (720, 900))
+            attr = f' data-pill="{m["pill"]},{m["color"]},{m["top"]}"' if m else ""
+            designs.append(dict(m=m, src=src, url=url, prev=prev, attr=attr, file=os.path.splitext(fn)[0]))
+            if m and m["style"] != "painted":
+                by_style.setdefault((m["style"], m["label"]), []).append(src)
+            elif not m:
+                files.append(src)
+        first = designs[0]
+        chips = ""
+        if len(designs) > 1:
+            btns = []
+            for i, x in enumerate(designs):
+                th = preview(x["src"], f"img/{k}/thumb/{c['id']}-{x['m']['style']}", (144, 180))
+                btns.append(f'<button type="button" class="sty" aria-pressed="{"true" if not i else "false"}" data-png="{x["url"]}" data-prev="{x["prev"]}" data-file="{x["file"]}"{x["attr"].replace("data-pill", "data-pill")}><img src="{th}.jpg" alt="" width="144" height="180" loading="lazy"><span>{E(x["m"]["label"])}</span></button>')
+            chips = f'<div class="styles" role="group" aria-label="Pumili ng disenyo">{"".join(btns)}</div>\n'
+        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{first['url']}" data-file="{first['file']}"{first['attr']}>
 <p class="label">{E(c['label'])}</p>
-{pic(prev, f"{s['title']}, {c['label']}: {v}", 720, 900)}
-<label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
+{pic(first['prev'], f"{s['title']}, {c['label']}: {v}", 720, 900)}
+{chips}<label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
 <div class="row">
-<a class="btn" href="{png}" download data-dl>I-download</a>
-<button class="btn ghost" type="button" data-share="{png}">Share</button>
+<a class="btn" href="{first['url']}" download data-dl>I-download</a>
+<button class="btn ghost" type="button" data-share="{first['url']}">Share</button>
 </div>
 </figure>''')
-    z = make_zip(files, f"downloads/{s['zip']}")
+    if by_style:
+        base = s["zip"][:-4]
+        zbtns = []
+        for i, ((st, lab), fs) in enumerate(sorted(by_style.items(), key=lambda kv: ["watercolor", "gold", "paper"].index(kv[0][0]))):
+            zz = make_zip(sorted(fs), f"downloads/{base}{'' if not i else '-' + st}.zip")
+            zbtns.append(f'<a class="btn{" ghost" if i else ""}" href="{zz}" download>{DL}{lab} ({len(fs)} cards, ZIP)</a>')
+        zips_html = '<p class="note">I-download lahat ng card sa isang disenyo:</p>\n<div style="display:flex;flex-wrap:wrap;gap:10px">' + "".join(zbtns) + '</div>'
+    else:
+        z = make_zip(files, f"downloads/{s['zip']}")
+        zips_html = f'<a class="btn" href="{z}" download style="align-self:flex-start">{DL}I-download lahat ({len(s["cards"])} cards, ZIP)</a>'
     n = len(s["cards"])
     body = f'''<section class="section" style="padding-bottom:16px">
 <h1>{E(s['title'])}</h1>
 <p class="lead">{E(s['lead'])}</p>
 <p class="note">Bago, puwede mo nang ilagay ang pangalan ng padadalhan mo. Isulat ito sa ilalim ng card, tapos i-download o ipadala. Sa phone mo lang ito ginagawa; walang naise-save sa amin.</p>
-<a class="btn" href="{z}" download style="align-self:flex-start">{DL}I-download lahat ({n} cards, ZIP)</a>
+{zips_html}
 </section>
 <section class="cards" aria-label="Mga card">
 {chr(10).join(figs)}

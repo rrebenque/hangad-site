@@ -11,6 +11,7 @@
     var name = input ? input.value.trim() : '';
     if (!name) return null;
     var key = fig.dataset.png + '|' + name;
+    var jpg = /\.jpg$/.test(fig.dataset.png);
     if (cache[key]) return cache[key];
     var img = new Image();
     img.src = fig.dataset.png;
@@ -28,16 +29,17 @@
       x.font = '400 ' + Math.round(22 * s) + 'px Inter, sans-serif';
       var t = label.toUpperCase();
       var w = Math.max(+pill[0] * s, x.measureText(t).width + 48 * s);
+      var top = +(pill[2] || 52);
       x.fillStyle = pill[1];
       x.beginPath();
-      x.arc(c.width / 2 - w / 2 + 23 * s, 75 * s, 23 * s, Math.PI / 2, Math.PI * 1.5);
-      x.arc(c.width / 2 + w / 2 - 23 * s, 75 * s, 23 * s, Math.PI * 1.5, Math.PI / 2);
+      x.arc(c.width / 2 - w / 2 + 23 * s, (top + 23) * s, 23 * s, Math.PI / 2, Math.PI * 1.5);
+      x.arc(c.width / 2 + w / 2 - 23 * s, (top + 23) * s, 23 * s, Math.PI * 1.5, Math.PI / 2);
       x.closePath();
       x.fill();
       x.fillStyle = '#FFFAF2';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
-      x.fillText(t, c.width / 2, 76 * s);
+      x.fillText(t, c.width / 2, (top + 24) * s);
     } else {
       x.fillStyle = '#F6F4F0';
       x.fillRect(80 * s, 772 * s, 920 * s, 46 * s);
@@ -46,8 +48,8 @@
       x.textBaseline = 'alphabetic';
       x.fillText(label.toUpperCase(), 96 * s, 805 * s);
     }
-    var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
-    var out = { blob: blob, url: URL.createObjectURL(blob), name: fig.dataset.file + '-' + slug(name) + '.png' };
+    var blob = await new Promise(function (r) { c.toBlob(r, jpg ? 'image/jpeg' : 'image/png', 0.92); });
+    var out = { blob: blob, url: URL.createObjectURL(blob), name: fig.dataset.file + '-' + slug(name) + (jpg ? '.jpg' : '.png') };
     cache[key] = out;
     return out;
   }
@@ -58,6 +60,19 @@
     var srcEl = $('source', fig);
     var original = imgEl.src;
     var t;
+    $$('.sty', fig).forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        $$('.sty', fig).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        ['png', 'file', 'pill'].forEach(function (k) { fig.dataset[k] = btn.dataset[k]; });
+        original = new URL(btn.dataset.prev + '.jpg', location.href).href;
+        $('[data-dl]', fig).setAttribute('href', btn.dataset.png);
+        $('[data-share]', fig).setAttribute('data-share', btn.dataset.png);
+        var p = await personalized(fig).catch(function () { return null; });
+        if (btn.getAttribute('aria-pressed') !== 'true') return;
+        if (p) { if (srcEl) srcEl.srcset = p.url; imgEl.src = p.url; }
+        else { if (srcEl) srcEl.srcset = btn.dataset.prev + '.webp'; imgEl.src = original; }
+      });
+    });
     if (input) input.addEventListener('input', function () {
       clearTimeout(t);
       t = setTimeout(async function () {
@@ -75,12 +90,51 @@
     });
   });
 
+  // ---------- download: "Save as" window on computers that support it, a short notice everywhere else
+  var toastEl, toastT;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 7000);
+  }
+  var ua = navigator.userAgent;
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua);
+  var iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var phone = iOS || /Android/i.test(ua);
+  document.addEventListener('click', async function (ev) {
+    var link = ev.target.closest && ev.target.closest('a[download]');
+    // links built by our own scripts have no text; let those download normally
+    if (!link || !link.textContent.trim()) return;
+    var fig = link.closest('figure.card[data-png]');
+    var typed = fig && $('input', fig) ? $('input', fig).value.trim() : '';
+    var name = link.getAttribute('download') || decodeURIComponent(link.pathname.split('/').pop());
+    if (typed) name = fig.dataset.file + '-' + slug(typed) + (/\.jpg$/.test(fig.dataset.png) ? '.jpg' : '.png');
+    if (window.showSaveFilePicker && !phone && !inApp) {
+      ev.preventDefault(); ev.stopPropagation();
+      var handle;
+      try { handle = await window.showSaveFilePicker({ suggestedName: name }); }
+      catch (e) { if (e.name !== 'AbortError') { toast('Hindi mabuksan ang "Save as". Subukan ulit.'); } return; }
+      try {
+        toast('Sine-save...');
+        var p = fig ? await personalized(fig).catch(function () { return null; }) : null;
+        var blob = p ? p.blob : await (await fetch(link.href)).blob();
+        var w = await handle.createWritable(); await w.write(blob); await w.close();
+        toast('Na-save na: ' + handle.name);
+      } catch (e) { toast('Hindi na-save. Subukan ulit.'); }
+      return;
+    }
+    if (inApp) toast('Kung walang na-download, i-tap ang ⋯ sa itaas at piliin ang "Open in browser".');
+    else if (iOS) toast('Na-download na: nasa Files > Downloads. Para mapunta sa Photos, i-tap ang Share, tapos Save Image.');
+    else if (phone) toast('Na-download na. Tingnan sa Downloads o Gallery mo.');
+    else toast('Na-download na: ' + name + '. Nasa Downloads folder mo.');
+  }, true);
+
   // ---------- share a file (personalized when a name is set)
   $$('[data-share]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
       var url = btn.getAttribute('data-share');
       var name = url.split('/').pop();
-      var type = name.endsWith('.pdf') ? 'application/pdf' : 'image/png';
+      var type = name.endsWith('.pdf') ? 'application/pdf' : (name.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
       var fig = btn.closest('figure.card[data-png]');
       try {
         var blob;
