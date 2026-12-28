@@ -308,6 +308,17 @@
     IMG.g = li.getAttribute('data-g') || '';
     openImg();
   });
+
+  // ---------- calendars: tap a month to see it large
+  document.querySelectorAll('.calstrip button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var row = b.closest('.calrow'), p = row.querySelector('.calbig picture') || row.querySelector('.calbig');
+      p.querySelectorAll('source').forEach(function (s) { s.srcset = b.dataset.big + '.webp'; });
+      var i = p.querySelector('img'); i.src = b.dataset.big + '.jpg'; i.alt = b.getAttribute('aria-label');
+      row.querySelectorAll('.calstrip button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (innerWidth < 760) row.querySelector('.calbig').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 })();
 
 // Wall Art: color swatches switch the preview and the download links of one poster

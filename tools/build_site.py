@@ -45,7 +45,7 @@ if os.environ.get("PARTIAL"):  # test builds while photos are still coming in: p
     for k in sets:
         sets[k]["cards"] = [c for c in sets[k]["cards"] if has_card(k, c["id"])]
 READY = [k for k in sets if sets[k]["cards"] and set_ready(k)]
-NEW = {"wall-art", "printables", "wallpapers", "facebook-covers", "panalangin", "binyag", "bagong-bahay", "retirement", "bagong-taon", "komiks"}
+NEW = {"wall-art", "calendars", "wallpapers", "facebook-covers", "panalangin", "binyag", "bagong-bahay", "retirement", "bagong-taon", "komiks"}
 
 def slug(s):
     s = s.lower().replace("'", "")
@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229g">
+<link rel="stylesheet" href="/assets/style.css?v=20261229i">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229g"></script>
+<script src="/assets/site.js?v=20261229i"></script>
 </body>
 </html>
 '''
@@ -264,7 +264,7 @@ def mock_hero(names, alt):
     return f'<div class="mockrow n{len(names)}">{figs}</div>'
 MOCKS = {"cards": (["share-send"], "Halimbawa: ipinapadala kay Nanay ang birthday card ng Hangad sa chat"),
          "wall-art": (["wa_sala3", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
-         "printables": (["calendar", "planner"], "Halimbawa: 2027 wall calendar at planner ng Hangad"),
+         "calendars": (["cal-wall", "cal-minimal", "cal-desk"], "Halimbawa: mga 2027 calendar ng Hangad sa kusina, sa work area at sa mesa"),
          "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
          "panalangin": (["tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
          "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
@@ -293,7 +293,7 @@ body = f'''<section class="section" style="padding-bottom:16px">
 <h1>2027 Lock Screen Calendar</h1>
 <p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may painted na tanawin, isang linya ng pag-asa at mga holiday sa Pilipinas.</p>
 <p class="dlall"><a class="btn" href="{za}" download>{DL}I-download lahat (12 buwan, ZIP)</a></p>
-<p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Planners</a> ang mga A4 wall calendar.</p>
+<p class="note">Gusto mo ng naka-print? Nasa <a href="/calendars/">Calendars</a> ang mga wall at desk calendar.</p>
 </section>
 <section class="phones">{"".join(cal_a)}</section>
 {HOWTO}'''
@@ -584,38 +584,40 @@ if SHOW_TEXT:
     </section>'''
     write("/tula/", page("/tula/", "Mga Tula ng Hangad", "Mga orihinal na tulang Tagalog tungkol sa ina, pamilya, pag-ibig, kaibigan, at sa sarili.", "/img/hugot-og.jpg", body, full_title="Mga Tagalog na Tula: para sa ina, pamilya, pag-ibig, kaibigan | Hangad"))
 
-# ---------------- Calendars at Planners (Dec 2 redesign; PDFs made by /home/claude/hangad/cal_build.py)
-CP = H + "calplan/"; CT = CP + "thumbs/"
-def cp_card(title, desc, thumb, btns, wh=(480, 679)):
-    prev = preview(CT + thumb, "img/calplan/" + thumb[:-4], wh)
-    links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{copy(CP + f, "downloads/calplan/" + f)}" download>{lab}</a>' for i, (lab, f) in enumerate(btns))
-    return f'<figure class="card cp">{pic(prev, title, *wh)}<p class="label"><b>{E(title)}</b><br><span>{E(desc)}</span></p><div class="row wsz">{links}</div></figure>'
-CAL3 = [("Terracotta", "terracotta"), ("Sage", "sage"), ("Dusk", "dusk")]
-cal_cards = [
-    cp_card("2027 Wall Calendar: Abstract", "13 pages, A4. Isang buwan bawat pahina, may linya ng pag-asa at mga holiday.", "w_abstract_01.jpg", [("I-download (PDF)", "hangad-2027-wall-calendar-abstract.pdf")]),
-    cp_card("2027 Wall Calendar: Photo", "13 pages, A4. May larawan ng pamilya bawat buwan.", "w_photo_05.jpg", [("I-download (PDF)", "hangad-2027-wall-calendar-photo.pdf")]),
-    cp_card("2027 Wall Calendar: Minimal", "13 pages, A4. Malinis at simple.", "w_minimal_04.jpg", [("I-download (PDF)", "hangad-2027-wall-calendar-minimal.pdf")]),
-    cp_card("2027 sa Isang Pahina", "Buong taon sa isang A4, may lahat ng holiday sa Pilipinas.", "y_terracotta.jpg", [(n, f"hangad-2027-isang-pahina-{k}.pdf") for n, k in CAL3], (679, 480)),
-    cp_card("Desk Calendar 2027", "12 maliit na card, 2 bawat A4. Gupitin at ilagay sa stand o CD case.", "d_terracotta_01.jpg", [(n, f"hangad-2027-desk-calendar-{k}.pdf") for n, k in CAL3], (679, 452)),
+# ---------------- Calendars (Dec 29 redesign; PDFs and page previews made by /home/claude/hangad/cal27/build.py + thumbs.py)
+CP = H + "cal27/"
+CALS = [  # id, title, thumb prefix, pages, (w, h), pdf, write-up, facts
+    ("liwayway", "Liwayway Wall Calendar", "wall", 12, (720, 1018), "hangad-2027-wall-calendar-liwayway.pdf",
+     "Isang painted na tanawin ng Pilipinas sa bawat buwan: palayan sa Enero, fire trees sa Abril, unang ulan sa Hunyo, mga parol sa Disyembre. May maikling linya rin bawat buwan.", "12 pages · A4 · PDF"),
+    ("minimal", "Minimal Wall Calendar", "minimal", 12, (720, 1018), "hangad-2027-wall-calendar-minimal.pdf",
+     "Malinis, puti, at malalaki ang kahon. May espasyo para sulatan ng bayarin, birthday at check-up. Tipid din sa ink.", "12 pages · A4 · PDF"),
+    ("isang-pahina", "2027 sa Isang Pahina", "page", 1, (1018, 720), "hangad-2027-calendar-isang-pahina.pdf",
+     "Buong taon sa isang papel, may listahan ng lahat ng holiday sa gilid. Bagay sa ref, sa opisina, o sa likod ng pinto.", "1 page · A4 landscape · PDF"),
+    ("desk", "Liwayway Desk Calendar", "desk", 12, (1018, 720), "hangad-2027-desk-calendar-liwayway.pdf",
+     "12 card na may parehong painted na tanawin, tamang-tama sa mesa. Dalawang card sa bawat A4: gupitin sa gitna, tapos ilagay sa maliit na stand.", "12 card · A5 · 6 pages na A4 · PDF"),
 ]
-plan_cards = [
-    cp_card("Budget Planner", "Hati sa kinsenas at katapusan. Isang pahina, A4.", "b_abstract.jpg", [("Abstract", "hangad-budget-planner-abstract.pdf"), ("Minimal", "hangad-budget-planner-minimal.pdf")]),
-    cp_card("Ulam Planner", "Almusal, tanghalian at hapunan sa buong linggo, may listahan para sa palengke.", "m_abstract.jpg", [("Abstract", "hangad-ulam-planner-abstract.pdf"), ("Minimal", "hangad-ulam-planner-minimal.pdf")], (679, 480)),
-    cp_card("2027 Planner", "Buwanan at lingguhan, may mga holiday. A4 landscape.", "pl_abstract_m03.jpg", [("Abstract", "hangad-2027-planner-abstract.pdf"), ("Minimal", "hangad-2027-planner-minimal.pdf")], (679, 480)),
-    cp_card("Pasasalamat Journal", "30 araw ng pasasalamat at dasal. A4.", "j_abstract_00.jpg", [("Abstract", "hangad-pasasalamat-journal-abstract.pdf"), ("Minimal", "hangad-pasasalamat-journal-minimal.pdf")]),
-]
-ptotal = len(cal_cards) + len(plan_cards)
+rows = []
+for cid, ct, pre, n, wh, pdf_, txt, facts in CALS:
+    big = [preview(f"{CP}thumbs/{pre}-{m:02d}.jpg", f"img/calendars/{pre}-{m:02d}", wh) for m in range(1, n + 1)]
+    small = [preview(f"{CP}thumbs/{pre}-{m:02d}.jpg", f"img/calendars/small/{pre}-{m:02d}", (wh[0] // 5, wh[1] // 5)) for m in range(1, n + 1)] if n > 1 else []
+    MO = ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setyembre", "Oktubre", "Nobyembre", "Disyembre"]
+    strip = f'<p class="note">Silipin ang bawat buwan:</p><div class="calstrip">' + "".join(f'<button type="button" data-big="{b}" aria-pressed="{"false" if k else "true"}" aria-label="{MO[k]}">{pic(t, MO[k], wh[0] // 5, wh[1] // 5)}<span>{MO[k][:3]}</span></button>' for k, (b, t) in enumerate(zip(big, small))) + "</div>" if n > 1 else ""
+    rows.append(f'''<section class="calrow{" wide" if wh[0] > wh[1] else ""}" id="{cid}">
+<div class="calbig">{pic(big[0], ct + (", Enero" if n > 1 else ""), *wh)}</div>
+<div class="calinfo"><h2>{E(ct)}</h2><p>{E(txt)}</p><small>{E(facts)}</small>
+<a class="btn" href="{copy(CP + "out/" + pdf_, "downloads/calendars/" + pdf_)}" download>{DL}I-download</a>
+{strip}</div></section>''')
 body = f'''<section class="section" style="padding-bottom:8px">
-<h1>Calendars at Planners</h1>
-<p class="lead">2027 calendars na may mga holiday sa Pilipinas (Proclamation No. 1427), at mga planner para sa budget, ulam, buong taon at pasasalamat. Libre lahat, PDF na handang i-print.</p>
-{MOCKHERO["printables"]}
-<div class="chips"><a class="chip" href="#calendars">Calendars</a><a class="chip" href="#planners">Planners</a></div>
+<h1>Calendars</h1>
+<p class="lead">Libreng 2027 calendars na puwedeng i-print sa bahay. May mga holiday sa Pilipinas ang lahat, batay sa Proclamation No. 1427.</p>
+{MOCKHERO["calendars"]}
+<div class="chips">{"".join(f'<a class="chip" href="#{c[0]}">{E(c[1])}</a>' for c in CALS)}</div>
 </section>
-<section class="section" id="calendars"><h2>Calendars 2027</h2><section class="cards">{"".join(cal_cards)}</section></section>
-<section class="section" id="planners"><h2>Planners</h2><section class="cards">{"".join(plan_cards)}</section></section>
+{"".join(rows)}
+<section class="how"><h2>Paano i-print?</h2><p>I-print sa A4 at piliin ang "Actual size". Mas makapal na papel, mas maganda, lalo na sa desk calendar. Hiwalay na iaanunsyo ang petsa ng Eid'l Fitr at Eid'l Adha.</p></section>
 <p class="note">Gusto mo ng calendar sa phone? Nasa <a href="/wallpapers/kalendaryo-2027/">Phone Wallpapers</a> ang 2027 lock screen calendar.</p>'''
-write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 2027 wall calendar (abstract, photo, minimal), desk calendar, buong taon sa isang pahina na may PH holidays, budget planner, ulam planner, 2027 planner at pasasalamat journal.", "/img/calplan/w_abstract_01.jpg", body))
-ITEMS.append(("printables", "/printables/", "/img/calplan/w_abstract_01", "Calendars at Planners", "Calendars at Planners", "2027 calendars na may PH holidays, at mga planner.", f"{ptotal} downloads · PDF"))
+write("/calendars/", page("/calendars/", "Calendars", "Libreng 2027 calendars na may holidays sa Pilipinas: Liwayway wall calendar, minimal wall calendar, buong taon sa isang pahina, at desk calendar. PDF, handang i-print.", "/img/calendars/wall-01.jpg", body))
+ITEMS.append(("calendars", "/calendars/", "/img/calendars/wall-01", "Calendars", "Calendars", "2027 calendars na may PH holidays.", f"{len(CALS)} calendars · PDF"))
 
 # ---------------- Wall Art (abstract posters, Dec 2): 12 posters x 3 colorways x 3 sizes, made by wallart3.py
 WA = json.load(open(H + "wallart3/posters.json")); WA_PAL = [("liwayway", "Liwayway", "#d9a07a")]
@@ -786,7 +788,7 @@ ITEMS.append(("cards", "/cards/", f"/img/bagong-taon/{sets['bagong-taon']['cards
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
     + "/cards/pasko/ /cards/ 301\n/cards/pasko /cards/ 301\n/pasko/ /cards/ 301\n/pasko /cards/ 301\n"
-    + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/liwayway/ 301\n/wallpapers/abstract /wallpapers/liwayway/ 301\n/wallpapers/painterly/ /wallpapers/liwayway/ 301\n/wallpapers/painterly /wallpapers/liwayway/ 301\n/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /printables/ 301\n/printables/kalendaryo-planner /printables/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /printables/ 301\n/printables/kuwarto-ng-bata/* /printables/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/liwayway/ 301\n/wallpapers/abstract /wallpapers/liwayway/ 301\n/wallpapers/painterly/ /wallpapers/liwayway/ 301\n/wallpapers/painterly /wallpapers/liwayway/ 301\n/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /calendars/ 301\n/printables/kalendaryo-planner /calendars/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /calendars/ 301\n/printables/kuwarto-ng-bata/* /calendars/ 301\n/printables/* /calendars/ 301\n/printables /calendars/ 301\n/downloads/calplan/* /calendars/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
@@ -817,9 +819,9 @@ preview(H + "extras/hugot-thumb.png", "img/hugot-thumb", (720, 900))
 preview(H + "extras/kapit-lang-cover.jpg", "img/books/kapit-lang", (400, 640))
 preview(H + "extras/tahanan-cover.jpg", "img/books/tahanan", (400, 640))
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2])) + tuple(it[3:]) for it in ITEMS]
-order = ["cards", "wall-art", "printables", "wallpapers", "panalangin", "facebook-covers", "komiks"]
+order = ["cards", "wall-art", "calendars", "wallpapers", "panalangin", "facebook-covers", "komiks"]
 by = {i[0]: i for i in ITEMS}
-HOME_DESC = {"cards": "Para sa Bagong Taon, kaarawan at iba pa.", "wall-art": "Painted posters para sa dingding.", "printables": "2027 calendars at planners.",
+HOME_DESC = {"cards": "Para sa Bagong Taon, kaarawan at iba pa.", "wall-art": "Painted posters para sa dingding.", "calendars": "2027 wall at desk calendars.",
              "wallpapers": "Painted wallpapers at lock screen calendar.", "panalangin": "Dasal bawat araw at bago matulog.", "facebook-covers": "Painted covers para sa profile mo.", "komiks": "2 kumpletong kuwento, libreng basahin."}
 grid = []
 for k in order:
@@ -868,13 +870,13 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Hangad", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Hangad", "sameAs": [FB]}}
-write("/", page("/", "Hangad: Libreng Downloads", "Libreng Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, printables at dasal mula sa Hangad. May pangalan pa.", "/img/og-hangad.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at printables sa Tagalog"))
+write("/", page("/", "Hangad: Libreng Downloads", "Libreng Bagong Taon, birthday at iba pang card na may maikling tula, phone wallpapers, calendars at dasal mula sa Hangad. May pangalan pa.", "/img/og-hangad.jpg", body, jsonld=ld, full_title="Hangad: libreng card, wallpaper at printables sa Tagalog"))
 
 # ---------------- about / privacy / terms / 404
 write("/tungkol/", page("/tungkol/", "Tungkol sa Hangad", "Ang Hangad ay Facebook page ng mga orihinal na tulang Filipino tungkol sa pamilya, pag-ibig, pagkakaibigan at sa sarili.", "/img/og-hangad.jpg", f'''<section class="section prose">
 <h1>Tungkol sa Hangad</h1>
 <p>Ang Hangad ay isang Facebook page ng mga orihinal na tulang Filipino: para kay Nanay at Tatay, sa Ate na breadwinner, sa kaibigang hindi umalis, sa OFW na binibilang ang mga tulog bago umuwi, at sa sarili mong pagod pero lumalaban pa rin.</p>
-<p>Ang site na ito ang tahanan ng mga libreng download ng Hangad: mga card na may maikling tula, wallpaper, printables, dasal at iba pa. Libre lahat, at walang kailangang sign-up.</p>
+<p>Ang site na ito ang tahanan ng mga libreng download ng Hangad: mga card na may maikling tula, wallpaper, calendar, dasal at iba pa. Libre lahat, at walang kailangang sign-up.</p>
 <p>Ang mga tula ay may kasamang libro na rin: ang <a href="/libro/">Hangad Poetry Collection</a>.</p>
 <h2>Makipag-ugnayan</h2>
 <p>Mag-message sa <a href="{FB}" rel="noopener">Hangad sa Facebook</a>.</p>
