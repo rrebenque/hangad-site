@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229i">
+<link rel="stylesheet" href="/assets/style.css?v=20261229j">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -157,7 +157,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229i"></script>
+<script src="/assets/site.js?v=20261229j"></script>
 </body>
 </html>
 '''
@@ -265,7 +265,7 @@ def mock_hero(names, alt):
 MOCKS = {"cards": (["share-send"], "Halimbawa: ipinapadala kay Nanay ang birthday card ng Hangad sa chat"),
          "wall-art": (["wa_sala3", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
          "calendars": (["cal-wall", "cal-minimal", "cal-desk"], "Halimbawa: mga 2027 calendar ng Hangad sa kusina, sa work area at sa mesa"),
-         "wallpapers": (["phone"], "Halimbawa: phone wallpaper ng Hangad sa isang phone"),
+         "wallpapers": (["ph-jeep", "ph-kape"], "Halimbawa: Liwayway wallpaper ng Hangad sa lock screen ng phone na hawak sa kamay"),
          "panalangin": (["tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
          "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
 MOCKHERO = {k: mock_hero(*v) for k, v in MOCKS.items()}
@@ -281,25 +281,6 @@ def tabs(dark_html, light_html, zd, zl, what, photo_html="", zp="", ph_label="Ph
 </div>{ph_panel}
 <div data-panel="dark"><p class="dlall"><a class="btn" href="{zd}" download>{DL}I-download lahat ({what}, dark, ZIP)</a></p><section class="phones">{dark_html}</section></div>
 <div data-panel="light" hidden><p class="dlall"><a class="btn" href="{zl}" download>{DL}I-download lahat ({what}, light, ZIP)</a></p><section class="phones">{light_html}</section></div>'''
-
-cal_a, fa = [], []
-for i, (name, text) in enumerate(fb["calendar"], 1):
-    sa = f"{H}phone2/lsc/hangad-2027-{i:02d}-{name.lower()}-liwayway.jpg"
-    alt = f"{name} 2027 lock screen calendar: {text.replace('|', ' ')}"
-    cal_a.append(phone_fig(name, alt, sa, "kalendaryo-2027", f"hangad-2027-{i:02d}-{name.lower()}-liwayway")); fa.append(sa)
-za = make_zip(fa, "downloads/hangad-kalendaryo-2027.zip")
-cal_d = cal_a
-body = f'''<section class="section" style="padding-bottom:16px">
-<h1>2027 Lock Screen Calendar</h1>
-<p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, may painted na tanawin, isang linya ng pag-asa at mga holiday sa Pilipinas.</p>
-<p class="dlall"><a class="btn" href="{za}" download>{DL}I-download lahat (12 buwan, ZIP)</a></p>
-<p class="note">Gusto mo ng naka-print? Nasa <a href="/calendars/">Calendars</a> ang mga wall at desk calendar.</p>
-</section>
-<section class="phones">{"".join(cal_a)}</section>
-{HOWTO}'''
-write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar mula sa Hangad: 12 buwan, dark o light, may linya ng pag-asa bawat buwan. ", "/img/kalendaryo-2027/hangad-2027-01-enero-liwayway.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
-CAL_PREV = "".join((cal_a or cal_d)[:4])
-ITEMS.append(("kalendaryo-2027", "/wallpapers/kalendaryo-2027/", "/img/kalendaryo-2027/hangad-2027-01-enero-liwayway", "2027 Phone Calendar", "2027 Calendar", "Para sa lock screen, plus A4 wall calendar.", "12 months · painted"))
 
 WG = []
 WG_LEAD = {"Pag-asa at Lakas": "Para sa mga araw na gusto mo nang sumuko.", "Pamilya": "Para kay Nanay, Tatay, sa kapatid at sa buong tahanan.",
@@ -343,56 +324,22 @@ for g in WG:
     hub_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ws)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(WG_LEAD.get(g, ""))}</p>
 <section class="phones">{"".join(hub)}</section></section>''')
-# ---- new sets (Dec 2): abstract, Pasko at Bagong Taon, home screen (made by /home/claude/hangad/phone2.py)
-WPMAP = {w[0]: w for w in fb["wallpapers"]}
-def set_label(f):
-    b = os.path.basename(f)[:-4]
-    if b.startswith("hangad-homescreen-"):
-        pt, pal = b[len("hangad-homescreen-"):].split("-")
-        return {"arches": "Arches", "hills": "Hills", "leaves": "Leaves"}[pt] + " · " + pal.capitalize(), f"Home screen wallpaper: {pt}, {pal}"
-    sl = b[len("hangad-wallpaper-"):]
-    for suf in ("-bagong-taon", "-pasko", "-abstract", "-painterly", "-liwayway"):
-        if sl.endswith(suf): sl = sl[:-len(suf)]
-    t = WPMAP[sl][1]
-    return t.split("|")[0].rstrip(",."), "Phone wallpaper: " + t.replace("|", " ")
-P2 = H + "phone2/"
-NEWSETS = [("liwayway", "Liwayway", "Mga painted na tanawin ng liwayway at hapon, kapareho ng Wall Art. Walang teksto, larawan lang.", "liwayway/*.jpg"),
-]
-new_secs = []
-for sg, title, lead, pat in NEWSETS:
-    files = sorted(glob.glob(P2 + pat))
-    if not files: continue
-    figs = []
-    for f in files:
-        lab, alt = set_label(f); figs.append(phone_fig(lab, alt, f, "wallpapers/" + sg, os.path.basename(f)[:-4]))
-    z = make_zip(files, f"downloads/hangad-wallpapers-{sg}.zip")
-    body = f'''<section class="section" style="padding-bottom:16px">
-<h1>Wallpapers: {E(title)}</h1>
-<p class="lead">{len(files)} phone wallpapers. {E(lead)}</p>
-<p class="dlall"><a class="btn" href="{z}" download>{DL}I-download lahat ({len(files)}, ZIP)</a></p>
-</section>
-<section class="phones">{"".join(figs)}</section>
-{HOWTO}'''
-    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {title}", f"{len(files)} libreng phone wallpaper ng Hangad: {title.lower()}. {lead}", f"/img/wallpapers/{sg}/{os.path.basename(files[0])[:-4]}.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
-    new_secs.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(title)}</a> <span class="sub-count">{len(files)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
-<p class="note" style="margin-top:0">{E(lead)}</p>
-<section class="phones">{"".join(figs[:4])}</section></section>''')
-    nw += len(files)
-chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g in WG)
+# ---- Phone Wallpapers (Dec 29): one page, Liwayway only. Titles and order: wallpaper_titles.json
+WPT = json.load(open(H + "wallpaper_titles.json")); P2 = H + "phone2/liwayway/"
+assert {x[0] for x in WPT} == {os.path.basename(f)[len("hangad-wallpaper-"):-len("-liwayway.jpg")] for f in glob.glob(P2 + "*.jpg")}, "wallpaper_titles.json must cover every wallpaper"
+figs = [phone_fig(t, f"{t}, Liwayway phone wallpaper", f"{P2}hangad-wallpaper-{sl}-liwayway.jpg", "wallpapers/liwayway", f"hangad-wallpaper-{sl}-liwayway") for sl, t in WPT]
+nw = len(figs)
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">{nw} painted wallpapers (Liwayway collection) at 2027 lock screen calendar.</p>
+<p class="lead">Libreng wallpaper para sa lock screen o home screen mo. Pumili ng tanawin at i&#8209;download.</p>
 {MOCKHERO["wallpapers"]}
-<div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{"".join(f'<a class="chip" href="/wallpapers/{sg}/">{E(t)}</a>' for sg, t, *_ in NEWSETS)}{chips}</div>
 </section>
-<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
-<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, may linya ng pag-asa at mga holiday..</p>
-<section class="phones">{CAL_PREV}</section></section>
-{"".join(new_secs)}
-{"".join(hub_secs)}
+<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2>
+<div class="about"><p>{nw} tanawin sa pagsikat at paglubog ng araw, sa malalambot na kulay ng peach, rosas at lila. Payapa ang itaas ng bawat larawan para mabasa mo pa rin ang oras at mga notification.</p></div></section>
+<section class="phones">{"".join(figs)}</section>
 {HOWTO}'''
-write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"Libreng 2027 lock screen calendar at {nw} painted phone wallpapers ng Hangad (Liwayway collection).", "/img/wallpapers/liwayway/hangad-wallpaper-hindi-ka-nahuhuli-liwayway.jpg", body))
-ITEMS.append(("wallpapers", "/wallpapers/", "/img/wallpapers/liwayway/hangad-wallpaper-hindi-ka-nahuhuli-liwayway", "Phone Wallpapers at lock screen calendar", "Phone Wallpapers", "Wallpapers at 2027 lock screen calendar.", f"{nw} wallpapers · 12-month calendar"))
+write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"{nw} libreng painted phone wallpaper mula sa Liwayway collection ng Hangad: mga tanawin ng Pilipinas sa pagsikat at paglubog ng araw.", "/img/wallpapers/liwayway/hangad-wallpaper-hindi-ka-nahuhuli-liwayway.jpg", body))
+ITEMS.append(("wallpapers", "/wallpapers/", "/img/wallpapers/liwayway/hangad-wallpaper-hindi-ka-nahuhuli-liwayway", "Phone Wallpapers", "Phone Wallpapers", "Painted wallpapers para sa phone.", f"{nw} wallpapers · JPG"))
 
 # ---------------- prayers: hub + monthly (current and next month only) + Panalangin sa Gabi
 import datetime as _dt
@@ -614,8 +561,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <div class="chips">{"".join(f'<a class="chip" href="#{c[0]}">{E(c[1])}</a>' for c in CALS)}</div>
 </section>
 {"".join(rows)}
-<section class="how"><h2>Paano i-print?</h2><p>I-print sa A4 at piliin ang "Actual size". Mas makapal na papel, mas maganda, lalo na sa desk calendar. Hiwalay na iaanunsyo ang petsa ng Eid'l Fitr at Eid'l Adha.</p></section>
-<p class="note">Gusto mo ng calendar sa phone? Nasa <a href="/wallpapers/kalendaryo-2027/">Phone Wallpapers</a> ang 2027 lock screen calendar.</p>'''
+<section class="how"><h2>Paano i-print?</h2><p>I-print sa A4 at piliin ang "Actual size". Mas makapal na papel, mas maganda, lalo na sa desk calendar. Hiwalay na iaanunsyo ang petsa ng Eid'l Fitr at Eid'l Adha.</p></section>'''
 write("/calendars/", page("/calendars/", "Calendars", "Libreng 2027 calendars na may holidays sa Pilipinas: Liwayway wall calendar, minimal wall calendar, buong taon sa isang pahina, at desk calendar. PDF, handang i-print.", "/img/calendars/wall-01.jpg", body))
 ITEMS.append(("calendars", "/calendars/", "/img/calendars/wall-01", "Calendars", "Calendars", "2027 calendars na may PH holidays.", f"{len(CALS)} calendars · PDF"))
 
@@ -788,7 +734,7 @@ ITEMS.append(("cards", "/cards/", f"/img/bagong-taon/{sets['bagong-taon']['cards
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
     + "/cards/pasko/ /cards/ 301\n/cards/pasko /cards/ 301\n/pasko/ /cards/ 301\n/pasko /cards/ 301\n"
-    + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/liwayway/ 301\n/wallpapers/abstract /wallpapers/liwayway/ 301\n/wallpapers/painterly/ /wallpapers/liwayway/ 301\n/wallpapers/painterly /wallpapers/liwayway/ 301\n/kalendaryo-2027/* /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /calendars/ 301\n/printables/kalendaryo-planner /calendars/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /calendars/ 301\n/printables/kuwarto-ng-bata/* /calendars/ 301\n/printables/* /calendars/ 301\n/printables /calendars/ 301\n/downloads/calplan/* /calendars/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/ 301\n/wallpapers/abstract /wallpapers/ 301\n/wallpapers/painterly/ /wallpapers/ 301\n/wallpapers/painterly /wallpapers/ 301\n/wallpapers/liwayway/ /wallpapers/ 301\n/wallpapers/liwayway /wallpapers/ 301\n/wallpapers/kalendaryo-2027/ /wallpapers/ 301\n/wallpapers/kalendaryo-2027 /wallpapers/ 301\n/kalendaryo-2027/* /wallpapers/ 301\n/kalendaryo-2027 /wallpapers/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /calendars/ 301\n/printables/kalendaryo-planner /calendars/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /calendars/ 301\n/printables/kuwarto-ng-bata/* /calendars/ 301\n/printables/* /calendars/ 301\n/printables /calendars/ 301\n/downloads/calplan/* /calendars/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
@@ -822,7 +768,7 @@ ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2])) + tuple(it[3:]) for it in IT
 order = ["cards", "wall-art", "calendars", "wallpapers", "panalangin", "facebook-covers", "komiks"]
 by = {i[0]: i for i in ITEMS}
 HOME_DESC = {"cards": "Para sa Bagong Taon, kaarawan at iba pa.", "wall-art": "Painted posters para sa dingding.", "calendars": "2027 wall at desk calendars.",
-             "wallpapers": "Painted wallpapers at lock screen calendar.", "panalangin": "Dasal bawat araw at bago matulog.", "facebook-covers": "Painted covers para sa profile mo.", "komiks": "2 kumpletong kuwento, libreng basahin."}
+             "wallpapers": "Painted wallpapers para sa phone mo.", "panalangin": "Dasal bawat araw at bago matulog.", "facebook-covers": "Painted covers para sa profile mo.", "komiks": "2 kumpletong kuwento, libreng basahin."}
 grid = []
 for k in order:
     if k not in by:
