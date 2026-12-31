@@ -156,10 +156,6 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;font-size:13px;color:var(--body)}
 .tile img{aspect-ratio:4/5;object-fit:cover;border:1px solid #E4DFD7}
-.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding:8px 0 30px}
-.cover{margin:0;display:flex;flex-direction:column;gap:10px}
-.cover img{width:100%;border-radius:4px}
-.cover .row{display:flex}
 .prose{max-width:42rem}.prose p{margin:0 0 14px}.prose h2{margin:18px 0 8px;font-size:22px}
 .book{padding:40px 0}
 .card .row a.btn,.card .row button{flex:1}
@@ -262,3 +258,8 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .calstrip button{padding:0;border:0;background:none;cursor:pointer;font:inherit;font-size:12px;color:var(--muted)}.calstrip img{width:100%;height:auto;display:block;border:1px solid #E2DDD4}.calstrip span{display:block;padding:4px 0}
 .calstrip [aria-pressed=true] img{outline:2px solid var(--ink);outline-offset:1px}.calstrip [aria-pressed=true]{color:var(--ink);font-weight:600}
 @media (max-width:760px){.calrow,.calrow.wide{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 0}}
+/* Facebook covers (Jan 1 2027) */
+.fbcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:44px 32px;padding:8px 0 36px}
+.fbc{margin:0;display:flex;flex-direction:column}.fbc img{width:100%;height:auto;border-radius:6px;display:block}
+.fbc .plaque{flex:1}.fbc .row{display:flex;margin-top:12px}
+.mockrow.n2.pw{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);max-width:860px}.mockrow.n2.pw .mock:last-child img{aspect-ratio:3/2}

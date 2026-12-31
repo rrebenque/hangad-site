@@ -38,11 +38,12 @@ for f in re.findall(r'<figure class="card wart".*?</figure>',t,re.S):
     us=re.findall(r'href="(/downloads/wall-art/[^"]+)"',f); sl=re.match(r"hangad-wallart-(.*)-liwayway-",os.path.basename(us[0]))[1]; A.append([sl,G(r"<b>(.*?)</b>",f),G(r"</small><p>(.*?)</p>",f)]); [cp(R+u[1:],H+"wallart5/"+os.path.basename(u)) for u in us]
 json.dump([dict(group="Liwayway",items=A)],open(H+"wallart_text.json","w"),ensure_ascii=False,indent=1)
 first=G(r'og:image" content="[^"]*/img/wall-art/(.*?)-liwayway',t); P=sorted(A,key=lambda a:a[0]!=first); os.makedirs(H+"wallart3",exist_ok=True); json.dump([dict(slug=a[0]) for a in P],open(H+"wallart3/posters.json","w"),indent=1); print(len(A),"wall art")
+shutil.copy2(R+"tools/source/cover_titles.json",H+"cover_titles.json")
 # covers, komiks, calendars, thumbs, mockups
 for p in glob.glob(R+"downloads/facebook-covers/*.png"): cp(p,H+"extras/covers/"+os.path.basename(p))
 for p in glob.glob(R+"downloads/komiks/*.pdf"): cp(p,H+"extras/komiks/"+os.path.basename(p))
 from PIL import Image
-for a,b in (("img/komiks/silid.jpg","extras/komiks/cover-silid.jpg"),("img/komiks/siyam.jpg","extras/komiks/cover-siyam.jpg"),("img/facebook-covers/hangad-fb-cover-01.jpg","extras/covers-thumb.png"),("img/books/ikaw-pa-rin.jpg","extras/libro-thumb.png"),("img/books/ikaw-pa-rin.jpg","extras/hugot-thumb.png"),("img/books/kapit-lang.jpg","extras/kapit-lang-cover.jpg"),("img/books/tahanan.jpg","extras/tahanan-cover.jpg"),("img/bagong-taon/hero-cards.jpg","mockups/out/home-bagong-taon.jpg")):
+for a,b in (("img/komiks/silid.jpg","extras/komiks/cover-silid.jpg"),("img/komiks/siyam.jpg","extras/komiks/cover-siyam.jpg"),("img/books/ikaw-pa-rin.jpg","extras/libro-thumb.png"),("img/books/ikaw-pa-rin.jpg","extras/hugot-thumb.png"),("img/books/kapit-lang.jpg","extras/kapit-lang-cover.jpg"),("img/books/tahanan.jpg","extras/tahanan-cover.jpg"),("img/bagong-taon/hero-cards.jpg","mockups/out/home-bagong-taon.jpg")):
     os.makedirs(os.path.dirname(H+b),exist_ok=True)
     if b.endswith("thumb.png") and os.path.exists(H+b): continue
     if a.endswith("jpg") and b.endswith("jpg"): shutil.copy2(R+a,H+b)

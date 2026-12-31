@@ -131,7 +131,7 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20261229j">
+<link rel="stylesheet" href="/assets/style.css?v=20270101a">
 {ld}
 </head>
 <body{' class="home"' if path == "/" else ""}>
@@ -153,11 +153,11 @@ def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None,
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Libre ang lahat ng nasa site na ito para sa personal na gamit at pagpapadala. Pakiusap, huwag ibenta. © 2026 Hangad</p>
+<p>Libre ang lahat ng nasa site na ito para sa personal na gamit at pagpapadala. Pakiusap, huwag ibenta. © 2027 Hangad</p>
 <nav class="footnav" aria-label="Iba pang page"><a href="/tungkol/">Tungkol sa Hangad</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="{FB}" rel="noopener">Hangad sa Facebook →</a><a href="{SUBSTACK}" rel="noopener">Hangad sa Substack →</a></nav>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261229j"></script>
+<script src="/assets/site.js?v=20270101a"></script>
 </body>
 </html>
 '''
@@ -266,8 +266,8 @@ MOCKS = {"cards": (["share-send"], "Halimbawa: ipinapadala kay Nanay ang birthda
          "wall-art": (["wa_sala3", "wa_kwarto", "wa_kainan"], "Halimbawa: wall art ng Hangad na naka-frame sa sala, kwarto at kainan"),
          "calendars": (["cal-wall", "cal-minimal", "cal-desk"], "Halimbawa: mga 2027 calendar ng Hangad sa kusina, sa work area at sa mesa"),
          "wallpapers": (["ph-jeep", "ph-kape"], "Halimbawa: Liwayway wallpaper ng Hangad sa lock screen ng phone na hawak sa kamay"),
-         "panalangin": (["tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
-         "facebook-covers": (["laptop"], "Halimbawa: Facebook cover ng Hangad sa isang laptop")}
+         "panalangin": (["pn-tablet"], "Halimbawa: isang araw ng Panalangin booklet ng Hangad sa tablet, may rosaryo at kape"),
+         "facebook-covers": (["cv-phone", "cv-laptop"], "Halimbawa: Liwayway cover photo ng Hangad sa isang profile")}
 MOCKHERO = {k: mock_hero(*v) for k, v in MOCKS.items()}
 MOCKTILE = {k: mock_tile({"wall-art": "wa_sala"}.get(k, v[0][0])) for k, v in MOCKS.items()}  # tile: one frame fits the narrow crop
 
@@ -596,31 +596,26 @@ write("/wall-art/", page("/wall-art/", "Wall Art", f"{len(WA)} libreng wall art 
 ITEMS.append(("wall-art", "/wall-art/", f"/img/wall-art/{WA[0]['slug']}-liwayway", "Wall Art", "Wall Art", "Liwayway collection: painted na tanawin.", f"{len(WA)} posters · 8x10, A4, 11x14"))
 
 
-covers = sorted(glob.glob(H + "extras/covers/*.png"))
+# ---- Facebook Covers (Jan 1 2027): Liwayway only, titles and order in cover_titles.json
+CVT = json.load(open(H + "cover_titles.json"))
+assert {c[0] for c in CVT} == {os.path.basename(f)[-6:-4] for f in glob.glob(H + "extras/covers/*.png")}, "cover_titles.json must cover every Facebook cover"
 cf = []
-for p in covers:
-    nm = os.path.basename(p)[:-4]
-    png = copy(p, f"downloads/facebook-covers/{nm}.png")
-    prev = preview(p, f"img/facebook-covers/{nm}", (820, 312))
-    cf.append(f'<figure class="cover">{pic(prev, "Facebook cover photo " + nm, 820, 312)}<div class="row"><a class="btn" href="{png}" download>I-download</a></div></figure>')
-_fest = [c for c in covers if "-00-" in c]; _year = [c for c in covers if "-00-" not in c]
-zc1 = make_zip(_fest, "downloads/hangad-facebook-covers-pasko-bagong-taon.zip"); zc2 = make_zip(_year, "downloads/hangad-facebook-covers-buong-taon.zip")
-body = f'''<section class="section" style="padding-bottom:16px">
-<h1>Facebook Cover Photos</h1>
-<p class="lead">Mga painted na tanawin mula sa Liwayway collection para sa cover photo mo sa Facebook. Walang teksto, larawan lang, kaya bagay sa kahit anong profile.</p>
-{MOCKHERO["facebook-covers"]}
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{zc2}" download>{DL}Buong taon ({len(_year)}, ZIP)</a><a class="btn ghost" href="{zc1}" download>{DL}Bagong Taon at Pasko ({len(_fest)}, ZIP)</a></div>
+for num, ct, cx in CVT:
+    nm = f"hangad-fb-cover-{num}"; p = f"{H}extras/covers/{nm}.png"
+    png = copy(p, f"downloads/facebook-covers/{nm}.png"); prev = preview(p, f"img/facebook-covers/{nm}", (820, 312))
+    cf.append(f'<figure class="fbc" id="{slug(ct)}">{pic(prev, ct + ", Liwayway Facebook cover", 820, 312)}<figcaption class="plaque"><b>{E(ct)}</b><p>{E(cx)}</p></figcaption><div class="row"><a class="btn" href="{png}" download>{DL}I-download</a></div></figure>')
+body = f'''<section class="section" style="padding-bottom:8px">
+<h1>Facebook Covers</h1>
+<p class="lead">Libreng cover photo para sa Facebook profile o page mo. Pumili ng tanawin at i&#8209;download.</p>
+{MOCKHERO["facebook-covers"].replace("mockrow n2", "mockrow n2 pw")}
 </section>
-<section class="section" style="padding:8px 0 0"><h2>Bagong Taon</h2></section>
-<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-b-" in p)}</section>
-<section class="section" style="padding:24px 0 0"><h2>Buong taon</h2></section>
-<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-" not in p)}</section>
-<section class="section" style="padding:24px 0 0"><h2>Pasko</h2></section>
-<section class="covers">{''.join(c for c, p in zip(cf, covers) if "-00-a-" in p)}</section>
+<section class="section" id="liwayway" style="padding-bottom:0"><h2>Liwayway</h2>
+<div class="about"><p>{len(CVT)} tanawin sa Pilipinas sa pagitan ng pagsikat at paglubog ng araw: palayan, dalampasigan, palengke, kabin sa bundok. Walang teksto at walang tao, kaya bagay sa kahit anong profile.</p>
+<p>Nasa kanan ang mga detalye at maaliwalas ang kaliwa, para hindi matakpan ng profile picture mo. 1640 x 624 pixels ang bawat isa.</p></div></section>
+<section class="fbcs">{"".join(cf)}</section>
 <section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang image. Sa Facebook, pumunta sa profile mo, i-tap ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
-write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos mula sa Liwayway collection ng Hangad: mga painted na tanawin.", "/img/facebook-covers/" + "hangad-fb-cover-01" + ".jpg", body))
-preview(H + "extras/covers-thumb.png", "img/facebook-covers/thumb", (720, 900))
-ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/thumb", "Facebook Cover Photos", "Facebook Covers", "Painted na tanawin para sa cover photo mo, may Bagong Taon set.", f"{len(covers)} covers · PNG"))
+write("/facebook-covers/", page("/facebook-covers/", "Facebook Covers", f"{len(CVT)} libreng Facebook cover photos mula sa Liwayway collection ng Hangad: mga painted na tanawin ng Pilipinas.", "/img/facebook-covers/hangad-fb-cover-09.jpg", body))
+ITEMS.append(("facebook-covers", "/facebook-covers/", "/img/facebook-covers/hangad-fb-cover-09", "Facebook Covers", "Facebook Covers", "Painted na tanawin para sa cover photo mo.", f"{len(CVT)} covers · PNG"))
 
 # ---------------- Komiks (Dec 11): complete story #1 as a free PDF
 kpdf = copy(H + "extras/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf", "downloads/komiks/hangad-komiks-ang-silid-sa-dulo-ng-pasilyo.pdf")
@@ -734,7 +729,7 @@ ITEMS.append(("cards", "/cards/", f"/img/bagong-taon/{sets['bagong-taon']['cards
 # old card URLs (before /cards/) keep working
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
     + "/cards/pasko/ /cards/ 301\n/cards/pasko /cards/ 301\n/pasko/ /cards/ 301\n/pasko /cards/ 301\n"
-    + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/ 301\n/wallpapers/abstract /wallpapers/ 301\n/wallpapers/painterly/ /wallpapers/ 301\n/wallpapers/painterly /wallpapers/ 301\n/wallpapers/liwayway/ /wallpapers/ 301\n/wallpapers/liwayway /wallpapers/ 301\n/wallpapers/kalendaryo-2027/ /wallpapers/ 301\n/wallpapers/kalendaryo-2027 /wallpapers/ 301\n/kalendaryo-2027/* /wallpapers/ 301\n/kalendaryo-2027 /wallpapers/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /calendars/ 301\n/printables/kalendaryo-planner /calendars/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /calendars/ 301\n/printables/kuwarto-ng-bata/* /calendars/ 301\n/printables/* /calendars/ 301\n/printables /calendars/ 301\n/downloads/calplan/* /calendars/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n/panalangin/disyembre-2026/ /panalangin/ 301\n/panalangin/disyembre-2026 /panalangin/ 301\n/downloads/panalangin/hangad-panalangin-disyembre-2026.pdf /panalangin/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
+    + "".join(f"/wallpapers/{x}/ /wallpapers/ 301\n/wallpapers/{x} /wallpapers/ 301\n" for x in ("home-screen","pag-asa-at-lakas","pag-ibig","pamilya","pananampalataya","para-sa-sarili","pasko","pasko-at-bagong-taon")) + "/wallpapers/abstract/ /wallpapers/ 301\n/wallpapers/abstract /wallpapers/ 301\n/wallpapers/painterly/ /wallpapers/ 301\n/wallpapers/painterly /wallpapers/ 301\n/wallpapers/liwayway/ /wallpapers/ 301\n/wallpapers/liwayway /wallpapers/ 301\n/wallpapers/kalendaryo-2027/ /wallpapers/ 301\n/wallpapers/kalendaryo-2027 /wallpapers/ 301\n/kalendaryo-2027/* /wallpapers/ 301\n/kalendaryo-2027 /wallpapers/ 301\n/printables/wall-art/* /wall-art/ 301\n/printables/kalendaryo-planner/* /calendars/ 301\n/printables/kalendaryo-planner /calendars/ 301\n/printables/wall-art /wall-art/ 301\n/printables/bahay/* /calendars/ 301\n/printables/kuwarto-ng-bata/* /calendars/ 301\n/printables/* /calendars/ 301\n/printables /calendars/ 301\n/downloads/calplan/* /calendars/ 301\n/panalangin/sa-gabi/ /panalangin/ 301\n/panalangin/sa-gabi /panalangin/ 301\n/downloads/hangad-panalangin-sa-gabi.pdf /panalangin/ 301\n/panalangin/disyembre-2026/ /panalangin/ 301\n/panalangin/disyembre-2026 /panalangin/ 301\n/downloads/panalangin/hangad-panalangin-disyembre-2026.pdf /panalangin/ 301\n/downloads/hangad-facebook-covers-pasko-bagong-taon.zip /facebook-covers/ 301\n/downloads/hangad-facebook-covers-buong-taon.zip /facebook-covers/ 301\n" + ("" if SHOW_TEXT else "/hugot-lines/* /wallpapers/ 301\n/hugot-lines /wallpapers/ 301\n/tula/* / 301\n/tula / 301\n"))
 for k, _ in CARD_SETS:
     old = os.path.join(R, k, "index.html")
     if os.path.exists(old):
@@ -844,7 +839,7 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 <p><b>Libre para sa personal na gamit.</b> Puwede mong i-download, i-print, gamiting wallpaper o cover photo, at ipadala sa pamilya at kaibigan ang lahat ng nasa site na ito.</p>
 <p><b>Huwag ibenta.</b> Bawal ibenta o gamitin sa produkto (hal. damit, tasa, naka-print na card na ibinebenta) ang mga tula, larawan at file nang walang pahintulot ng Hangad.</p>
 <p><b>Huwag alisin ang credit.</b> Pakiusap, huwag tanggalin ang "hangad" at facebook.com/HangadPoetry sa mga file. Kapag nagkopya ng tula, isama ang "Hangad".</p>
-<p>© 2026 Hangad. Lahat ng tula ay orihinal na akda ng Hangad.</p>
+<p>© 2027 Hangad. Lahat ng tula ay orihinal na akda ng Hangad.</p>
 <p>Huling na-update: ''' + TODAY + '''</p>
 </section>'''))
 nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-hangad.jpg", '''<section class="section">
