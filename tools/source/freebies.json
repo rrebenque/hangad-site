@@ -1,0 +1,526 @@
+{
+ "calendar": [
+  [
+   "Enero",
+   "Bagong taon, parehong ikaw.|Mas matapang lang ngayon."
+  ],
+  [
+   "Pebrero",
+   "Hindi laging bulaklak ang pagmamahal.|Minsan, \"kumain ka na?\" lang."
+  ],
+  [
+   "Marso",
+   "Dahan-dahan lang.|Hindi karera ang buhay."
+  ],
+  [
+   "Abril",
+   "Sa bawat pagbangon mo,|may bagong simula."
+  ],
+  [
+   "Mayo",
+   "Salamat, Nanay,|sa lahat ng hindi mo sinasabi."
+  ],
+  [
+   "Hunyo",
+   "Salamat, Tatay,|sa tahimik mong pagmamahal."
+  ],
+  [
+   "Hulyo",
+   "Kahit maulan, may silong.|Kahit mabigat, may kasama."
+  ],
+  [
+   "Agosto",
+   "Ingatan mo rin ang sarili mo.|Hindi ka lang taga-alaga."
+  ],
+  [
+   "Setyembre",
+   "Ber months na.|Konting tiis pa, uuwi rin tayo sa saya."
+  ],
+  [
+   "Oktubre",
+   "Hindi mo kailangang maging matatag palagi.|Pwede ring magpahinga."
+  ],
+  [
+   "Nobyembre",
+   "Ang mga nauna sa atin,|buhay pa sa bawat kuwento."
+  ],
+  [
+   "Disyembre",
+   "Ang pinakamagandang regalo:|buo pa tayo ngayong Pasko."
+  ]
+ ],
+ "wallpapers": [
+  [
+   "hindi-ka-nahuhuli",
+   "Hindi ka nahuhuli.|May sarili kang oras,|at hindi pa ito tapos.",
+   "",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "sapat-ako",
+   "Hindi ko kailangang manalo,|para malaman kong sapat ako.",
+   "Hindi Na Ako Makikipagtalo",
+   "Para sa Sarili"
+  ],
+  [
+   "doble-ka-pa-nga",
+   "Hindi ka kalahating magulang,|doble ka pa nga.",
+   "Ikaw Ang Nanay At Tatay Niya",
+   "Pamilya"
+  ],
+  [
+   "ikaw-pa-rin",
+   "Kung pipili akong muli,|ikaw pa rin,|ikaw pa rin.",
+   "Sa Kaibigang Hindi Umalis",
+   "Pag-ibig"
+  ],
+  [
+   "magkakampi",
+   "Hindi tayo laging magkasundo,|pero lagi tayong magkakampi.",
+   "Hindi Laging Magkasundo",
+   "Pamilya"
+  ],
+  [
+   "kaibigan-ang-naiuwi",
+   "Trabaho lang ang pinasok ko,|pero kaibigan ang naiuwi ko.",
+   "Para Sa Katrabahong Naging Kaibigan",
+   "Pag-ibig"
+  ],
+  [
+   "may-naghihintay",
+   "Hindi pala mabigat ang layo,|kapag may naghihintay.",
+   "Bago Lumayo ang Bus",
+   "Pasko"
+  ],
+  [
+   "unahin-ka-naman",
+   "Ate, puwede ka ring mangarap|para sa sarili mo.",
+   "",
+   "Pamilya"
+  ],
+  [
+   "buo-rin-akong-bibitaw",
+   "Minahal kita nang buo noon,|kaya buo rin akong bibitaw.",
+   "Ang Damit Na Naiwan",
+   "Pag-ibig"
+  ],
+  [
+   "kilig",
+   "Hindi pala nawawala ang kilig,|natututo lang tumahimik.",
+   "Kinikilig Pa Rin Ako Sa'yo",
+   "Pag-ibig"
+  ],
+  [
+   "binawi-ko-ang-sarili-ko",
+   "Isinauli ko ang susi mo,|at binawi ko|ang sarili ko.",
+   "Isinauli Ko Ang Susi Mo",
+   "Pag-ibig"
+  ],
+  [
+   "ako-pa-rin-ang-mama-mo",
+   "Lumaki ka kasing wala ako,|pero ako pa rin|ang Mama mo.",
+   "Ilang Tulog Na Lang, Anak",
+   "Pamilya"
+  ],
+  [
+   "anak-din-siya",
+   "Ipaalala Mo sa kanya,|anak din siya,|hindi lang Ate.",
+   "Panalangin Para Kay Ate",
+   "Pamilya"
+  ],
+  [
+   "ako-naman-ang-maghihintay",
+   "Hinintay mo ako noon, Lolo,|ako naman ang maghihintay.",
+   "Para Kay Lolo Na Sundo Ko Noon",
+   "Pamilya"
+  ],
+  [
+   "sobra-ang-iniwan-mo",
+   "Kulang na ang Pasko namin, Pa,|pero sobra ang iniwan mo.",
+   "Ang Unang Pasko Na Wala Si Papa",
+   "Pasko"
+  ],
+  [
+   "pamilya-kita-sa-puso",
+   "Kapitbahay kita sa address,|pero pamilya kita sa puso.",
+   "Para Sa Kapitbahay Na Naging Pamilya",
+   "Pamilya"
+  ],
+  [
+   "minahal-kita-nang-buo",
+   "Nasaktan ako nang buo,|kasi minahal kita nang buo.",
+   "Minahal Kita Nang Walang Tira",
+   "Pag-ibig"
+  ],
+  [
+   "ikaw-pa-rin-ang-pipiliin-ko",
+   "Kung may isa pang sayaw,|ikaw pa rin ang pipiliin ko.",
+   "Ikaw Pa Rin Ang Kapareha Ko",
+   "Pag-ibig"
+  ],
+  [
+   "hindi-ubos-ang-tapang",
+   "Wala man akong pera ngayon,|hindi pa rin ubos ang tapang.",
+   "Kapit Lang, Bukas Na Ang Sahod",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "hindi-bihira-ang-pagmamahal",
+   "Bihira man tayong magkita,|hindi bihira ang pagmamahal.",
+   "Kahit Bihira Na Tayong Magkita",
+   "Pag-ibig"
+  ],
+  [
+   "isasama-ko-na-ang-sarili-ko",
+   "Sa dami ng niregaluhan ko,|isasama ko na ang sarili ko.",
+   "Para Sa Sarili Ko Ngayong Disyembre",
+   "Pasko"
+  ],
+  [
+   "buhay-pa-ang-kwento-ko",
+   "Hindi natupad ang plano ko,|pero buhay pa ang kwento ko.",
+   "Ang Buhay Na Pinlano Ko Sa Bente Singko",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "ako-ang-aalala",
+   "Kalimutan mo man ako, Ma,|ako ang aalala para sa atin.",
+   "Hindi Mo Na Ako Kilala, Ma",
+   "Pamilya"
+  ],
+  [
+   "ay-isang-hakbang-na-lang",
+   "Baka ang bukas na hinihintay,|ay isang hakbang na lang.",
+   "Huwag Kang Susuko",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "siya-ring-magpapabangon",
+   "Ang muntik sumira sa iyo,|siya ring magpapabangon.",
+   "Mula sa Pagkabasag",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "tinuruan-niya-akong-tumayo",
+   "Hindi ako sinira ng sakit,|tinuruan niya akong tumayo.",
+   "Hinubog ng Sakit",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "na-hindi-ka-sumuko",
+   "Bukas ay magpapasalamat ka,|na hindi ka sumuko.",
+   "Tahimik na Tagumpay",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "pero-naiiwan-ang-salita",
+   "Lumilipas ang galit ng ina,|pero naiiwan ang salita.",
+   "Ang Nasabi Ko Noong Galit Ako",
+   "Pamilya"
+  ],
+  [
+   "kahit-walang-nakahain-sa-mesa",
+   "Ikaw ang Noche Buena namin,|kahit walang nakahain sa mesa.",
+   "Ikaw Ang Noche Buena Namin, Ma",
+   "Pasko"
+  ],
+  [
+   "ramdam-ko-sa-bawat-tulong-mo",
+   "Hindi mo man ito sinasabi,|ramdam ko sa bawat tulong mo.",
+   "Salamat, Anak Kong Binata",
+   "Pamilya"
+  ],
+  [
+   "pero-ikaw-ang-regalo-sa-akin",
+   "Ako ang may aguinaldo sa'yo,|pero ikaw ang regalo sa akin.",
+   "Para Sa Inaanak Kong Dalaga Na",
+   "Pasko"
+  ],
+  [
+   "bago-ko-maalalang-wala-ka-na",
+   "Hawak ko na ang telepono,|bago ko maalalang wala ka na.",
+   "Ang Pangalan Sa Contacts",
+   "Pag-ibig"
+  ],
+  [
+   "natikman-ko-na-ang-sagot",
+   "Hindi mo kailangang sabihin,|natikman ko na ang sagot.",
+   "Alam Mo Na Ang Timpla Ko",
+   "Pag-ibig"
+  ],
+  [
+   "ikaw-pa-rin-ang-pasko-ko",
+   "Hindi man kita katabi,|ikaw pa rin ang Pasko ko.",
+   "Para Kay Mister Na Nasa Barko",
+   "Pasko"
+  ],
+  [
+   "pero-sana-may-nagtanong-ulit",
+   "Okay lang ako,|sabi ko,|pero sana may nagtanong ulit.",
+   "Okay Lang Ako, Sabi Ko",
+   "Para sa Sarili"
+  ],
+  [
+   "nabubuhay-ako",
+   "Hindi ako naghihintay,|Tita,|nabubuhay ako.",
+   "Sagot Ko Kay Tita Ngayong Pasko",
+   "Para sa Sarili"
+  ],
+  [
+   "ikaw-na-lagi-kong-sinisisi",
+   "Huli man,|pinapatawad na kita,|ikaw na lagi kong sinisisi.",
+   "Ang Huling Pinatawad Ko",
+   "Para sa Sarili"
+  ],
+  [
+   "may-bukas-pang-naghihintay",
+   "Bumangon ka kapag kaya na,|may bukas pang naghihintay.",
+   "Pahinga Muna",
+   "Para sa Sarili"
+  ],
+  [
+   "kailangan-mo-lang-magpatuloy",
+   "Hindi mo kailangang manalo,|kailangan mo lang magpatuloy.",
+   "Sapat Nang Magpatuloy",
+   "Para sa Sarili"
+  ],
+  [
+   "at-sapat-na-iyon-ngayong-gabi",
+   "Ang mahalaga,|nakauwi ka,|at sapat na iyon ngayong gabi.",
+   "Sa Huling Biyahe",
+   "Para sa Sarili"
+  ],
+  [
+   "may-tawa-pang-natira-sa-akin",
+   "Hindi ako ang mga pasan ko,|may tawa pang natira sa akin.",
+   "Bawal Pa Bang Tumawa",
+   "Para sa Sarili"
+  ],
+  [
+   "niyakap-mo-ako-hanggang-umaga",
+   "Hindi Mo tinanong kung bakit,|niyakap Mo ako hanggang umaga.",
+   "Hanggang Umaga",
+   "Pananampalataya"
+  ],
+  [
+   "alam-kong-naririyan-ka",
+   "Kahit hindi Kita nakikita,|alam kong naririyan Ka.",
+   "Kapag Hindi Ko Kita",
+   "Pananampalataya"
+  ],
+  [
+   "na-sulit-paghintayan",
+   "May mga biyayang dumarating,|na sulit paghintayan.",
+   "Hindi Nasayang",
+   "Pananampalataya"
+  ],
+  [
+   "inihahanda-ka-lamang",
+   "Hindi ka pinahihirapan,|inihahanda ka lamang.",
+   "Baka Inihahanda Ka Lang",
+   "Pananampalataya"
+  ],
+  [
+   "pero-hawak-niya-ang-bukas-ko",
+   "Hindi ko hawak ang panahon,|pero hawak Niya ang bukas ko.",
+   "Muling Magtatanim",
+   "Pananampalataya"
+  ],
+  [
+   "dagdagan-mo-pa-ang-oras-namin",
+   "Kung may isang hiling pa ako,|dagdagan Mo pa ang oras namin.",
+   "Panalangin Ko Para Kay Nanay",
+   "Pananampalataya"
+  ],
+  [
+   "nandito-na-ako-mahal",
+   "Tapos na ang mga video call,|nandito na ako, mahal.",
+   "Ang Huling Pagtawid",
+   "Pasko"
+  ],
+  [
+   "noong-ikaw-ang-kumatok",
+   "Hindi ko alam, natupad na,|noong ikaw ang kumatok.",
+   "Kasabay Kita Sa Simbang Gabi",
+   "Pasko"
+  ],
+  [
+   "nandito-ka-na",
+   "Hindi na kailangan ng regalo,|nandito ka na.",
+   "",
+   "Pasko"
+  ],
+  [
+   "kusa-kong-pinili",
+   "Hindi tayo magkadugo,|pero ikaw ang pamilyang|kusa kong pinili.",
+   "",
+   "Pasko"
+  ],
+  [
+   "sa-niregaluhan-ko",
+   "Sa Paskong ito,|kasama ako|sa niregaluhan ko.",
+   "",
+   "Pasko"
+  ],
+  [
+   "sa-aming-mesa-panginoon",
+   "Ikaw ang tunay na handa|sa aming mesa, Panginoon.",
+   "",
+   "Pasko"
+  ],
+  [
+   "sapat-na",
+   "Ngayon lang muna,|kasama Kita,|sapat na.",
+   "",
+   "Pananampalataya"
+  ],
+  [
+   "dahil-kasama-kita",
+   "Nakarating ako rito,|dahil kasama Kita.",
+   "",
+   "Pananampalataya"
+  ],
+  [
+   "sa-mga-hindi-ko-natapos",
+   "Panginoon, Ikaw na ang bahala|sa mga hindi ko natapos.",
+   "",
+   "Pananampalataya"
+  ],
+  [
+   "patunayan-ang-sarili-ko-agad",
+   "Hindi ko kailangang|patunayan ang sarili ko agad.",
+   "",
+   "Pananampalataya"
+  ],
+  [
+   "isa-isa",
+   "Isang araw lang muna,|isa-isa.",
+   "",
+   "Pananampalataya"
+  ],
+  [
+   "ang-aking-pag-asa",
+   "Ikaw pa rin ang hawak ko,|at Ikaw pa rin|ang aking pag-asa.",
+   "",
+   "Pananampalataya"
+  ],
+  [
+   "unti-unting-gumagaan",
+   "Kapag kumilos ka na,|unti-unting gumagaan.",
+   "Kung Saan May Magagawa",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "ang-sarili-mong-hindi-sumuko",
+   "Pasasalamatan mo balang araw,|ang sarili mong hindi sumuko.",
+   "Mga Hakbang Para sa Bukas",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "na-pinili-kong-ituloy",
+   "Bunga ng bawat hakbang,|na pinili kong ituloy.",
+   "Hindi Biglaan",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "at-magkaroon-muli-ng-dahilan",
+   "Hanggang sa sumikat ang araw,|at magkaroon muli ng dahilan.",
+   "Sa Gitna ng Unos",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "mas-kilala-mo-na-ang-sarili",
+   "Sa dulo ng iyong pinagdaanan,|mas kilala mo na ang sarili.",
+   "Sa Likod ng Bawat Pagsubok",
+   "Pag-asa at Lakas"
+  ],
+  [
+   "hinigpitan-ko-pa-sana",
+   "Kung alam kong huli na iyon,|hinigpitan ko pa sana.",
+   "Habang Lumalaki Ka",
+   "Pamilya"
+  ],
+  [
+   "pero-minahal-mo-akong-anak",
+   "Lola,|apo lang daw ako,|pero minahal mo akong anak.",
+   "Para Kay Lola Na Nagpalaki Sa Akin",
+   "Pamilya"
+  ],
+  [
+   "ikaw-ang-gusto-kong-kausap",
+   "Sa bawat simpleng kuwento,|ikaw ang gusto kong kausap.",
+   "Unti-unti",
+   "Pag-ibig"
+  ],
+  [
+   "ang-may-dagdag-para-sa-iyo",
+   "Sa susunod,|ako naman,|ang may dagdag para sa iyo.",
+   "Laging May Dagdag",
+   "Pag-ibig"
+  ],
+  [
+   "at-hindi-ka-natatalo",
+   "Hindi karera ang buhay,|at hindi ka natatalo.",
+   "May Sarili Kang Panahon",
+   "Para sa Sarili"
+  ],
+  [
+   "ang-sarili-mong-kapayapaan",
+   "Baka panahon nang piliin,|ang sarili mong kapayapaan.",
+   "Huwag Mawala sa Pagmamahal",
+   "Para sa Sarili"
+  ],
+  [
+   "tiniis-mo-lang-dahil-mahal-mo",
+   "Hindi pala kaya mo lahat,|tiniis mo lang dahil mahal mo.",
+   "Para Kay Ate Na Hindi Nagrereklamo",
+   "Para sa Sarili"
+  ],
+  [
+   "kahit-ako-ang-basag-sa-loob",
+   "Buo ang tahanang nakita nila,|kahit ako ang basag sa loob.",
+   "Nanatili Ako Para Sa Kanila",
+   "Para sa Sarili"
+  ]
+ ],
+ "prayers": [
+  "Panginoon, salamat sa araw na ito. Hindi man naging madali, nakauwi pa rin ako nang buo. Ikaw na po ang bahala sa mga hindi ko natapos.",
+  "Lord, pagod po ako ngayong gabi. Hindi ko na po kailangang magpaliwanag, alam N'yo na. Pahingahin N'yo po ang katawan ko at ang isip ko.",
+  "Panginoon, ingatan N'yo po ang pamilya ko habang tulog kami. Ang mga nasa malayo, yakapin N'yo po para sa akin.",
+  "Lord, para po sa mga anak ko. Sana paglaki nila, mas madali ang buhay nila kaysa sa naranasan ko. Gabayan N'yo po sila kahit hindi ako kasama.",
+  "Panginoon, salamat po sa pagkain kanina, kahit simple. Sa bubong sa ulo namin. Sa mga taong hindi ako iniwan.",
+  "Lord, para po sa mga breadwinner na gising pa at nagbibilang. Bigyan N'yo po sila ng sapat, at ng kapayapaang hindi nabibili.",
+  "Panginoon, may nasaktan po ako ngayon, at may nakasakit din sa akin. Turuan N'yo po akong magpatawad, kahit hindi pa ngayong gabi.",
+  "Lord, ang nanay ko po. Dagdagan N'yo pa po ang lakas niya at ang oras namin. Hindi pa po ako handa.",
+  "Panginoon, hindi ko po alam ang mangyayari bukas. Pero kung kasama Ka, sapat na po iyon para makatulog ako.",
+  "Lord, para po sa mga OFW na gising pa sa kabilang mundo. Ingatan N'yo po sila, at iuwi N'yo po sila nang buo sa pamilya nila.",
+  "Panginoon, salamat po sa mga sagot na hindi ko hiningi at sa mga hindi N'yo ibinigay. Ngayon ko lang po naiintindihan ang ilan.",
+  "Lord, tahimik po ang bahay pero maingay ang isip ko. Patahimikin N'yo po ang mga alalahanin ko kahit ngayong gabi lang.",
+  "Panginoon, para po sa mga may sakit at sa mga nag-aalaga sa kanila. Bigyan N'yo po sila ng lakas na hindi galing sa kanila.",
+  "Lord, salamat po dahil kahit ilang beses akong nadapa, hindi N'yo ako binitawan. Bukas, babangon po ulit ako.",
+  "Panginoon, ipinapaubaya ko na po sa Inyo ang araw na ito. Ang mabuti, salamat po. Ang hindi, Kayo na po ang bahala.",
+  "Lord, para po sa mga single mom na ngayon lang nakaupo. Kayo na po ang yumakap sa kanila ngayong gabi, dahil sila ang yakap ng lahat.",
+  "Panginoon, naghahanap po ako ng trabaho. Hindi ko pa alam kung saan, pero alam kong may nakalaan. Bigyan N'yo po ako ng tiyaga habang naghihintay.",
+  "Lord, kulang po ang pera ngayong buwan. Hindi ko po alam kung paano, pero lagi N'yo kaming itinatawid. Itawid N'yo po ulit kami.",
+  "Panginoon, para po sa mag-asawang napapagod na sa isa't isa. Ibalik N'yo po ang lambing na natabunan ng pagod at bayarin.",
+  "Lord, para po sa anak kong may pinagdadaanan pero hindi nagsasabi. Ingatan N'yo po siya sa mga lugar na hindi ko maabot.",
+  "Panginoon, salamat po sa katawang pagod pero buhay. Sa tuhod na masakit pero nakakalakad pa. Sa hininga ko ngayong gabi.",
+  "Lord, para po sa mga nagluluksa ngayong gabi. Hindi ko po hihilinging mawala agad ang sakit. Samahan N'yo lang po sila habang umiiyak.",
+  "Panginoon, para po sa mga magulang kong tumatanda na. Pagaanin N'yo po ang bawat araw nila, at sana makasama ko pa sila nang matagal.",
+  "Lord, may galit pa po ako sa puso. Ayoko pong matulog nang ganito. Tulungan N'yo po akong bitawan ito, kahit unti-unti.",
+  "Panginoon, para po sa mga gising pa dahil sa trabaho: sa ospital, sa call center, sa kalsada. Ingatan N'yo po sila hanggang makauwi.",
+  "Lord, kinakabahan po ako sa resulta bukas. Kung ano man po ang sabihin nila, sana kasama ko Kayo sa pagtanggap nito.",
+  "Panginoon, salamat po sa kaibigang nagtanong kung okay ako ngayong araw. Pagpalain N'yo po siya nang higit pa sa naibigay niya.",
+  "Lord, minsan po pakiramdam ko, ako lang ang lumalaban. Ipaalala N'yo po na hindi ako kailanman nag-iisa.",
+  "Panginoon, para po sa mga anak na malayo sa magulang, at sa mga magulang na malayo sa anak. Pagdugtungin N'yo po ang mga puso nila ngayong gabi.",
+  "Lord, isang buwan na naman po ang natapos. Salamat po sa lahat ng nakaya ko na hindi ko akalaing kaya ko."
+ ],
+ "wallpaper_groups": [
+  "Pag-asa at Lakas",
+  "Pamilya",
+  "Pag-ibig",
+  "Pasko",
+  "Para sa Sarili",
+  "Pananampalataya"
+ ]
+}

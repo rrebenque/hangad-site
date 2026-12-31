@@ -1,0 +1,476 @@
+{
+ "nanay": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "237",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "237",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "237",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "painted",
+   "label": "Painted",
+   "pill": "237",
+   "color": "#B84836",
+   "top": 52
+  }
+ ],
+ "tatay": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "227",
+   "color": "#223460",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "227",
+   "color": "#1E5A8C",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "227",
+   "color": "#34588A",
+   "top": 105
+  },
+  {
+   "style": "painted",
+   "label": "Painted",
+   "pill": "227",
+   "color": "#B84836",
+   "top": 52
+  }
+ ],
+ "mahal": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "352",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "352",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "352",
+   "color": "#966C24",
+   "top": 150
+  }
+ ],
+ "kaibigan": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "250",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "250",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "250",
+   "color": "#705296",
+   "top": 120
+  }
+ ],
+ "kapatid": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "238",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "238",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "238",
+   "color": "#B04864",
+   "top": 105
+  }
+ ],
+ "anak": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "208",
+   "color": "#1E5A8C",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "208",
+   "color": "#34588A",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "208",
+   "color": "#223460",
+   "top": 150
+  }
+ ],
+ "lolo-lola": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "323",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "323",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "323",
+   "color": "#705296",
+   "top": 120
+  }
+ ],
+ "katrabaho": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "281",
+   "color": "#223460",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "281",
+   "color": "#1E5A8C",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "281",
+   "color": "#34588A",
+   "top": 105
+  }
+ ],
+ "ate": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "201",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "201",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "201",
+   "color": "#966C24",
+   "top": 150
+  }
+ ],
+ "kuya": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "220",
+   "color": "#34588A",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "220",
+   "color": "#223460",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "220",
+   "color": "#1E5A8C",
+   "top": 120
+  }
+ ],
+ "tita": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "208",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "208",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "208",
+   "color": "#B04864",
+   "top": 105
+  }
+ ],
+ "sarili": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "214",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "214",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "214",
+   "color": "#966C24",
+   "top": 150
+  }
+ ],
+ "lolo": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "218",
+   "color": "#34588A",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "218",
+   "color": "#223460",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "218",
+   "color": "#1E5A8C",
+   "top": 120
+  }
+ ],
+ "inaanak": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "246",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "246",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "246",
+   "color": "#B04864",
+   "top": 105
+  }
+ ],
+ "ninang": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "248",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "248",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "248",
+   "color": "#966C24",
+   "top": 150
+  }
+ ],
+ "kumare": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "240",
+   "color": "#B04864",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "240",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "240",
+   "color": "#705296",
+   "top": 120
+  }
+ ],
+ "asawa": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "262",
+   "color": "#223460",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "262",
+   "color": "#1E5A8C",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "262",
+   "color": "#34588A",
+   "top": 105
+  }
+ ],
+ "tito": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "211",
+   "color": "#1E5A8C",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "211",
+   "color": "#34588A",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "211",
+   "color": "#223460",
+   "top": 150
+  }
+ ],
+ "pinsan": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "266",
+   "color": "#34588A",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "266",
+   "color": "#223460",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "266",
+   "color": "#1E5A8C",
+   "top": 120
+  }
+ ],
+ "apo": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "230",
+   "color": "#966C24",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "230",
+   "color": "#705296",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "230",
+   "color": "#B04864",
+   "top": 105
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "asawa": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "225",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "225",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "225",
+   "color": "#AC2C42",
+   "top": 120
+  }
+ ],
+ "mahal": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "263",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "263",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "263",
+   "color": "#AC2C42",
+   "top": 105
+  }
+ ],
+ "nanay": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "237",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "237",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "237",
+   "color": "#926A22",
+   "top": 150
+  }
+ ],
+ "tatay": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "227",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "227",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "227",
+   "color": "#AC2C42",
+   "top": 120
+  }
+ ],
+ "anak": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "208",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "208",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "208",
+   "color": "#AC2C42",
+   "top": 105
+  }
+ ],
+ "kaibigan": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "250",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "250",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "250",
+   "color": "#926A22",
+   "top": 150
+  }
+ ],
+ "malayo": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "306",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "306",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "306",
+   "color": "#AC2C42",
+   "top": 120
+  }
+ ],
+ "sarili": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "214",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "214",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "214",
+   "color": "#AC2C42",
+   "top": 105
+  }
+ ],
+ "lolo-lola": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "323",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "323",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "323",
+   "color": "#926A22",
+   "top": 150
+  }
+ ],
+ "kapatid": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "275",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "275",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "275",
+   "color": "#AC2C42",
+   "top": 120
+  }
+ ],
+ "ate": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "201",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "201",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "201",
+   "color": "#AC2C42",
+   "top": 105
+  }
+ ],
+ "single": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "344",
+   "color": "#AC2C42",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "344",
+   "color": "#AC2C42",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "344",
+   "color": "#926A22",
+   "top": 150
+  }
+ ]
+}

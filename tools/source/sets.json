@@ -1,0 +1,1109 @@
+{
+ "bagong-taon": {
+  "footer": "Manigong Bagong Taon",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Isang taon na naman, Nay,\nna ikaw ang lakas ko.\nNgayong bagong taon,\nako naman ang sasalo.",
+    "photo": "A Filipino mother in her 50s at the kitchen table close to midnight on New Year's Eve, arranging a bowl of round fruits (grapes, oranges) for good luck, her grown daughter beside her resting a hand on her shoulder."
+   },
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Hindi mo man sinasabi, Tay,\nramdam ko ang pagod mo.\nSana ngayong bagong taon,\nmas magaan na ang dala mo.",
+    "photo": "A Filipino father in his late 50s sitting on a plastic chair outside a simple house on New Year's Eve, watching distant fireworks in the night sky, his tired face softly lit, a small child leaning on his knee."
+   },
+   {
+    "id": "malayo",
+    "label": "Para sa nasa malayo",
+    "verse": "Magkaiba man ang oras natin\nsa pagsalubong ng taon,\niisa ang hiling ko:\nmakauwi ka na.",
+    "photo": "A Filipino family gathered around a phone propped on a table at midnight on New Year's Eve, smiling and waving at a video call (screen not visible), fireworks glowing through the window behind them."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan",
+    "verse": "Salamat sa isang taon\nng tawanan at iyakan.\nSa susunod na taon,\nikaw pa rin ang kasama.",
+    "photo": "Two Filipina women in their late 30s, best friends, laughing on a rooftop at midnight on New Year's Eve, holding sparklers, fireworks blurred in the sky behind them."
+   },
+   {
+    "id": "follower",
+    "label": "Para sa Follower",
+    "verse": "Hindi man tayo nagkikita,\nramdam ko ang suporta mo.\nSalamat, at sa bagong taon,\nsana nandito ka pa rin."
+   },
+   {
+    "id": "mahal",
+    "label": "Para sa asawa, sa mahal",
+    "verse": "Ilang taon na ang lumipas,\niisang kamay pa rin\nang hinahawakan ko\npagsapit ng hatinggabi.",
+    "photo": "Close-up of a middle-aged Filipino couple's hands clasped together on a table at midnight on New Year's Eve, wedding rings visible, soft fireworks light and blurred festive food in the background."
+   },
+   {
+    "id": "pamilya",
+    "label": "Para sa pamilya",
+    "verse": "Hindi man kumpleto ang handa,\nbasta buo tayo sa mesa,\nhanda na akong salubungin\nang anumang darating.",
+    "photo": "A simple Filipino family of three generations around a modest Media Noche table at midnight, children jumping for good luck, grandparents laughing, a bowl of round fruits and pancit on the table."
+   },
+   {
+    "id": "sarili",
+    "label": "Para sa sarili",
+    "verse": "Hindi ka nabigo ngayong taon.\nNakaligtas ka.\nSapat na iyon\npara magsimula ulit.",
+    "photo": "A Filipina woman in her late 30s standing alone by an open window at midnight on New Year's Eve, eyes closed, a calm small smile, distant fireworks reflected faintly in the glass."
+   },
+   {
+    "id": "pinagdadaanan",
+    "label": "Para sa may pinagdadaanan",
+    "verse": "Kung mabigat ang taong ito,\nhindi mo kailangang magmadali.\nDahan-dahan lang tayo\nsa bagong simula.",
+    "photo": "A quiet early morning on New Year's Day in a Filipino neighborhood street, soft first light, leftover confetti and paper on the ground, a single person walking slowly away down the empty street."
+   },
+   {
+    "id": "ofw",
+    "label": "Para sa babalik sa abroad",
+    "verse": "Babalik ka na naman sa malayo,\npero dala mo ang yakap namin.\nSa bawat araw ng bagong taon,\nbinibilang namin ang uwi mo."
+   },
+   {
+    "id": "single-mom",
+    "label": "Para sa single mom",
+    "verse": "Isang taon mong kinaya\nang trabaho ng dalawa.\nNgayong bagong taon,\nsana ikaw naman ang alagaan."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid",
+    "verse": "Magkaiba man ang buhay natin,\niisa pa rin ang pinagmulan.\nSana ngayong bagong taon,\nmas madalas tayong magkita."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa katrabaho",
+    "verse": "Salamat sa isang taon\nng deadline at tawanan.\nSa bagong taon, magkasama ulit\nsa pagod at sa tagumpay."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak ko",
+    "verse": "Bagong taon, bagong pangarap,\npero iisang dasal ko.\nNa sa bawat taon mo, anak,\nmas magaan ang daan mo.",
+    "photo": "A Filipino father lifting his young daughter onto his shoulders to watch fireworks over a village street at midnight, both looking up."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa asawa ko",
+    "verse": "Isa na namang taon\nng pagpili sa isa't isa.\nSa bagong kalendaryo,\nikaw pa rin ang unang petsa ko.",
+    "photo": "A Filipino couple sharing a quiet toast with two glasses on a small balcony at midnight, fireworks in the distance."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para kina Lolo at Lola",
+    "verse": "Isang taon pa, Lolo at Lola,\nisang taon pang kasama kayo.\nIyon ang hiling ko\ntuwing sasapit ang hatinggabi.",
+    "photo": "Filipino grandchildren gathered around their grandparents at a New Year's Eve table with round fruits and pancit, everyone laughing."
+   },
+   {
+    "id": "breadwinner",
+    "label": "Para sa breadwinner",
+    "verse": "Bagong taon, pero huwag sana\nang dating pagod.\nSana ngayong taon,\nmay oras ka rin para sa'yo.",
+    "photo": "A tired Filipina woman in office clothes smiling softly while sitting on the steps of her house at night, watching distant fireworks alone."
+   },
+   {
+    "id": "tita",
+    "label": "Para kay Tita",
+    "verse": "Ikaw ang Tita na laging may abot\ntuwing Pasko at Bagong Taon.\nNgayong taon, Tita,\nsana ikaw naman ang mabigyan."
+   },
+   {
+    "id": "bagong-simula",
+    "label": "Para sa bagong simula",
+    "verse": "Iniwan mo na ang hindi para sa'yo.\nHindi iyon pagkatalo.\nNgayong bagong taon,\nikaw naman ang pipiliin mo."
+   },
+   {
+    "id": "estudyante",
+    "label": "Para sa estudyante",
+    "verse": "Bagong taon, bagong semestre,\nbagong pagod at pangarap.\nKapit lang, malapit na\nang araw na suot mo ang toga."
+   },
+   {
+    "id": "may-sakit",
+    "label": "Para sa may sakit",
+    "verse": "Kung sa ospital mo sasalubungin\nang bagong taon,\nang hiling namin ay simple:\ngumaling ka at umuwi."
+   },
+   {
+    "id": "kumare",
+    "label": "Para sa kumare",
+    "verse": "Isang taon na naman ng chika,\nng kape, at ng sabay na problema.\nSalamat, Mare, sa pakikinig.\nTuloy ang kuwentuhan."
+   },
+   {
+    "id": "inaanak",
+    "label": "Para sa inaanak",
+    "verse": "Hindi ako laging nandiyan,\npero lagi kitang ipinagdarasal.\nNgayong bagong taon, inaanak,\nmas malaki ka na, at mas matapang."
+   }
+  ],
+  "zip": "hangad-bagong-taon-2027-cards.zip",
+  "title": "Bagong Taon 2027 Cards",
+  "lead": "Pumili ng card para sa taong gusto mong batiin ngayong Bagong Taon. I-download at ipadala sa Messenger, sa group chat, o i-print.",
+  "desc": "Libreng Bagong Taon card na may maikling tula: para kay Nanay, Tatay, sa nasa malayo, single mom, kapatid, kaibigan, katrabaho, at sa sarili.",
+  "color": 0.6
+ },
+ "kaarawan": {
+  "footer": "Maligayang Kaarawan",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Sa bawat kaarawan mo, Nay,\nako ang mas maraming natatanggap:\nang buhay, ang pagmamahal,\nat ang ikaw.",
+    "photo": "A Filipino mother in her 50s smiling with eyes closed as she is about to blow out candles on a simple homemade cake, her grown children's hands around her shoulders, a pot of pancit on the table."
+   },
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Hindi ka sanay sa pagdiriwang,\nlagi kang nasa likod.\nNgayong araw, Tay,\nikaw muna ang nasa gitna.",
+    "photo": "A shy Filipino father in his 60s sitting at the center of a simple birthday table, slightly embarrassed but smiling, wearing a paper party hat, family members clapping around him."
+   },
+   {
+    "id": "mahal",
+    "label": "Para sa asawa, sa mahal",
+    "verse": "Isa pang taon ng buhay mo,\nisa pang taon kong pasasalamat\nna sa dami ng tao sa mundo,\nako ang pinili mo.",
+    "photo": "A Filipino husband in his 40s carrying a small birthday cake with one lit candle toward his wife in their simple kitchen in the morning, she covers her mouth in a surprised smile."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan",
+    "verse": "Tumanda man tayo,\nhuwag lang tayong magbago.\nMaligayang kaarawan\nsa kapatid kong hindi kadugo.",
+    "photo": "Two Filipina women in their late 30s, best friends, laughing at a small restaurant table with a slice of cake and one candle between them, one with her arm around the other."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid",
+    "verse": "Away-bati man tayo noon,\nikaw pa rin ang unang\ntinatawagan ko ngayon.\nSalamat, kapatid.",
+    "photo": "Two adult Filipino siblings, a sister and a brother in their 30s, sitting on old house steps laughing together over a birthday cupcake, an old family photo frame visible behind them."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak",
+    "verse": "Noong una kitang hinawakan,\nalam kong magbabago ang lahat.\nNgayon, sa bawat kaarawan mo,\nako ang pinakamasaya.",
+    "photo": "A Filipina mother kneeling beside her young daughter who is blowing out birthday candles on a small cake at home, the mother watching her daughter with deep love rather than the cake."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para kina Lolo at Lola",
+    "verse": "Sa dami ng kaarawang\npinagdaanan ninyo,\nsalamat at kasama pa namin\nkayo sa isa pa.",
+    "photo": "An elderly Filipino grandmother wearing a simple party hat, smiling widely as grandchildren hug her from both sides at a simple birthday table with pancit and a cake."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa katrabaho",
+    "verse": "Sa pagod at deadline,\nikaw ang pahinga ng opisina.\nMaligayang kaarawan,\nkaibigan sa trabaho.",
+    "photo": "Filipino office coworkers surprising a colleague at her desk with a small cake and one candle, she laughs with hands on her cheeks, cubicles and a computer in the background."
+   },
+   {
+    "id": "ate",
+    "label": "Para kay Ate",
+    "verse": "Ikaw ang laging nag-aabot,\nngayon, kami naman.\nSa kaarawan mo, Ate,\nikaw muna ang uunahin."
+   },
+   {
+    "id": "kuya",
+    "label": "Para kay Kuya",
+    "verse": "Hindi ka man palasalita,\nikaw ang laging sumasalo.\nSa kaarawan mo, Kuya,\nsalamat sa tahimik mong pagmamahal."
+   },
+   {
+    "id": "tita",
+    "label": "Para kay Tita",
+    "verse": "Hindi man ikaw ang Nanay ko,\nikaw ang pangalawang tahanan.\nSa kaarawan mo, Tita,\nsalamat sa pasalubong at yakap."
+   },
+   {
+    "id": "sarili",
+    "label": "Para sa sarili",
+    "verse": "Isa pang taon ng pagkapit,\nisa pang taon ng pagbangon.\nSa kaarawan kong ito,\nako muna ang yayakapin ko."
+   },
+   {
+    "id": "lolo",
+    "label": "Para kay Lolo",
+    "verse": "Sa bawat kwento mo, Lolo,\nmay aral na baon ko.\nSalamat sa mga taon\nna ibinigay mo sa amin."
+   },
+   {
+    "id": "inaanak",
+    "label": "Para sa inaanak",
+    "verse": "Mula binyag hanggang ngayon,\nkasama mo ang dasal ko.\nMaligayang kaarawan,\ninaanak kong mahal."
+   },
+   {
+    "id": "ninang",
+    "label": "Para kay Ninang",
+    "verse": "Hindi lang sobre tuwing Pasko,\nkundi gabay buong buhay.\nSa kaarawan mo, Ninang,\nsalamat sa pagiging pangalawang ina."
+   },
+   {
+    "id": "kumare",
+    "label": "Para sa kumare",
+    "verse": "Sa dami ng pinagdaanan natin,\nhindi ka bumitaw, mare.\nMaligayang kaarawan\nsa kasangga ko sa lahat."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa asawa ko",
+    "verse": "Isang taon na namang\nkasama kita sa lahat.\nAng hiling ko lang, mahal,\nmarami pang kaarawan mo na kasama ako.",
+    "photo": "A Filipino husband surprising his wife with a small cake with lit candles in a dim kitchen at night, she covers her mouth smiling."
+   },
+   {
+    "id": "tito",
+    "label": "Para kay Tito",
+    "verse": "Ikaw ang tito na laging\nmay biro at kuwento.\nMaligaya ka sana, Tito,\ngaya ng saya na dala mo.",
+    "photo": "A Filipino man in his fifties laughing with a party hat on as nieces and nephews sing around a table of food in a carport."
+   },
+   {
+    "id": "pinsan",
+    "label": "Para sa pinsan ko",
+    "verse": "Lumaki tayong magkasama\nsa bawat bakasyon.\nKahit malayo na tayo,\npinsan kita habambuhay.",
+    "photo": "Two Filipina cousins in their twenties laughing and taking a selfie with a birthday cake at a family gathering in a provincial house."
+   },
+   {
+    "id": "apo",
+    "label": "Para sa apo ko",
+    "verse": "Ang bilis mong lumaki, apo,\nparang kahapon lang.\nSa bawat kaarawan mo,\npinakamasaya si Lola.",
+    "photo": "An elderly Filipina grandmother helping her small grandson blow out birthday candles on a cake, both cheeks puffed, at a simple home party."
+   }
+  ],
+  "zip": "hangad-birthday-cards.zip",
+  "title": "Birthday Cards",
+  "lead": "Para sa kaarawan ng mga taong mahalaga sa'yo. I-download at ipadala sa Messenger, sa group chat, o i-print.",
+  "desc": "Libreng birthday card na may maikling tula: para kay Nanay, Tatay, Ate, Kuya, Tita, Ninang, Lolo, asawa, kaibigan, kapatid, anak, inaanak, kumare, at sa sarili.",
+  "color": 0.6
+ },
+ "pakikiramay": {
+  "footer": "Taos-pusong pakikiramay",
+  "zip": "hangad-pakikiramay-cards.zip",
+  "title": "Pakikiramay Cards",
+  "lead": "Kapag hindi mo alam ang sasabihin sa taong nagluluksa. Tahimik na mga salita na pwedeng ipadala o i-print.",
+  "desc": "Libreng pakikiramay (sympathy) card na may maikling tula, para sa nawalan ng nanay, tatay, asawa, anak, o kaibigan.",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Sa nawalan ng Nanay",
+    "verse": "Walang salitang makapupuno\nsa iniwang puwang ng Nanay mo.\nPero narito kami, kaibigan,\nhanggang kaya mo nang tumayo."
+   },
+   {
+    "id": "tatay",
+    "label": "Sa nawalan ng Tatay",
+    "verse": "Tahimik siyang nagmahal,\nat tahimik din siyang umalis.\nPero ang mga aral niya,\nmaririnig pa rin sa'yo."
+   },
+   {
+    "id": "asawa",
+    "label": "Sa nawalan ng asawa",
+    "verse": "Kalahati ng buhay mo\nang biglang tumahimik.\nHindi ka nag-iisa ngayon,\nsasamahan ka namin."
+   },
+   {
+    "id": "anak",
+    "label": "Sa nawalan ng anak",
+    "verse": "Walang magulang na handa\nsa ganitong pamamaalam.\nHindi ko alam ang sasabihin,\nkaya yayakapin na lang kita."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Sa nawalan ng kaibigan",
+    "verse": "Ang mga tawa ninyo noon,\nhindi kailanman mawawala.\nDala mo siya sa kwento,\nat sa bawat alaala."
+   },
+   {
+    "id": "nagluluksa",
+    "label": "Para sa nagluluksa",
+    "verse": "Hindi kailangang maging matatag\nsa mga araw na ito.\nUmiyak ka kung kailangan,\nnandito lang kami."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para sa nawalan ng Lolo o Lola",
+    "verse": "Ang mga kuwento nila\nay hindi mawawala.\nNasa iyo na ngayon,\nikaw na ang magkukuwento.",
+    "photo": "A Filipina young woman sitting on the porch of an old wooden provincial house holding a framed photo of an elderly couple, quiet afternoon light."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa nawalan ng kapatid",
+    "verse": "Walang salitang sasapat\nsa ganitong sakit.\nNandito lang ako,\nkahit tahimik lang tayo.",
+    "photo": "A Filipina woman sitting beside her grieving friend on a bench outside a chapel, an arm around her shoulders, evening light."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa nawalan ng katrabaho",
+    "verse": "Bakante ang upuan niya,\npero puno ang alaala.\nDamay kami sa inyo,\nsa bawat tahimik na araw.",
+    "photo": "A single white flower and a lit candle placed on an empty office desk beside a framed photo, coworkers blurred in the background."
+   },
+   {
+    "id": "alaga",
+    "label": "Para sa nawalan ng alaga",
+    "verse": "Hindi lang siya alaga,\nkapamilya mo siya.\nSalamat sa pagmamahal\nna ibinigay niya sa'yo.",
+    "photo": "A Filipina woman sitting on the front steps of her house holding an empty dog collar in her hands, looking down gently, late afternoon."
+   }
+  ]
+ },
+ "paalis": {
+  "footer": "Ingat ka sa biyahe",
+  "zip": "hangad-paalis-cards.zip",
+  "title": "Paalis Cards (OFW send-off)",
+  "lead": "Para sa mahal mong aalis papuntang abroad. Isang huling yakap sa salita bago lumipad.",
+  "desc": "Libreng send-off card para sa OFW at sa mga aalis papuntang abroad: para kay Nanay, Tatay, asawa, anak, kapatid, at kaibigan.",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay na aalis",
+    "verse": "Ikaw ang aalis, Nay,\npero ikaw ang maiiwan sa puso.\nBibilangin ko ang mga araw\nhanggang yakap mo ulit."
+   },
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay na aalis",
+    "verse": "Sa bawat padala mo, Tay,\nramdam namin ang pagod mo.\nIngatan mo ang sarili mo,\nhihintayin ka namin."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa asawang aalis",
+    "verse": "Kalahati ng puso ko\nang sasakay sa eroplanong iyan.\nTatagan natin pareho,\nhanggang sa muling pag-uwi."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak na aalis",
+    "verse": "Lumaki ka sa bisig ko,\nngayon lilipad ka na.\nDala mo ang dasal ko\nsaan ka man mapunta."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid na aalis",
+    "verse": "Ikaw ang sumalo sa amin,\nngayon ikaw ang malalayo.\nTatawag ako gabi-gabi,\npara hindi ka mangulila."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigang aalis",
+    "verse": "Magkalayo man ang oras natin,\nhindi lalayo ang samahan.\nSa unang uwi mo,\nako ang unang susundo."
+   },
+   {
+    "id": "ate",
+    "label": "Para kay Ate",
+    "verse": "Ikaw na naman ang aalis,\npara sa aming lahat.\nAlagaan mo ang sarili mo, Ate,\nhihintayin ka namin.",
+    "photo": "A Filipina woman in her late twenties hugging her younger siblings at an airport departure area, a rolling suitcase beside her."
+   },
+   {
+    "id": "mahal",
+    "label": "Para sa mahal ko",
+    "verse": "Magkaibang bansa man tayo,\niisa ang pangarap.\nBilangin natin ang araw,\nhanggang sa susunod na yakap.",
+    "photo": "A young Filipino couple holding hands across a small airport table with two coffees, a boarding pass on the table between them."
+   },
+   {
+    "id": "seaman",
+    "label": "Para sa seaman",
+    "verse": "Sa bawat alon na dadaanan mo,\nkasama ang dasal namin.\nMag-iingat ka sa dagat, Pa,\nhinihintay ka ng pampang.",
+    "photo": "A Filipino seaman in his forties in a work jacket waving goodbye to his family at a port, a large cargo ship behind him."
+   },
+   {
+    "id": "lumipat",
+    "label": "Para sa lilipat ng lungsod",
+    "verse": "Hindi ka man lalabas ng bansa,\nmalayo pa rin ang lilipatan mo.\nUmuwi ka minsan,\nnandito pa rin ang tahanan.",
+    "photo": "A young Filipino man loading a box into a provincial bus at a terminal at dawn while his mother waves, a backpack on his shoulder."
+   }
+  ],
+  "color": 0.6
+ },
+ "puso": {
+  "footer": "Maligayang Araw ng mga Puso",
+  "zip": "hangad-valentines-cards.zip",
+  "title": "Valentine's Cards",
+  "lead": "Para sa Araw ng mga Puso: hindi lang para sa jowa, kundi para kay Nanay, Tatay, sa kaibigan, sa anak, at sa sarili.",
+  "desc": "Libreng Valentine's card sa Tagalog na may maikling tula: para sa asawa, mahal, Nanay, Tatay, anak, kaibigan, nasa malayo, at sa sarili.",
+  "cards": [
+   {
+    "id": "asawa",
+    "label": "Para sa asawa",
+    "verse": "Hindi na tayo bata,\npero ikaw pa rin\nang kilig ko\nsa bawat umaga."
+   },
+   {
+    "id": "mahal",
+    "label": "Para sa mahal ko",
+    "verse": "Hindi ko kailangan ng tsokolate,\nsapat nang ikaw\nang kasama ko\nsa simpleng araw."
+   },
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Ikaw ang unang pag-ibig\nna nakilala ko.\nNgayong Araw ng mga Puso,\nikaw ang una kong babatiin."
+   },
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Ikaw ang unang lalaking\nnagturo sa akin\nkung paano dapat\nmahalin ang isang babae."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak",
+    "verse": "Ikaw ang pinakamagandang\nregalo ng buhay ko.\nSa araw na ito,\nikaw ang Valentine ko."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan",
+    "verse": "Walang bulaklak, walang date,\npero may kape tayo.\nIkaw ang Valentine ko,\nkaibigang hindi bumibitaw."
+   },
+   {
+    "id": "malayo",
+    "label": "Para sa nasa malayo",
+    "verse": "Magkaiba man ang oras natin,\niisa ang tibok ng puso.\nSa susunod na Pebrero,\nmagkatabi na tayo."
+   },
+   {
+    "id": "sarili",
+    "label": "Para sa sarili",
+    "verse": "Ngayong Araw ng mga Puso,\nako muna ang mamahalin ko.\nHindi dahil walang iba,\nkundi dahil karapat-dapat ako."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para kina Lolo at Lola",
+    "verse": "Hindi kayo nagsasabi\nng mahal kita araw-araw.\nPero kayo ang nagturo sa akin\nkung ano ang tunay na pag-ibig.",
+    "photo": "An elderly Filipino husband placing a single flower in his wife's hair as they sit together on a porch bench, both smiling shyly."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid ko",
+    "verse": "Hindi lang para sa magkasintahan\nang araw na ito.\nPara rin sa kapatid\nna laging kakampi ko.",
+    "photo": "Two Filipino siblings, a teenage brother and younger sister, laughing while sharing ice cream on a sidewalk bench in the afternoon."
+   },
+   {
+    "id": "ate",
+    "label": "Para kay Ate",
+    "verse": "Ate, ikaw ang unang nagmahal\nsa akin nang walang kapalit.\nSa Araw ng mga Puso,\nikaw ang una kong naaalala.",
+    "photo": "A Filipina young woman giving a small heart-shaped card and a flower to her older sister at a kitchen table, both laughing."
+   },
+   {
+    "id": "single",
+    "label": "Para sa walang ka-date",
+    "verse": "Walang bulaklak ngayon,\nwalang date, walang problema.\nMahal ka ng pamilya mo,\nat ng sarili mo.",
+    "photo": "A smiling Filipina woman in her thirties eating ice cream alone on a park bench, a small bouquet she bought for herself beside her, sunny afternoon."
+   }
+  ],
+  "color": 0.6
+ },
+ "mothers-day": {
+  "footer": "Maligayang Araw ng mga Ina",
+  "zip": "hangad-mothers-day-cards.zip",
+  "title": "Mother's Day Cards",
+  "lead": "Para kay Nanay, kay Lola, kay Misis, at sa bawat inang tahimik na nagmamahal. I-download at ipadala.",
+  "desc": "Libreng Mother's Day card na may maikling tula: para kay Nanay, Lola, asawa, single mom, biyenan, Tita, OFW na nanay, bagong nanay, at kay Nanay na nasa langit.",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Ikaw ang unang yakap ko,\nat ang huling nagpapatulog.\nSa lahat ng natutunan ko,\nikaw ang unang guro.",
+    "photo": "A Filipina mother in her fifties laughing in a home kitchen as her adult daughter hugs her from behind, morning light through a window, a pot on the stove."
+   },
+   {
+    "id": "lola",
+    "label": "Para kay Lola",
+    "verse": "Dalawang beses kang naging ina,\nsa anak mo at sa amin.\nSa bawat apong lumaki,\nmay bakas ng kamay mo.",
+    "photo": "An elderly Filipina grandmother sitting on a rattan chair on a porch, combing the hair of her young granddaughter sitting on a stool in front of her, afternoon light."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa misis ko",
+    "verse": "Hindi ko laging nasasabi,\npero nakikita ko ang lahat.\nAng puyat, ang pagod, ang ngiti,\nsalamat, ina ng mga anak ko.",
+    "photo": "A Filipino father in his thirties holding a sleeping toddler while looking tenderly at his wife, who is laughing as she folds laundry on a sofa in a small living room."
+   },
+   {
+    "id": "single-mom",
+    "label": "Para sa single mom",
+    "verse": "Dalawa ang papel mo,\nisa lang ang katawan.\nPero buo ang pagmamahal,\nat buo ang anak mo.",
+    "photo": "A young Filipina mother kneeling to fix the collar of her son's school uniform at a school gate in the morning, both smiling."
+   },
+   {
+    "id": "biyenan",
+    "label": "Para sa biyenan ko",
+    "verse": "Anak mo ang pinakasalan ko,\npero tinanggap mo rin ako.\nSalamat sa pagturing\nna parang sarili mong anak.",
+    "photo": "An older Filipina woman and her daughter-in-law laughing together while cooking at an outdoor kitchen with a clay pot over firewood."
+   },
+   {
+    "id": "tita",
+    "label": "Para kay Tita",
+    "verse": "Hindi mo ako anak,\npero inalagaan mo ako.\nSa araw na ito, Tita,\nkasama ka sa pinasasalamatan.",
+    "photo": "A Filipina woman in her forties walking hand in hand with her young niece through a busy town market, both carrying small paper bags."
+   },
+   {
+    "id": "ofw",
+    "label": "Para sa nanay na nasa malayo",
+    "verse": "Malayo ka man, Ma,\nramdam ka namin dito.\nBawat padala at video call,\nyakap na hindi mo maibigay.",
+    "photo": "A Filipina mother in a domestic worker uniform sitting on the steps of an apartment abroad at dusk, smiling at a video call on her phone."
+   },
+   {
+    "id": "bagong-nanay",
+    "label": "Para sa bagong nanay",
+    "verse": "Puyat ka, pagod ka,\nat natututo pa lang.\nPero sa mata ng anak mo,\nikaw na ang buong mundo.",
+    "photo": "A young Filipina mother sitting on a bed by a window at dawn, cradling her newborn baby and smiling down at it, sheer curtains glowing."
+   },
+   {
+    "id": "langit",
+    "label": "Para kay Nanay sa langit",
+    "verse": "Wala ka na sa hapag, Ma,\npero nasa bawat luto ko.\nSa araw na ito,\nikaw pa rin ang pinararangalan ko.",
+    "photo": "A Filipina woman in her thirties placing white flowers in a small vase beside a framed photo of her mother on a home altar with a lit candle, soft window light."
+   },
+   {
+    "id": "kumare",
+    "label": "Para sa kapwa ko nanay",
+    "verse": "Sabay tayong natutong maging ina,\nsa puyat at sa hirap.\nSalamat, Mars,\nsa hindi mo pag-iwan.",
+    "photo": "Two Filipina mothers in their thirties sitting on a playground bench laughing, watching their kids play in the background, late afternoon."
+   }
+  ],
+  "color": 0.6
+ },
+ "fathers-day": {
+  "footer": "Maligayang Araw ng mga Ama",
+  "zip": "hangad-fathers-day-cards.zip",
+  "title": "Father's Day Cards",
+  "lead": "Para kay Tatay na tahimik magmahal, kay Lolo, kay Mister, at sa lahat ng naging ama sa atin.",
+  "desc": "Libreng Father's Day card na may maikling tula: para kay Tatay, Lolo, asawa, OFW na tatay, Tito, Kuya, single dad, bagong tatay, at kay Tatay na nasa langit.",
+  "cards": [
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Hindi ka palasalita, Tay,\npero lagi kang nandiyan.\nSa bawat sundo at hatid,\nnarinig ko ang mahal kita.",
+    "photo": "A Filipino father in his fifties on a motorcycle at a school gate, handing a helmet to his teenage daughter, both smiling, late afternoon."
+   },
+   {
+    "id": "lolo",
+    "label": "Para kay Lolo",
+    "verse": "Sa kuwento mo, Lolo,\nnatuto akong mangarap.\nSa kamay mong magaspang,\nnatuto akong magsipag.",
+    "photo": "An elderly Filipino grandfather in a straw hat teaching his grandson to plant rice seedlings in a green field, both bent over and smiling, morning light."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa mister ko",
+    "verse": "Hindi ka perpektong ama,\nwalang ganoon talaga.\nPero sa mata ng anak natin,\nikaw ang bayani niya.",
+    "photo": "A Filipino father lying on a mat on the living room floor with his small children climbing on him, all laughing, a wife smiling from the doorway."
+   },
+   {
+    "id": "ofw",
+    "label": "Para sa tatay na nasa malayo",
+    "verse": "Ang pawis mo sa ibang bansa,\nang aklat ko sa eskwela.\nPag-uwi mo, Pa,\nako naman ang mag-aalaga.",
+    "photo": "A Filipino man in work coveralls and a hard hat sitting on a bench at a construction site abroad at sunset, looking at a family photo on his phone."
+   },
+   {
+    "id": "tito",
+    "label": "Para kay Tito",
+    "verse": "Hindi ka obligado,\npero hindi ka nawala.\nSalamat, Tito,\nsa pagiging ama sa amin.",
+    "photo": "A Filipino man in his forties teaching his nephew to ride a bicycle on a quiet village road, holding the back of the seat, both laughing."
+   },
+   {
+    "id": "kuya",
+    "label": "Para kay Kuya",
+    "verse": "Maaga kang naging tatay,\nkahit kapatid ka lang.\nNgayong Father's Day,\npara sa'yo rin ito, Kuya.",
+    "photo": "A young Filipino man in his twenties walking his two younger siblings across a street, holding their hands, school bags on their backs, morning."
+   },
+   {
+    "id": "single-dad",
+    "label": "Para sa single dad",
+    "verse": "Natuto kang magtirintas,\nat magluto ng baon.\nWalang manual ang ganito,\npero ang galing mo, Pa.",
+    "photo": "A Filipino father carefully braiding his young daughter's hair as she sits on a stool in a small kitchen in the morning, a lunchbox on the table."
+   },
+   {
+    "id": "bagong-tatay",
+    "label": "Para sa bagong tatay",
+    "verse": "Kanina, anak ka lang,\nngayon, may anak ka na.\nYakapin mo nang mahigpit,\nmabilis silang lumaki.",
+    "photo": "A young Filipino father holding his newborn baby against his chest by a hospital window, eyes closed, a gentle smile, soft daylight."
+   },
+   {
+    "id": "langit",
+    "label": "Para kay Tatay sa langit",
+    "verse": "Wala ka na sa upuan mo, Pa,\npero nandito ka pa rin.\nSa bawat desisyon ko,\nboses mo ang naririnig ko.",
+    "photo": "A Filipina woman sitting alone on an old wooden bench under a mango tree, holding a worn cap in her lap and looking at it, golden afternoon light."
+   }
+  ],
+  "color": 0.6
+ },
+ "graduation": {
+  "footer": "Congrats, Graduate!",
+  "zip": "hangad-graduation-cards.zip",
+  "title": "Graduation Cards",
+  "lead": "Para sa anak, apo, kapatid, kaibigan, at sa sarili mong pinaghirapan. Para rin sa pumasa sa board exam.",
+  "desc": "Libreng graduation card na may maikling tula: para sa anak, apo, kapatid, kaibigan, inaanak, pamangkin, working student, pumasa sa board exam, at sa sarili.",
+  "cards": [
+   {
+    "id": "anak",
+    "label": "Para sa anak ko",
+    "verse": "Ang toga mo ngayon, anak,\nay tahi ng lahat ng puyat.\nHindi lang ikaw ang nagtapos,\nkasama mo kami sa entablado.",
+    "photo": "A Filipino mother and father beaming as they pin a medal on their daughter in a graduation toga on a school stage, warm indoor light."
+   },
+   {
+    "id": "apo",
+    "label": "Para sa apo ko",
+    "verse": "Hindi ako nakapagtapos,\npero ikaw, nakapagtapos.\nSa diploma mo, apo,\nnatupad ang pangarap ko.",
+    "photo": "An elderly Filipino grandmother in her best dress holding the hand of her grandson in a graduation toga outside a school gymnasium, both smiling widely."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid ko",
+    "verse": "Ako ang tumulong sa'yo,\nngayon, ako ang pinakaproud.\nAng diploma mo, kapatid,\ndiploma ko na rin.",
+    "photo": "A Filipina older sister hugging her younger brother in a graduation toga in a crowded school courtyard, both laughing, flowers in her hand."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan ko",
+    "verse": "Sabay tayong nagpuyat,\nsabay ring umiyak sa exam.\nNgayon, sabay tayong tatayo,\nnagawa natin, bes.",
+    "photo": "Two Filipina friends in graduation togas throwing their caps up and laughing on school steps under a bright sky."
+   },
+   {
+    "id": "sarili",
+    "label": "Para sa sarili ko",
+    "verse": "Muntik na akong sumuko,\nilang beses pa.\nPero heto ako ngayon,\nproud ako sa sarili ko.",
+    "photo": "A young Filipino man in a graduation toga standing alone in an empty classroom, looking out the window and smiling quietly, holding his diploma."
+   },
+   {
+    "id": "working-student",
+    "label": "Para sa working student",
+    "verse": "Trabaho sa gabi,\nklase sa umaga.\nWalang madaling araw,\npero tinapos mo pa rin.",
+    "photo": "A young Filipina woman in a fast food crew uniform studying a thick textbook at a corner table of the restaurant at night after her shift."
+   },
+   {
+    "id": "board-passer",
+    "label": "Para sa pumasa sa board exam",
+    "verse": "Ang pangalan mo sa listahan,\nang dasal namin, sinagot.\nIsang titulo na lang,\npero sulit ang bawat hirap.",
+    "photo": "A young Filipina woman covering her mouth with both hands in joy while looking at her phone, her mother hugging her from the side, in a small living room."
+   },
+   {
+    "id": "inaanak",
+    "label": "Para sa inaanak ko",
+    "verse": "Dati, karga lang kita\nsa binyag mo, inaanak.\nNgayon, may diploma ka na,\nproud na proud si Ninang.",
+    "photo": "A Filipina woman in her forties adjusting the graduation cap of her teenage goddaughter in front of a school, both smiling."
+   },
+   {
+    "id": "pamangkin",
+    "label": "Para sa pamangkin ko",
+    "verse": "Isa kang patunay, pamangkin,\nna may bunga ang pagsisikap.\nSa susunod mong pangarap,\nnandito pa rin kami.",
+    "photo": "A Filipino family of aunts and uncles crowding around a young graduate in a toga for a group photo outside a church, everyone laughing."
+   }
+  ],
+  "color": 0.6
+ },
+ "teachers": {
+  "footer": "Maligayang Araw ng mga Guro",
+  "zip": "hangad-teachers-day-cards.zip",
+  "title": "Teacher's Day Cards",
+  "lead": "Para sa mga guro, adviser, coach at sa lahat ng nagturo sa atin, sa loob at labas ng classroom.",
+  "desc": "Libreng Teacher's Day card na may maikling tula: para kay Teacher, adviser, day care teacher, propesor, coach, Nanay na unang guro, retiradong guro, at guro sa probinsya.",
+  "cards": [
+   {
+    "id": "teacher",
+    "label": "Para kay Teacher",
+    "verse": "Hindi mo lang kami tinuruan\nng pagbasa at pagbilang.\nTinuruan mo kaming maniwala\nna may mararating kami.",
+    "photo": "A Filipina teacher kneeling beside a young student's desk in a public school classroom, pointing at a notebook, both smiling, window light."
+   },
+   {
+    "id": "adviser",
+    "label": "Para sa adviser ko",
+    "verse": "Ikaw ang nanay namin\nsa loob ng apat na pader.\nSalamat sa pasensya mo,\nkahit ang ingay namin.",
+    "photo": "A Filipina teacher laughing at the front of a noisy high school classroom, students in uniforms laughing with her, chalkboard behind."
+   },
+   {
+    "id": "daycare",
+    "label": "Para sa day care teacher",
+    "verse": "Ikaw ang unang pumunas\nng luha ko sa eskwela.\nSa bawat ABC namin,\nmay pagmamahal mo.",
+    "photo": "A Filipina day care teacher sitting on a small chair reading a picture book to a circle of toddlers on a colorful mat."
+   },
+   {
+    "id": "propesor",
+    "label": "Para sa propesor ko",
+    "verse": "Mahigpit ka sa grado,\npero mas mahigpit sa pangarap.\nNgayon ko naiintindihan,\nkung bakit ganoon ka.",
+    "photo": "A Filipino college professor in his fifties with reading glasses talking with a student after class in a university corridor, afternoon light."
+   },
+   {
+    "id": "coach",
+    "label": "Para kay Coach",
+    "verse": "Natalo man kami minsan,\nhindi mo kami binitawan.\nSa court at sa buhay,\nikaw ang nagturong bumangon.",
+    "photo": "A Filipino basketball coach crouching and talking to a young team huddled around him on an outdoor barangay court at dusk."
+   },
+   {
+    "id": "nanay-teacher",
+    "label": "Para kay Nanay, ang una kong guro",
+    "verse": "Bago pa ang eskwela,\nikaw na ang nagturo.\nAng una kong salita,\nikaw ang nagbigay.",
+    "photo": "A Filipina mother at a wooden dining table at night helping her young son write letters in a notebook under a pendant lamp."
+   },
+   {
+    "id": "retirado",
+    "label": "Para sa retiradong guro",
+    "verse": "Ilang dekada kang nagturo,\nilang libong batang lumaki.\nNgayong ikaw ay magpapahinga,\nkasama mo ang pasasalamat namin.",
+    "photo": "An elderly retired Filipina teacher smiling as former students, now adults, hand her flowers in front of an old school building."
+   },
+   {
+    "id": "probinsya",
+    "label": "Para sa guro sa probinsya",
+    "verse": "Tumawid ka ng ilog,\nat umakyat ng bundok.\nPara lang may matutunan\nang mga batang tulad ko.",
+    "photo": "A young Filipina teacher carrying a bag of books walking along a muddy mountain path toward a small rural school, children running to meet her."
+   }
+  ],
+  "color": 0.6
+ },
+ "anibersaryo": {
+  "footer": "Maligayang Anibersaryo",
+  "zip": "hangad-anniversary-cards.zip",
+  "title": "Anniversary Cards",
+  "lead": "Para sa asawa, sa mahal mo, kina Nanay at Tatay, at kina Lolo at Lola. Para sa bawat taon ng pagpili sa isa't isa.",
+  "desc": "Libreng anniversary card na may maikling tula: para sa asawa, mahal, magulang, Lolo at Lola, kaibigang mag-asawa, unang anibersaryo, at mag-asawang magkalayo.",
+  "cards": [
+   {
+    "id": "asawa",
+    "label": "Para sa asawa ko",
+    "verse": "Hindi laging madali,\nhindi laging masaya.\nPero sa bawat umaga,\nikaw pa rin ang pinipili ko.",
+    "photo": "A Filipino couple in their forties sitting together on a wooden bench at a beach at sunrise, her head on his shoulder, two mugs beside them."
+   },
+   {
+    "id": "mahal",
+    "label": "Para sa mahal ko",
+    "verse": "Isang taon na naman\nng kulitan at tampuhan.\nPero sa dami ng araw,\nikaw ang paborito ko.",
+    "photo": "A young Filipino couple sharing an umbrella and laughing as they walk along a rainy city street at night, neon reflections on the pavement."
+   },
+   {
+    "id": "magulang",
+    "label": "Para kina Nanay at Tatay",
+    "verse": "Sa inyo ko natutunan\nna ang pag-ibig ay pagtitiis.\nSalamat sa pagpiling\nmanatili sa isa't isa.",
+    "photo": "A Filipino couple in their sixties dancing slowly in their living room while their adult children watch and clap from the sofa."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para kina Lolo at Lola",
+    "verse": "Limampung taon na,\nhawak pa rin ang kamay.\nKayo ang patunay\nna may pag-ibig na tumatagal.",
+    "photo": "An elderly Filipino couple walking slowly hand in hand along a provincial road lined with coconut trees, seen from behind, golden hour."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigang mag-asawa",
+    "verse": "Nakita ko kung paano\nkayo nagsimula.\nNgayon, isa na namang taon,\nmasaya ako para sa inyo.",
+    "photo": "A Filipino couple in their thirties cutting a small cake at a simple backyard dinner while friends around the table cheer, string lights above."
+   },
+   {
+    "id": "unang-taon",
+    "label": "Para sa unang anibersaryo natin",
+    "verse": "Isang taon pa lang tayo,\npero ang dami na nating natutunan.\nSa susunod na limampu,\nikaw pa rin, mahal.",
+    "photo": "A young Filipino married couple laughing while cooking together in a small apartment kitchen, flour on the counter, warm evening light."
+   },
+   {
+    "id": "malayo",
+    "label": "Para sa asawang nasa malayo",
+    "verse": "Magkaibang oras, magkaibang langit,\npero iisang pangako.\nSa anibersaryo natin,\nnakatingin ako sa parehong buwan.",
+    "photo": "A Filipina woman sitting on a rooftop at night looking up at the moon, holding her phone with a paused video call, city lights below."
+   },
+   {
+    "id": "pagsubok",
+    "label": "Para sa asawang kasama sa pagsubok",
+    "verse": "Nakita mo ako sa pinakamahina,\nat hindi ka umalis.\nIyon ang pinakamagandang\nregalo mo sa akin.",
+    "photo": "A Filipino husband sitting beside his wife on a hospital waiting room bench, holding her hand with both of his, both tired but calm."
+   }
+  ],
+  "color": 0.6
+ },
+ "kasal": {
+  "footer": "Mabuhay ang bagong kasal",
+  "zip": "hangad-wedding-cards.zip",
+  "title": "Wedding Cards",
+  "lead": "Para sa bagong kasal: kaibigan, kapatid, anak, inaanak, katrabaho, kumare at pinsan.",
+  "desc": "Libreng wedding card na may maikling tula: para sa bagong kasal na kaibigan, kapatid, anak, inaanak, katrabaho, kumare, at pinsan.",
+  "cards": [
+   {
+    "id": "bagong-kasal",
+    "label": "Para sa bagong kasal",
+    "verse": "Hindi ang araw ng kasal\nang pinakamahalaga.\nKundi ang bawat araw\nna pipiliin ninyo ang isa't isa.",
+    "photo": "A Filipino bride and groom walking out of an old stone church as guests shower them with rice and petals, both laughing."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan ko",
+    "verse": "Dati, ako ang kasama mo\nsa bawat heartbreak.\nNgayon, may kasama ka na\nhabambuhay. Masaya ako, bes.",
+    "photo": "A Filipina bride hugging her best friend, a bridesmaid, tightly in a garden after the ceremony, both tearful and smiling."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid ko",
+    "verse": "Magkasama tayong lumaki\nsa iisang kuwarto.\nNgayon, bubuo ka na\nng sarili mong tahanan.",
+    "photo": "A Filipino groom being hugged by his older sister in a church aisle before the ceremony, other relatives smiling behind them."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak ko",
+    "verse": "Hinatid kita sa altar,\npero hindi kita binitawan.\nKahit may sarili ka nang pamilya,\nanak pa rin kita.",
+    "photo": "A Filipino father walking his daughter in a wedding gown down a church aisle, his eyes glistening, her hand on his arm."
+   },
+   {
+    "id": "inaanak",
+    "label": "Para sa inaanak ko",
+    "verse": "Ninang mo ako sa binyag,\nngayon, saksi sa kasal mo.\nSa bawat bagong yugto,\nkasama mo ang dasal ko.",
+    "photo": "A Filipina woman in her fifties fixing the veil of a young bride in a bright dressing room, both smiling in the mirror."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa katrabaho ko",
+    "verse": "Sa dami ng deadline,\nnakahanap ka pa ng forever.\nCongrats sa inyong dalawa,\nmula sa buong opisina.",
+    "photo": "A group of Filipino office coworkers cheering and raising glasses at a wedding reception table, the newlyweds laughing nearby."
+   },
+   {
+    "id": "kumare",
+    "label": "Para sa kumare ko",
+    "verse": "Ikaw ang kasama ko\nsa lahat ng kuwentuhan.\nNgayon, ikaw na ang kuwento,\nang pinakamagandang kabanata.",
+    "photo": "Two Filipina women in their thirties dancing and laughing at a wedding reception under string lights, one in a wedding gown."
+   },
+   {
+    "id": "pinsan",
+    "label": "Para sa pinsan ko",
+    "verse": "Dati, kasal-kasalan lang\nang laro natin sa bakuran.\nNgayon, totoo na,\nmabuhay ka, insan.",
+    "photo": "Filipino cousins in formal clothes taking a laughing group photo with a groom at an outdoor reception in a provincial garden."
+   }
+  ],
+  "color": 0.6
+ },
+ "pagaling": {
+  "footer": "Magpagaling ka",
+  "zip": "hangad-get-well-cards.zip",
+  "title": "Get Well Cards",
+  "lead": "Para sa may sakit, nasa ospital, o naghahanda sa operasyon. Maikling dasal at lakas ng loob sa isang card.",
+  "desc": "Libreng get well card na may maikling tula: para kay Nanay, Tatay, Lolo at Lola, anak, asawa, kaibigan, katrabaho, at sa bago ang operasyon.",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Ikaw lagi ang nag-aalaga,\nngayon, kami naman, Ma.\nPahinga ka muna,\nkami na ang bahala.",
+    "photo": "A Filipina daughter feeding soup to her mother sitting up in a hospital bed, both smiling softly, window light."
+   },
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Ikaw ang pinakamalakas\nna kilala ko, Tay.\nKaya alam kong babangon ka,\nhihintayin ka namin.",
+    "photo": "An adult Filipino son sitting beside his father's hospital bed, holding his hand, the father smiling weakly, afternoon light."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para kina Lolo at Lola",
+    "verse": "Marami pa tayong kuwentuhan,\nmarami pang Pasko.\nKaya lakasan mo ang loob,\nnandito lang kami.",
+    "photo": "A Filipino teenager reading aloud to her grandmother resting on a bed at home, a glass of water and medicine on the side table."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak ko",
+    "verse": "Kung kaya ko lang, anak,\nako na ang magkakasakit.\nPero heto ako, nagdarasal,\nat hindi ka iiwan.",
+    "photo": "A Filipina mother sitting beside her sleeping child in a hospital bed at night, hand on the child's forehead, a dim lamp glowing."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa asawa ko",
+    "verse": "Sa sakit at sa kalusugan,\nsabi natin noon.\nNarito ako, mahal,\nhawak ang kamay mo.",
+    "photo": "A Filipino husband sitting by his wife's hospital bed, both looking at each other and smiling, his hand holding hers."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan ko",
+    "verse": "Lumaban ka, bes,\nkasama mo kami.\nMarami pa tayong\nkape na iinumin.",
+    "photo": "A Filipina woman visiting her friend at home, sitting on the edge of the bed and laughing together, a basket of fruit beside them."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa katrabaho ko",
+    "verse": "Huwag mo munang isipin\nang trabaho at deadline.\nAng mahalaga, gumaling ka,\nhinihintay ka namin.",
+    "photo": "A small group of Filipino coworkers holding a handmade get well card with balloons, smiling, in a bright office pantry."
+   },
+   {
+    "id": "operasyon",
+    "label": "Para sa bago ang operasyon",
+    "verse": "Hindi ka nag-iisa,\nkasama mo ang dasal namin.\nPagmulat mo mamaya,\nnandito pa rin kami.",
+    "photo": "A Filipina woman in a hospital gown sitting on a bed before surgery, her family gathered around her holding hands in prayer."
+   }
+  ],
+  "color": 0.6
+ },
+ "salamat": {
+  "footer": "Maraming salamat",
+  "zip": "hangad-thank-you-cards.zip",
+  "title": "Thank You Cards",
+  "lead": "Para sa mga taong tumulong at hindi humingi ng kapalit. Isang card na nagsasabi ng salamat.",
+  "desc": "Libreng thank you card na may maikling tula: para kay Nanay, Tatay, kaibigan, katrabaho, kasambahay, nurse, kapitbahay, at boss.",
+  "cards": [
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Sa lahat ng hindi ko napansin,\nsa lahat ng hindi mo sinabi.\nSalamat, Ma,\nhuli man ang pasasalamat ko.",
+    "photo": "A Filipina adult daughter giving a small bouquet of flowers to her surprised mother at the front door of a modest house, morning."
+   },
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Sa bawat sakripisyong\nhindi mo ipinagmalaki.\nSalamat, Tay,\nsa tahimik mong pagmamahal.",
+    "photo": "A Filipino son handing his father a cup of coffee on a porch at dawn, the father smiling and patting his son's arm."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan ko",
+    "verse": "Hindi mo ako tinanong\nkung bakit ako umiiyak.\nUmupo ka lang sa tabi ko,\niyon ang kailangan ko.",
+    "photo": "Two Filipina friends sitting on a seawall at sunset, one with her arm around the other, looking at the sea."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa katrabaho ko",
+    "verse": "Sa mga araw na mabigat,\nikaw ang sumalo.\nHindi kita makakalimutan,\nkapwa ko mandirigma.",
+    "photo": "Two Filipino coworkers laughing while sharing food at a cluttered office desk late in the evening, laptops open."
+   },
+   {
+    "id": "kasambahay",
+    "label": "Para sa kasambahay namin",
+    "verse": "Ikaw ang nag-aalaga\nhabang wala kami.\nHindi lang trabaho ito,\nbahagi ka ng pamilya.",
+    "photo": "A Filipina housekeeper in her forties laughing with the children of the house at a kitchen table, helping them with homework."
+   },
+   {
+    "id": "nurse",
+    "label": "Para sa nurse",
+    "verse": "Hindi mo kami kilala,\npero inalagaan mo kami.\nSa bawat duty mong puyat,\nmay buhay kang iniingatan.",
+    "photo": "A Filipina nurse in scrubs adjusting an IV line for an elderly patient who smiles at her, in a hospital ward, soft light."
+   },
+   {
+    "id": "kapitbahay",
+    "label": "Para sa kapitbahay namin",
+    "verse": "Sa bawat ulam na inabot,\nat sa bawat tulong sa baha.\nKayo ang patunay\nna may bayanihan pa.",
+    "photo": "A Filipina neighbor handing a covered bowl of food over a low fence to another woman, both smiling, in a narrow residential street."
+   },
+   {
+    "id": "boss",
+    "label": "Para sa boss ko",
+    "verse": "Hindi mo lang ako tinuruan\nng trabaho.\nTinuruan mo akong maniwala\nsa kakayahan ko.",
+    "photo": "A Filipina manager in her fifties shaking hands and smiling with a young employee in a bright office, colleagues clapping behind."
+   }
+  ],
+  "color": 0.6
+ },
+ "binyag": {
+  "title": "Binyag Cards",
+  "lead": "Para sa batang bibinyagan, sa mga magulang, at sa mga Ninong at Ninang. I-download at ipadala, o i-print at isama sa regalo.",
+  "desc": "Libreng binyag (christening) card na may maikling tula: para sa inaanak, anak, apo, pamangkin, mga magulang, anak ng kaibigan, Ninong at Ninang, at mula sa magulang na nasa abroad.",
+  "zip": "hangad-binyag-cards.zip",
+  "cards": [
+   {
+    "id": "inaanak",
+    "label": "Para sa inaanak ko",
+    "verse": "Hindi lang regalo ang dala ko,\nkundi pangakong gagabay.\nSa bawat hakbang mo, inaanak,\nnandito lang ako."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak ko",
+    "verse": "Sa tubig ng binyag, anak,\nipinagkatiwala ka namin sa Kanya.\nSa bawat araw ng buhay mo,\nhindi ka mag-iisa."
+   },
+   {
+    "id": "apo",
+    "label": "Para sa apo ko",
+    "verse": "Bago ka pa makapagsalita,\nipinagdasal na kita.\nNgayong binyag mo, apo,\ndagdag na pagpapala ang dumating."
+   },
+   {
+    "id": "pamangkin",
+    "label": "Para sa pamangkin",
+    "verse": "Maliit ka pa, pero ang laki\nng saya na dala mo sa pamilya.\nSa binyag mo ngayon,\nkasama mo ang dasal naming lahat."
+   },
+   {
+    "id": "magulang",
+    "label": "Para sa mga magulang",
+    "verse": "Bagong buhay, bagong pananagutan,\npero hindi kayo mag-isa.\nSa binyag ng anak ninyo,\nkasama ninyo kami sa dasal."
+   },
+   {
+    "id": "anak-ng-kaibigan",
+    "label": "Para sa anak ng kaibigan",
+    "verse": "Ang batang ito ay biyaya\nna matagal ninyong hinintay.\nSa kanyang binyag ngayon,\nmasaya ako para sa inyo."
+   },
+   {
+    "id": "ninong-ninang",
+    "label": "Para sa Ninong at Ninang",
+    "verse": "Salamat sa pagtanggap\nsa pangakong ito para sa anak namin.\nSa paglaki niya,\nkayo ang isa sa mga gagabay."
+   },
+   {
+    "id": "malayo",
+    "label": "Mula sa malayo",
+    "verse": "Wala man ako sa simbahan\nsa araw ng binyag mo, anak,\nbuong puso akong nagdarasal\nmula rito sa malayo."
+   },
+   {
+    "id": "bata",
+    "label": "Para sa batang bibinyagan",
+    "verse": "Malinis na puso, bagong simula,\nsa pangalan mong tinawag ngayon.\nNawa'y lumaki kang mabuti,\nat laging mahal ng Diyos."
+   }
+  ]
+ },
+ "bagong-bahay": {
+  "title": "Bagong Bahay Cards",
+  "lead": "Para sa may bagong bahay: pamilya, magulang, anak, kaibigan, OFW, bagong mag-asawa, at kapitbahay. Pang-house blessing at housewarming.",
+  "desc": "Libreng housewarming card (bagong bahay, house blessing) na may maikling tula: para sa pamilya, kina Nanay at Tatay, anak, kaibigan, OFW, bagong mag-asawa, kapatid, sa sarili, at sa bagong kapitbahay.",
+  "zip": "hangad-bagong-bahay-cards.zip",
+  "cards": [
+   {
+    "id": "pamilya",
+    "label": "Para sa bagong bahay ninyo",
+    "verse": "Hindi lang pader at bubong\nang itinayo ninyo rito.\nBawat sulok ay pangarap,\nngayon ay tahanan na."
+   },
+   {
+    "id": "magulang",
+    "label": "Para kina Nanay at Tatay",
+    "verse": "Ilang taon kayong nagtiis\npara may matawag tayong atin.\nNgayon, Nay, Tay,\ndito na kayo magpapahinga."
+   },
+   {
+    "id": "anak",
+    "label": "Para sa anak ko",
+    "verse": "Noon, ako ang nagbibigay ng bubong.\nNgayon, may sarili ka nang bahay.\nProud ako sa'yo, anak,\nat sa bawat tinipid mo para rito."
+   },
+   {
+    "id": "kaibigan",
+    "label": "Para sa kaibigan",
+    "verse": "Natatandaan ko pa ang plano mo\nnoong wala pa tayong pera.\nNgayon, nasa harap ka na\nng pinto ng sarili mong bahay."
+   },
+   {
+    "id": "ofw",
+    "label": "Para sa OFW na may bagong bahay",
+    "verse": "Bawat taon na wala ka rito\nay naging hollow block at bakal.\nNgayon, may bahay nang naghihintay\nsa pag-uwi mo."
+   },
+   {
+    "id": "mag-asawa",
+    "label": "Para sa bagong mag-asawa",
+    "verse": "Maliit man ang unang bahay,\nmalaki ang pangarap sa loob.\nSana mapuno ito ng tawanan\nat ng mga batang tatakbo."
+   },
+   {
+    "id": "kapatid",
+    "label": "Para sa kapatid",
+    "verse": "Dati, iisang kuwarto lang tayo\nat nag-aagawan sa unan.\nNgayon, may sarili ka nang bahay.\nIpagluto mo naman ako."
+   },
+   {
+    "id": "sarili",
+    "label": "Para sa sarili",
+    "verse": "Hindi ito mansyon,\npero bawat bayad ay pinaghirapan ko.\nIto ang unang susi\nna akin talaga."
+   },
+   {
+    "id": "kapitbahay",
+    "label": "Para sa bagong kapitbahay",
+    "verse": "Maligayang pagdating sa kalye namin.\nKung may kailangan kayo,\nkumatok lang sa kabila.\nMagkapitbahay na tayo."
+   }
+  ]
+ },
+ "retirement": {
+  "title": "Retirement Cards",
+  "lead": "Para sa magreretiro: kay Tatay, kay Nanay, sa katrabaho, sa boss, sa asawa, at sa OFW na uuwi na for good.",
+  "desc": "Libreng retirement card na may maikling tula: para kay Tatay, Nanay, katrabaho, boss, asawa, Lolo at Lola, OFW na uuwi na for good, sa matagal na naglingkod, at sa sarili.",
+  "zip": "hangad-retirement-cards.zip",
+  "cards": [
+   {
+    "id": "tatay",
+    "label": "Para kay Tatay",
+    "verse": "Ilang dekada kang gumising nang maaga\npara sa amin, Tay.\nNgayon, matulog ka nang mahaba.\nIkaw naman ang magpahinga."
+   },
+   {
+    "id": "nanay",
+    "label": "Para kay Nanay",
+    "verse": "Sa opisina at sa bahay,\ndalawang trabaho ang dinala mo.\nNgayong retirado ka na, Nay,\nisa na lang: ang magpahinga."
+   },
+   {
+    "id": "katrabaho",
+    "label": "Para sa katrabaho",
+    "verse": "Hindi na kami makakasabay\nsa kape mo tuwing umaga.\nPero dala namin ang mga turo mo\nhanggang sa sarili naming pagreretiro."
+   },
+   {
+    "id": "boss",
+    "label": "Para sa boss",
+    "verse": "Hindi lang trabaho ang itinuro mo,\nkundi kung paano maging tao.\nSalamat sa tiwala, Boss.\nIkaw naman ang mag-enjoy."
+   },
+   {
+    "id": "asawa",
+    "label": "Para sa asawa ko",
+    "verse": "Ilang taon tayong nagkita\nsa pagitan ng trabaho at pagod.\nNgayong retirado ka na,\nakin ka na buong araw."
+   },
+   {
+    "id": "lolo-lola",
+    "label": "Para kina Lolo at Lola",
+    "verse": "Ngayong retirado na kayo,\nmas marami na ang oras para sa apo.\nSalamat sa lahat ng pinaghirapan ninyo.\nKami naman ang mag-aalaga."
+   },
+   {
+    "id": "ofw",
+    "label": "Para sa OFW na uuwi na for good",
+    "verse": "Tapos na ang kontrata,\ntapos na ang pagbilang ng araw.\nUuwi ka na for good,\nat dito ka na habambuhay."
+   },
+   {
+    "id": "naglingkod",
+    "label": "Para sa matagal na naglingkod",
+    "verse": "Matagal kang naglingkod\nnang hindi naghihintay ng palakpak.\nNgayong retirado ka na,\nikaw naman ang aalagaan."
+   },
+   {
+    "id": "sarili",
+    "label": "Para sa sarili",
+    "verse": "Hindi na ako gigising sa alarm.\nHindi na ako hahabol sa deadline.\nPagkatapos ng mahabang trabaho,\nsa wakas, oras ko na."
+   }
+  ]
+ }
+}

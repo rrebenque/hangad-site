@@ -1,0 +1,186 @@
+{
+ "teacher": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "262",
+   "color": "#2C6246",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "262",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "262",
+   "color": "#2C6246",
+   "top": 120
+  }
+ ],
+ "adviser": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "277",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "277",
+   "color": "#2C6246",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "277",
+   "color": "#2C6246",
+   "top": 105
+  }
+ ],
+ "daycare": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "362",
+   "color": "#2C6246",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "362",
+   "color": "#2C6246",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "362",
+   "color": "#926A22",
+   "top": 150
+  }
+ ],
+ "propesor": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "301",
+   "color": "#2C6246",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "301",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "301",
+   "color": "#2C6246",
+   "top": 120
+  }
+ ],
+ "coach": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "240",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "240",
+   "color": "#2C6246",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "240",
+   "color": "#2C6246",
+   "top": 105
+  }
+ ],
+ "nanay-teacher": [
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "492",
+   "color": "#2C6246",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "492",
+   "color": "#2C6246",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "492",
+   "color": "#926A22",
+   "top": 150
+  }
+ ],
+ "retirado": [
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "359",
+   "color": "#2C6246",
+   "top": 105
+  },
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "359",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "359",
+   "color": "#2C6246",
+   "top": 120
+  }
+ ],
+ "probinsya": [
+  {
+   "style": "gold",
+   "label": "Gold",
+   "pill": "377",
+   "color": "#926A22",
+   "top": 150
+  },
+  {
+   "style": "paper",
+   "label": "Paper",
+   "pill": "377",
+   "color": "#2C6246",
+   "top": 120
+  },
+  {
+   "style": "watercolor",
+   "label": "Watercolor",
+   "pill": "377",
+   "color": "#2C6246",
+   "top": 105
+  }
+ ]
+}
